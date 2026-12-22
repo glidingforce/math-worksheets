@@ -1,12 +1,22 @@
 [
     {
-        "file":  "tirgul-maya-mivchan.html",
-        "title":  "מתכוננות למבחן",
-        "updated":  "2026-12-22"
-    },
-    {
         "file":  "tirgul-emma-mivchan-machatzit-a.html",
         "title":  "מתכוננות למבחן המסכם: מחצית א׳",
         "updated":  "2026-12-22"
+    },
+    {
+        "value":  [
+                      {
+                          "file":  "tirgul-maya-mivchan.html",
+                          "title":  "מתכוננות למבחן",
+                          "updated":  "2026-12-22"
+                      },
+                      {
+                          "file":  "tirgul-emma-mivchan-machatzit-a.html",
+                          "title":  "מתכוננות למבחן המסכם: מחצית א׳",
+                          "updated":  "2026-12-22"
+                      }
+                  ],
+        "Count":  2
     }
 ]
