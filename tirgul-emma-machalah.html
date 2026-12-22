@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תרגול נוסף אחרי מחלה</title>
+<meta name="claude:search" content="דף תרגול אינטראקטיבי במתמטיקה לכיתה ה׳: כפל וחילוק בפילוג, בשלושה עמודים עם כוכבים, הסברים צעד אחרי צעד ומחברת משבצות ולוח מחיק בצד. Interactive Hebrew grade-5 math worksheet: multiplication and division with decomposition.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Varela+Round&display=swap">
+<style>
+/* Layout: one centered worksheet column, page tabs on top, each exercise a card with live feedback */
+:root{
+  --bg:#f4f2fb; --surface:#ffffff; --surface-2:#f8f7fd; --ink:#26233a; --muted:#625e7a; --line:#dcd8ec;
+  --leaf:#3f9a54; --leaf-soft:#dcefd8; --sky:#2f7fbf; --sky-soft:#e3f0fa; --sun:#e9a91c; --sun-soft:#fff3d2;
+  --coral:#d9566a; --coral-soft:#fde4e8; --violet:#6c5fc0; --violet-soft:#ebe8fa; --paint:#f2788a;
+  --ok:#2c8f4b; --ok-soft:#dcf3e2; --bad:#c9443b; --bad-soft:#fde3e0; --field:#ffffff;
+  --display:"Rubik","Arial Hebrew",Arial,sans-serif; --body:"Varela Round","Rubik","Arial Hebrew",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#15131f; --surface:#1f1c2c; --surface-2:#1a1826; --ink:#ebe9f5; --muted:#a7a2c2; --line:#353048;
+  --leaf:#6cc27f; --leaf-soft:#1f3a27; --sky:#6fb2e6; --sky-soft:#17304a; --sun:#f3c55a; --sun-soft:#3a3115;
+  --coral:#f08a98; --coral-soft:#43202a; --violet:#a99ef0; --violet-soft:#2a2650; --paint:#e9677b;
+  --ok:#5fcf80; --ok-soft:#173a24; --bad:#f2837a; --bad-soft:#47201d; --field:#120f1a; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#15131f; --surface:#1f1c2c; --surface-2:#1a1826; --ink:#ebe9f5; --muted:#a7a2c2; --line:#353048;
+  --leaf:#6cc27f; --leaf-soft:#1f3a27; --sky:#6fb2e6; --sky-soft:#17304a; --sun:#f3c55a; --sun-soft:#3a3115;
+  --coral:#f08a98; --coral-soft:#43202a; --violet:#a99ef0; --violet-soft:#2a2650; --paint:#e9677b;
+  --ok:#5fcf80; --ok-soft:#173a24; --bad:#f2837a; --bad-soft:#47201d; --field:#120f1a; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{ background:var(--bg); color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.6; direction:rtl }
+.wrap{ max-width:840px; margin:0 auto; padding-block:0 48px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)) }
+h1,.num,.tab,.eq,.btn{ font-family:var(--display) }
+.top{ display:flex; flex-direction:column; gap:12px; padding-block:22px 6px }
+.title h1{ margin:0; font-size:clamp(24px,5vw,32px); font-weight:800; text-wrap:balance }
+.title .sub{ color:var(--muted); font-size:15px }
+.prog{ display:flex; align-items:center; gap:10px; background:var(--surface); border:1.5px solid var(--line); border-radius:16px; padding:10px 14px; flex-wrap:wrap }
+.prog .stars{ font-family:var(--display); font-weight:700; font-size:18px; white-space:nowrap; font-variant-numeric:tabular-nums }
+.prog .bar{ flex:1; height:12px; background:var(--violet-soft); border-radius:99px; overflow:hidden; min-width:60px }
+.prog .bar i{ display:block; height:100%; width:0; background:linear-gradient(90deg,var(--sun),var(--violet)); border-radius:99px; transition:width .5s }
+.vsel{ font:inherit; font-size:14px; border:2px solid var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink); padding:5px 6px; max-width:170px }
+.vnote{ font-size:13px; color:var(--muted); width:100% }
+.tabs{ display:flex; gap:8px; flex-wrap:wrap; position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); padding-block:10px }
+body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg) }
+.tab{ border:2px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:7px 16px; font-size:16px; font-weight:500; cursor:pointer; display:flex; gap:8px; align-items:center }
+.tab[aria-selected="true"]{ background:var(--violet); border-color:var(--violet); color:#fff }
+.tab small{ font-size:13px; opacity:.85; font-variant-numeric:tabular-nums }
+.tab.full::after{ content:"✓"; font-weight:800 }
+
+.page{ display:flex; flex-direction:column; gap:18px; padding-top:8px }
+.page[hidden],[hidden]{ display:none!important }
+.ex{ background:var(--surface); border:1.5px solid var(--line); border-radius:20px; padding:18px 18px 14px; display:flex; flex-direction:column; gap:12px; min-width:0 }
+.ex.special{ border-width:2px } .ex.pink{ border-color:var(--coral) } .ex.green{ border-color:var(--leaf) } .ex.yellow{ border-color:var(--sun) } .ex.violet{ border-color:var(--violet) } .ex.sky{ border-color:var(--sky) }
+.ex.done{ box-shadow:0 0 0 3px var(--ok-soft) }
+.q{ display:flex; gap:10px; align-items:flex-start; font-size:18px }
+.q .num{ flex:none; width:32px; height:32px; border-radius:10px; background:var(--violet-soft); color:var(--violet); display:grid; place-items:center; font-weight:800 }
+.q p{ margin:0; padding-top:2px }
+.tag{ align-self:flex-start; font-family:var(--display); font-weight:700; font-size:14px; border-radius:999px; padding:2px 12px; color:#fff }
+.tag.pink{ background:var(--coral) } .tag.green{ background:var(--leaf) } .tag.yellow{ background:var(--sun); color:#2b2200 } .tag.violet{ background:var(--violet) } .tag.sky{ background:var(--sky) }
+.part{ display:flex; flex-direction:column; gap:8px; padding:10px 12px; background:var(--surface-2); border-radius:14px }
+.part b.l{ color:var(--violet) }
+.hint{ background:var(--sky-soft); border-radius:12px; padding:8px 12px; font-size:15px }
+.rule{ background:var(--sun-soft); border:2px solid var(--sun); border-radius:16px; padding:10px 14px; font-size:17px }
+.row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+.lab{ color:var(--muted) }
+.let{ flex:none; width:28px; height:28px; border-radius:50%; border:2px solid var(--violet); color:var(--violet); display:inline-grid; place-items:center; font-weight:700; font-size:14px; font-family:var(--display) }
+.grid2{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px 20px }
+
+/* fractions */
+.fr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.1; font-family:var(--display); font-weight:700; margin:0 3px; font-size:.92em }
+.fr > span:first-child{ border-bottom:2px solid currentColor; padding:0 3px }
+.eq{ direction:ltr; unicode-bidi:bidi-override; display:inline-flex; align-items:center; gap:6px; font-size:21px; font-weight:500; white-space:nowrap }
+.eq.sm{ font-size:18px }
+input.n{ width:3.8em; font:inherit; font-family:var(--display); font-size:20px; text-align:center; direction:ltr; border:2.5px solid var(--line); border-radius:10px; padding:2px 4px; background:var(--field); color:var(--ink) }
+input.n:focus{ outline:3px solid var(--violet-soft); border-color:var(--violet) }
+input.n.ok{ border-color:var(--ok); background:var(--ok-soft) }
+input.n.bad{ border-color:var(--bad); background:var(--bad-soft); animation:shake .35s }
+.fra{ display:inline-flex; flex-direction:column; align-items:center; gap:3px; vertical-align:middle }
+.fra::before{ content:""; order:1; width:100%; border-top:2.5px solid currentColor }
+.fra input.n{ width:2.8em; font-size:18px; padding:0 2px }
+.fra input.n:last-child{ order:2 }
+.fra.ok input.n{ border-color:var(--ok); background:var(--ok-soft) }
+@keyframes shake{ 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+@keyframes pop{ 50%{transform:scale(1.12)} }
+@media (prefers-reduced-motion: reduce){ *{ animation:none!important; transition:none!important } }
+
+.fb{ min-height:28px; font-family:var(--display); font-weight:500; font-size:16px; border-radius:12px; padding:3px 12px; align-self:flex-start }
+.fb:empty{ padding:0; min-height:0 }
+.fb.good{ background:var(--ok-soft); color:var(--ok); animation:pop .35s } .fb.oops{ background:var(--bad-soft); color:var(--bad) } .fb.info{ background:var(--sky-soft); color:var(--sky) }
+
+.btn{ font-size:16px; font-weight:500; border:2px solid var(--line); background:var(--surface-2); color:var(--ink); border-radius:12px; padding:6px 14px; cursor:pointer }
+.btn:hover{ border-color:var(--violet) } .btn:focus-visible,.tab:focus-visible{ outline:3px solid var(--violet); outline-offset:2px }
+.btn.right{ border-color:var(--ok); background:var(--ok-soft); color:var(--ok) }
+.btn.wrong{ border-color:var(--bad); background:var(--bad-soft); color:var(--bad) }
+.choice{ display:flex; gap:10px; flex-wrap:wrap; align-items:center }
+.choice .btn .fr{ font-size:17px }
+.next{ align-self:center; background:var(--violet); border-color:var(--violet); color:#fff; font-size:18px; padding:9px 24px }
+
+/* tables */
+.tw{ overflow-x:auto; max-width:100% }
+table.dt{ border-collapse:separate; border-spacing:0; margin-inline:auto; border:2px solid var(--sun); border-radius:14px; overflow:hidden }
+table.dt th,table.dt td{ border-bottom:1.5px solid var(--line); border-left:1.5px solid var(--line); padding:6px 10px; text-align:center; font-family:var(--display); font-size:17px; font-variant-numeric:tabular-nums }
+table.dt th{ background:var(--sun-soft); font-weight:700 }
+table.dt tr:last-child td{ border-bottom:0 }
+table.dt td:first-child{ font-weight:700; background:var(--sun-soft) }
+table.dt td input.n{ width:3.6em; font-size:17px }
+
+/* painting */
+.paints{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px }
+.paint{ display:flex; flex-direction:column; align-items:center; gap:8px; background:var(--surface-2); border:2px solid var(--line); border-radius:16px; padding:10px }
+.paint.ok{ border-color:var(--ok); background:var(--ok-soft) }
+.paint .ttl{ font-family:var(--display); font-weight:700; font-size:18px; background:var(--sun-soft); border-radius:10px; padding:0 12px }
+.paint svg{ width:100%; max-width:320px; height:auto; direction:ltr }
+.paint .pt{ fill:var(--surface); stroke:var(--muted); stroke-width:1; cursor:pointer }
+.paint .pt.on{ fill:var(--paint) }
+.paint .ol{ fill:none; stroke:var(--ink); stroke-width:2.2; pointer-events:none }
+
+/* balls */
+.balls{ direction:ltr; display:flex; gap:2px; font-size:24px; letter-spacing:1px; flex-wrap:wrap }
+.tb{ display:inline-block; width:.95em; height:.95em; border-radius:50%; vertical-align:-0.12em; background:radial-gradient(circle at 35% 35%, #f1fb6a, #c9dc1f 70%); border:2px solid #8f9e12; box-sizing:border-box; margin:0 .04em }
+.brow{ display:flex; align-items:center; gap:10px; padding:4px 0; border-bottom:1.5px dashed var(--line) }
+
+/* whole-from-part bars */
+.wbs{ display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:12px }
+.wb{ display:flex; flex-direction:column; gap:8px; align-items:center; background:var(--surface-2); border-radius:16px; padding:10px }
+.wb svg{ width:100%; max-width:320px; height:auto; direction:ltr }
+.wb svg .sg{ fill:var(--surface); stroke:var(--ink); stroke-width:1.5 }
+.wb svg .sg.k{ fill:var(--sun-soft) }
+.wb svg text{ fill:currentColor; font-family:Rubik,Arial; font-weight:700; font-size:15px }
+
+/* pizza & venn */
+.pizzas{ display:flex; gap:14px; flex-wrap:wrap; justify-content:center }
+.pizzas svg{ width:92px; height:92px }
+.venn{ position:relative; width:100%; max-width:480px; margin-inline:auto; direction:ltr }
+.venn svg{ width:100%; height:auto; display:block }
+.venn input.n{ position:absolute; transform:translate(-50%,-50%); width:3em; font-size:18px }
+.venn .cA{ fill:var(--sky-soft); stroke:var(--sky); stroke-width:2.5; fill-opacity:.8 }
+.venn .cB{ fill:var(--sun-soft); stroke:var(--sun); stroke-width:2.5; fill-opacity:.7 }
+.venn text{ font-family:Rubik,Arial; font-weight:700; font-size:16px }
+
+/* help & side-calculation */
+.q p{ flex:1 }
+.helpbtn{ flex:none; align-self:flex-start; font-size:15px; padding:4px 12px; background:var(--sun-soft); border-color:var(--sun); white-space:nowrap }
+.calcbtn{ font-size:15px; padding:1px 6px; border-radius:9px; margin-inline:3px; line-height:1.3; border-width:1.5px }
+dialog.dlg{ border:0; border-radius:20px; padding:0; width:min(580px, calc(100vw - 24px)); max-height:86vh; background:var(--surface); color:var(--ink); direction:rtl; box-shadow:0 20px 60px rgba(0,0,0,.3) }
+dialog.dlg::backdrop{ background:rgba(20,16,40,.5) }
+.dlg .dh{ display:flex; align-items:center; gap:8px; padding:12px 14px; border-bottom:1.5px solid var(--line); flex-wrap:wrap }
+.dlg .dh h2{ margin:0; font-family:var(--display); font-size:20px; flex:1; min-width:160px }
+.dlg .db{ padding:14px; display:flex; flex-direction:column; gap:10px; overflow:auto; max-height:calc(86vh - 70px) }
+.dlg .x{ font-size:18px; padding:2px 10px }
+.hstep{ background:var(--surface-2); border:2px solid var(--line); border-radius:14px; padding:8px 12px; transition:border-color .2s, background .2s }
+.hstep.reading{ border-color:var(--violet); background:var(--violet-soft) }
+.hvis{ display:flex; flex-direction:column; align-items:center; gap:4px; background:var(--sun-soft); border-radius:14px; padding:10px; font-family:var(--display); font-weight:500 }
+.hbar,.hpaint{ width:100%; max-width:300px; height:auto; direction:ltr }
+.hbar rect,.hpaint rect{ fill:var(--surface); stroke:var(--ink); stroke-width:1.5 }
+.hbar rect.on,.hpaint rect.on{ fill:var(--paint) }
+.hbar text{ fill:var(--ink); font-family:Rubik,Arial; font-weight:700; font-size:15px }
+.hpaint .ol{ fill:none; stroke-width:2.5 }
+.vmsg{ font-size:13px; color:var(--muted) }
+.hsec{ display:flex; flex-direction:column; gap:8px; border-top:2px dashed var(--line); padding-top:8px }
+.vmsg + .hsec{ border-top:0; padding-top:0 }
+.hsech{ display:flex; align-items:center; gap:8px }
+.hsech h3{ margin:0; font-family:var(--display); font-size:18px; flex:1; color:var(--violet) }
+.hsech .btn{ font-size:14px; padding:2px 10px }
+.rv{ font-size:14px; padding:1px 9px; border-color:var(--violet); background:var(--violet-soft); vertical-align:middle }
+.rvd{ color:var(--violet); font-family:var(--display); font-size:19px; background:var(--violet-soft); border-radius:8px; padding:0 8px }
+.tip{ display:block; color:var(--muted); font-size:14px; margin-top:4px }
+.hin{ display:inline-flex; align-items:center; gap:4px; vertical-align:middle; flex-wrap:wrap }
+.hin input.hn{ width:4.2em; font-size:17px; padding:1px 3px }
+.hin input.hn.peek{ border-color:var(--sun); background:var(--sun-soft); color:var(--ink) }
+.hin input.hn:disabled{ opacity:1; -webkit-text-fill-color:var(--ink) }
+.hfb{ font-size:13px; color:var(--muted); font-family:var(--display) }
+.hgen{ background:var(--surface-2); border:2px solid var(--line); border-radius:14px; padding:6px 12px }
+.hgen summary{ cursor:pointer; font-family:var(--display); font-weight:700; padding:4px 0 }
+.hgen[open]{ display:flex; flex-direction:column; gap:8px; padding-bottom:10px }
+.cstep{ background:var(--surface-2); border:2px solid var(--line); border-radius:14px; padding:8px 12px; display:flex; flex-direction:column; gap:6px }
+.cstep.done{ border-color:var(--ok); background:var(--ok-soft) }
+.cstep .cfb{ font-size:15px; font-family:var(--display) }
+.cstep .cfb.bad{ color:var(--bad) } .cstep .cfb.ok{ color:var(--ok) }
+.cfinal{ text-align:center; display:flex; flex-direction:column; gap:8px; align-items:center; font-size:18px }
+.finale{ text-align:center; background:var(--sun-soft); border:2px solid var(--sun); border-radius:20px; padding:18px; font-family:var(--display); font-size:20px; font-weight:700 }
+.foot{ display:flex; justify-content:center; padding-top:24px }
+@media (max-width:560px){ .balls{ font-size:19px } .eq{ font-size:19px } }
+/* mixed numbers */
+.mx{ direction:ltr; unicode-bidi:isolate; display:inline-flex; align-items:center; font-family:var(--display); font-weight:700; gap:1px }
+.mx .fr{ margin-left:2px }
+.mix{ display:inline-flex; align-items:center; gap:4px; direction:ltr; vertical-align:middle }
+.mix input.mw{ width:2.4em }
+.mf{ display:inline-flex; flex-direction:column; align-items:center; gap:3px; vertical-align:middle }
+.mf::before{ content:""; order:1; width:100%; border-top:2.5px solid currentColor }
+.mf input.n{ width:2.6em; font-size:18px; padding:0 2px }
+.mf input.n:last-child{ order:2 }
+.mix.ok input.n{ border-color:var(--ok); background:var(--ok-soft) }
+.mix.bad input.n{ border-color:var(--bad); background:var(--bad-soft) }
+.dec .eq{ flex-wrap:wrap; white-space:normal; row-gap:8px }
+.slot{ display:inline-flex; flex-direction:column; align-items:center; gap:2px }
+.slot small{ font-family:var(--body); font-size:13px; color:var(--muted); direction:rtl }
+.pic{ display:flex; flex-direction:column; align-items:center; gap:4px; background:var(--surface-2); border-radius:16px; padding:10px }
+.pic svg{ width:100%; max-width:620px; height:auto; direction:ltr }
+.pic .cap{ font-size:14px; color:var(--muted); text-align:center }
+.pic text{ font-family:Rubik,Arial; font-weight:700; fill:var(--ink) }
+.dot{ display:inline-block; width:.85em; height:.85em; border-radius:50%; vertical-align:-0.08em; border:1.5px solid rgba(0,0,0,.25) }
+.starpicks{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px }
+.starpick{ display:flex; flex-direction:column; align-items:center; gap:8px; background:var(--surface-2); border:2px solid var(--line); border-radius:16px; padding:10px }
+.starpick.ok{ border-color:var(--ok); background:var(--ok-soft) }
+.starpick .ttl{ font-family:var(--display); font-weight:700; font-size:18px; background:var(--sun-soft); border-radius:10px; padding:0 12px }
+.starpick svg{ width:100%; max-width:260px; height:auto; direction:ltr }
+.starpick .st{ fill:var(--surface); stroke:var(--muted); stroke-width:1.4; cursor:pointer }
+.starpick .st.on{ fill:var(--sun); stroke:#b07d00 }
+.ex-box{ background:var(--sky-soft); border:2px solid var(--sky); border-radius:16px; padding:10px 14px; display:flex; flex-direction:column; gap:4px }
+.ex-box b.t{ color:var(--sky); font-family:var(--display) }
+.prow{ display:flex; flex-direction:column; gap:6px; padding:8px 12px; background:var(--surface-2); border-radius:14px }
+.prow .who{ font-family:var(--display); font-weight:700; color:var(--violet) }
+.sym{ direction:ltr; unicode-bidi:isolate; display:inline-block; font-family:var(--display); font-weight:700 }
+.choice .btn .sym{ min-width:1.2em }
+/* sl-layout:start */
+/* ===== new layout: exercises (right) + work panel (left) ===== */
+body{ margin:0; background:linear-gradient(180deg,#ece9fb 0,#f4f2fb 220px) }
+.sl-app{ display:flex; flex-direction:column; min-height:100vh }
+.sl-appbar{ display:flex; align-items:center; gap:10px; padding:10px 18px; position:relative }
+.sl-appbar .sl-ttl{ position:absolute; left:50%; transform:translateX(-50%); margin:0; font-family:var(--display); font-weight:800; font-size:clamp(22px,3.4vw,34px); color:#2a2463; white-space:nowrap; pointer-events:none }
+.sl-appbar .sl-ttl::after{ content:""; display:block; height:7px; margin:-2px auto 0; width:70%; border-radius:99px; background:var(--sun); opacity:.75; transform:rotate(-1.5deg) }
+.sl-appbar .sl-sp{ flex:1 }
+.sl-abtn{ display:inline-flex; align-items:center; gap:8px; font-family:var(--display); font-size:15px; border:1.5px solid #cfc9f0; background:#fff; color:#2a2463; border-radius:999px; padding:7px 14px; cursor:pointer; min-height:40px }
+.sl-abtn.sl-ic{ width:42px; justify-content:center; padding:0 }
+.sl-abtn:hover{ border-color:var(--violet) }
+.sl-abtn[aria-pressed="true"]{ background:var(--violet-soft); border-color:var(--violet) }
+.sl-cols{ display:flex; gap:18px; padding:0 18px 18px; flex:1; min-height:0 }
+.sl-ws{ flex:1 1 60%; min-width:0; background:#fff; border:1.5px solid #e3dff6; border-radius:28px; box-shadow:0 6px 24px rgba(80,60,180,.07) }
+.sl-ws .wrap{ max-width:none; padding:0 22px 40px }
+.sl-side{ flex:0 0 40%; max-width:620px; min-width:300px; display:flex; flex-direction:column; gap:14px }
+.sl-app.sl-noside .sl-side{ display:none }
+.sl-app.sl-noside .sl-ws .wrap{ max-width:900px; margin:0 auto }
+
+/* desktop / tablet: the whole layout fits the screen, each side scrolls on its own */
+@media (min-width:761px){
+  .sl-app{ height:100vh; min-height:0 }
+  .sl-cols{ overflow:hidden }
+  .sl-ws{ overflow-y:auto; overscroll-behavior:contain }
+  .sl-side .sl-shut, .sl-fabside{ display:none !important }
+}
+
+/* top of the exercise column: name, stars, how-to, page tabs */
+.sl-ws .top{ padding-block:16px 0; gap:10px }
+.sl-ws .title h1{ display:none }
+.sl-ws .title .sub{ display:none }
+.sl-wshead{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; border-bottom:1.5px solid #eeebfa; padding-bottom:12px }
+.sl-who{ display:inline-flex; align-items:center; gap:8px; font-family:var(--display); font-weight:800; font-size:22px; color:#2a2463 }
+.sl-who .sl-av{ width:38px; height:38px; border-radius:50%; background:var(--violet-soft); display:grid; place-items:center; font-size:20px }
+.sl-ws .prog{ flex:1; border:0; padding:0; background:none; min-width:200px }
+.sl-pstars{ font-size:20px; letter-spacing:1px; white-space:nowrap }
+.sl-pstars b{ font-family:var(--display); font-size:17px; color:#2a2463; margin-inline-start:4px; letter-spacing:0 }
+details.sl-howto{ align-self:flex-start }
+details.sl-howto summary{ list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; font-family:var(--display); border:1.5px solid #cfc9f0; border-radius:999px; padding:5px 14px; color:#2a2463; background:#fff }
+details.sl-howto summary::-webkit-details-marker{ display:none }
+details.sl-howto summary b{ background:var(--violet); color:#fff; border-radius:50%; width:22px; height:22px; display:grid; place-items:center; font-size:14px }
+details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; color:var(--muted); max-width:640px }
+.sl-ws .tabs{ background:#fff; padding-block:12px }
+.sl-ws .tab{ border-radius:16px; padding:8px 18px; border-color:#dcd7f3 }
+
+/* exercise cards with a coloured title strip, like the design */
+.sl-ws .ex{ border-radius:24px; border:1.5px solid #ebe7f8 !important; box-shadow:0 3px 14px rgba(80,60,180,.06); padding:10px 18px 16px }
+.sl-ws .ex > .tag, .sl-ws .ex .q .num{ display:none }
+.sl-exh{ display:flex; align-items:center; gap:12px; margin:0 -8px 2px; padding:6px 8px 6px 10px; border-radius:999px; background:var(--violet-soft) }
+.sl-exh .sl-exn{ flex:none; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; color:#fff; font-family:var(--display); font-weight:800; font-size:21px; background:var(--violet) }
+.sl-exh .sl-ext{ flex:1; font-family:var(--display); font-weight:800; font-size:21px; color:#2a2463 }
+.sl-exh .helpbtn{ background:#fff; border-color:transparent; font-size:15px; padding:5px 12px }
+.sl-exh.sl-pink{ background:#fde4ea } .sl-exh.sl-pink .sl-exn{ background:#ef7f95 }
+.sl-exh.sl-yellow{ background:#fff1c9 } .sl-exh.sl-yellow .sl-exn{ background:#f0b323 }
+.sl-exh.sl-green{ background:#dcf1dc } .sl-exh.sl-green .sl-exn{ background:#4fa95f }
+.sl-exh.sl-sky{ background:#dfeefb } .sl-exh.sl-sky .sl-exn{ background:#3d8fd1 }
+.sl-exh.sl-violet{ background:#ebe7fb } .sl-exh.sl-violet .sl-exn{ background:#7a6bd0 }
+.sl-ws .q{ font-size:18px }
+
+/* ---------- work panel ---------- */
+.sl-card{ background:#fff; border:1.5px solid #e3dff6; border-radius:24px; box-shadow:0 6px 24px rgba(80,60,180,.07); display:flex; flex-direction:column; min-height:auto; overflow:hidden; overflow:clip; transition:flex-grow .25s }
+.sl-card.sl-sd-nb{ flex:1.25 1 0 } .sl-card.sl-sd-wb{ flex:1 1 0 }
+.sl-side[data-big="wb"] .sl-card.sl-sd-nb{ flex-grow:.8 } .sl-side[data-big="wb"] .sl-card.sl-sd-wb{ flex-grow:1.5 }
+.sl-stabs{ display:flex; gap:6px; padding:8px 8px 0; background:#f6f4fd }
+.sl-stab{ flex:1; display:flex; align-items:center; justify-content:center; gap:8px; font-family:var(--display); font-weight:700; font-size:17px; border:0; border-radius:16px 16px 0 0; padding:9px 10px; cursor:pointer; background:#fff; color:#3c3480; border:1.5px solid #e3dff6; border-bottom:0 }
+.sl-stab svg{ width:22px; height:22px; flex:none }
+.sl-stab[aria-selected="true"]{ background:#6f5fd0; color:#fff; border-color:#6f5fd0 }
+.sl-pad{ position:relative; flex:1; min-height:120px; margin:10px; border-radius:14px; overflow:hidden; touch-action:none; background:#fff; border:1.5px solid #e6e3f3 }
+.sl-pad.sl-grid{ background-color:#fbfdff; background-image:linear-gradient(#bfe0f4 1px,transparent 1px),linear-gradient(90deg,#bfe0f4 1px,transparent 1px); background-size:26px 26px; background-position:-1px -1px; border-color:#bfe0f4 }
+.sl-pad canvas{ position:absolute; inset:0; width:100%; height:100%; display:block }
+.sl-pad.sl-typing{ cursor:text }
+.sl-pad .sl-tx{ position:absolute; unicode-bidi:isolate; white-space:normal; max-width:calc(100% - 8px); flex-wrap:wrap; row-gap:4px; font-family:"Comic Sans MS","Segoe Print",var(--display); color:#2a3ea8; line-height:1.15; padding:0 3px; outline:none; border-radius:6px; min-width:12px; display:flex; align-items:center; gap:5px }
+.sl-pad .sl-tx.sl-editing{ background:rgba(111,95,208,.08); box-shadow:0 0 0 2px #b9b0f0; display:block }
+.sl-pad .sl-tx .sl-f{ display:inline-flex; flex-direction:column; align-items:center; line-height:1.05 }
+.sl-pad .sl-tx .sl-f > span:first-child{ border-bottom:2px solid currentColor; padding:0 2px }
+.sl-pad:not(.sl-typing) .sl-tx{ pointer-events:none }
+.sl-tools{ display:flex; align-items:center; gap:5px; padding:4px 10px 10px; flex-wrap:wrap }
+@media (max-width:1280px){ .sl-tb{ width:35px !important; height:35px !important; border-radius:10px } .sl-tb svg{ width:19px; height:19px } .sl-dot2{ width:22px !important; height:22px !important } .sl-tools .sl-sep{ margin:0 1px } }
+.sl-pad.sl-typing{ touch-action:auto; cursor:text; background-image:none }
+.sl-pad.sl-typing{ --cell:26px }
+.sl-doc{ position:absolute; inset:0; overflow-y:auto; overscroll-behavior:contain; padding:0 4px calc(var(--cell) * 2); direction:ltr; background-color:#fbfdff; background-image:linear-gradient(#bfe0f4 1px,transparent 1px),linear-gradient(90deg,#bfe0f4 1px,transparent 1px); background-size:var(--cell) var(--cell); background-position:-1px -1px; background-attachment:local }
+.sl-ln{ min-height:calc(var(--cell) * 2); line-height:calc(var(--cell) * 2); font-size:calc(var(--cell) * .85); padding:0 calc(var(--cell) * .3); outline:none; white-space:pre-wrap; overflow-wrap:anywhere; direction:ltr; text-align:left; font-family:"Comic Sans MS","Segoe Print",var(--display); color:#2a3ea8; border-radius:8px; letter-spacing:.02em }
+.sl-ln.sl-editing{ background:rgba(111,95,208,.07); box-shadow:inset 0 0 0 2px #b9b0f0; letter-spacing:.06em }
+.sl-f{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.08; font-size:.86em; margin:0 3px }
+.sl-f > span:first-child{ border-bottom:2px solid currentColor; padding:0 3px }
+.sl-ln sup, .sl-k sup{ font-size:.62em; line-height:0; vertical-align:.75em; margin-left:1px }
+.sl-rt{ display:inline-flex; align-items:flex-start; vertical-align:middle; line-height:1.2; white-space:nowrap }
+.sl-rs{ font-size:1.12em; line-height:1.05; margin-right:-1px }
+.sl-rad{ border-top:2px solid currentColor; padding:0 3px 0 2px; margin-top:.12em; line-height:1.15 }
+.sl-rad .sl-f{ font-size:.8em }
+.sl-kp{ display:grid; grid-template-columns:repeat(7,1fr); gap:5px; padding:0 10px 6px }
+.sl-kp[hidden]{ display:none }
+.sl-card > :not(.sl-pad){ flex:none }
+.sl-side:has(#nbKeys:not([hidden])) .sl-card.sl-sd-nb{ flex-grow:2.3 }
+.sl-side[data-big="wb"]:has(#nbKeys:not([hidden])) .sl-card.sl-sd-nb{ flex-grow:1.3 }
+.sl-k > span{ display:inline-block; white-space:nowrap; line-height:1 }
+.sl-k > span > sup{ vertical-align:.6em; font-size:.65em }
+.sl-k{ height:38px; min-width:0; border-radius:10px; border:1.5px solid #e3dff6; background:#fff; color:#2a2463; font-family:var(--display); font-weight:700; font-size:20px; padding:0; cursor:pointer; display:grid; place-items:center; touch-action:manipulation; -webkit-user-select:none; user-select:none }
+.sl-k:active{ background:#ebe7fb; transform:translateY(1px) }
+.sl-k.sl-dig{ background:#f3f1fd }
+.sl-k.sl-fn{ background:#e9e5fb; color:#5a4cc0 }
+.sl-k .sl-f{ font-size:13px; line-height:1.05 }
+.sl-k .sl-rt{ font-size:17px }
+.sl-kp.sl-small{ gap:3px; padding-bottom:4px }
+.sl-kp.sl-small .sl-k{ height:30px; font-size:15px; border-radius:8px }
+.sl-kp.sl-small .sl-k .sl-f{ font-size:10px }
+.sl-kp.sl-small .sl-k .sl-rt{ font-size:13px }
+@media (max-width:760px){ .sl-k{ height:38px }
+  .sl-side[data-big="nb"] .sl-card.sl-sd-wb{ display:none }
+  .sl-side[data-big="nb"] .sl-card.sl-sd-nb{ flex:1 1 0 !important }
+  .sl-side[data-big="wb"] .sl-card.sl-sd-nb{ flex:none !important }
+  .sl-side[data-big="wb"] .sl-card.sl-sd-nb > :not(.sl-stabs){ display:none }
+  .sl-side[data-big="wb"] .sl-card.sl-sd-wb{ flex:1 1 0 !important }
+}
+.sl-hint{ position:absolute; z-index:2; inset:auto 12px 12px auto; max-width:min(330px,80%); display:flex; gap:10px; align-items:flex-start; background:rgba(255,255,255,.92); border:1.5px dashed #b9b0f0; border-radius:14px; padding:10px 12px; font-size:15px; color:#4a4380; pointer-events:none; line-height:1.5 }
+.sl-hint svg{ width:26px; height:26px; flex:none; color:#6f5fd0 }
+.sl-hint[hidden]{ display:none }
+.sl-hint .sl-ex{ display:flex; flex-wrap:wrap; gap:2px 12px; margin:3px 0 }
+.sl-hint bdi{ font-weight:800; color:#2a3ea8 }
+@media (max-width:760px){ .sl-hint{ font-size:13px; padding:7px 9px; inset:auto 8px 8px 8px; max-width:none } .sl-hint svg{ display:none } }
+.sl-tb.sl-wide{ font-size:22px; font-weight:800; font-family:var(--display) }
+.sl-tb .sl-f{ display:inline-flex; flex-direction:column; align-items:center; font-size:12px; line-height:1.05 }
+.sl-tb .sl-f > span:first-child{ border-bottom:2px solid currentColor; padding:0 2px }
+.sl-tools .sl-sep{ width:1.5px; height:26px; background:#e3dff6; margin:0 4px }
+.sl-tb{ width:40px; height:40px; border-radius:12px; border:1.5px solid #e3dff6; background:#fff; display:grid; place-items:center; cursor:pointer; font-size:19px; padding:0; color:#2a2463 }
+.sl-tb[aria-pressed="true"]{ background:#ebe7fb; border-color:#7a6bd0 }
+.sl-tb svg{ width:22px; height:22px }
+.sl-dot2{ width:26px; height:26px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1.5px #d6d2ea; cursor:pointer; padding:0 }
+.sl-dot2[aria-pressed="true"]{ box-shadow:0 0 0 3px #2f6fe0 }
+.sl-tsize{ height:40px; border-radius:12px; border:1.5px solid #e3dff6; background:#fff; font:inherit; font-size:15px; padding:0 6px; color:#2a2463 }
+.sl-tb.sl-warn{ background:#fde3e0; border-color:#c9443b }
+.sl-side .sl-shut{ align-self:flex-end }
+
+/* ---------- phone: the work panel is a drawer that can be hidden ---------- */
+@media (max-width:760px){
+  .sl-appbar{ padding:8px 10px; flex-wrap:wrap }
+  .sl-appbar .sl-ttl{ position:static; transform:none; order:-1; width:100%; text-align:center; font-size:24px }
+  .sl-appbar .sl-hidephone{ display:none }
+  .sl-cols{ padding:0 8px 80px; display:block }
+  .sl-ws{ border-radius:20px }
+  .sl-ws .wrap{ padding:0 10px 30px }
+  .sl-side{ position:fixed; inset:auto 0 0 0; height:86vh; max-width:none; min-width:0; z-index:40; background:#f1eefc; padding:10px; border-radius:24px 24px 0 0; box-shadow:0 -10px 40px rgba(40,30,110,.28); transform:translateY(105%); transition:transform .28s ease; display:flex !important }
+  .sl-app.sl-sideopen .sl-side{ transform:none }
+  .sl-app.sl-noside .sl-side{ display:flex !important }
+  .sl-fabside{ position:fixed; left:14px; bottom:16px; z-index:30; background:#6f5fd0; color:#fff; border-color:#6f5fd0; box-shadow:0 6px 18px rgba(60,40,160,.35); font-size:17px; padding:10px 18px }
+  .sl-app.sl-sideopen .sl-fabside{ display:none }
+  .sl-exh .sl-ext{ font-size:18px } .sl-exh .sl-exn{ width:34px; height:34px; font-size:18px }
+  .sl-exh{ flex-wrap:wrap; border-radius:20px }
+}
+@media (prefers-color-scheme:dark){
+  body{ background:var(--bg) }
+  .sl-ws,.sl-card,.sl-stab,.sl-abtn,.sl-tb,.sl-tsize,.sl-ws .tabs,details.sl-howto summary{ background:var(--surface); color:var(--ink); border-color:var(--line) }
+  .sl-appbar .sl-ttl,.sl-who,.sl-exh .sl-ext,.sl-pstars b{ color:var(--ink) }
+  .sl-exh,.sl-exh.sl-pink,.sl-exh.sl-yellow,.sl-exh.sl-green,.sl-exh.sl-sky,.sl-exh.sl-violet{ background:var(--surface-2) }
+  .sl-stabs{ background:var(--surface-2) }
+}
+
+/* smaller windows: nothing is cut off; the work side scrolls, the keypad gets compact */
+@media (min-width:761px){
+  .sl-side{ overflow-y:auto; overscroll-behavior:contain; padding-bottom:2px; scrollbar-width:thin }
+  #nbPad{ min-height:110px } #wbPad{ min-height:90px }
+}
+@media (min-width:761px) and (max-height:860px){
+  .sl-kp{ gap:3px; padding-bottom:4px } .sl-k{ height:31px; font-size:16px; border-radius:8px }
+  .sl-k .sl-f{ font-size:10px } .sl-k .sl-rt{ font-size:13px } .sl-k.sl-unit{ font-size:12px }
+  .sl-stab{ padding:6px 10px; font-size:16px } .sl-tools{ padding:3px 10px 7px }
+}
+@media (min-width:761px) and (max-height:640px){ .sl-kp.sl-small .sl-k, .sl-k{ height:27px; font-size:14px } }
+.sl-k.sl-unit{ font-size:14px; font-weight:700 }
+@media (max-width:760px){ .sl-side{ overflow-y:auto; overscroll-behavior:contain } #nbPad{ min-height:120px } }
+.sl-pad.sl-wbgrid{ background-color:#fbfdff; background-image:linear-gradient(#cfe6f6 1px,transparent 1px),linear-gradient(90deg,#cfe6f6 1px,transparent 1px); background-size:26px 26px; background-position:-1px -1px }
+.sl-tools.sl-geo{ background:#f6f4fd; border-top:1.5px solid #ebe7f8; padding-top:6px }
+.sl-tools[hidden]{ display:none }
+.sl-geolbl{ font-family:var(--display); font-weight:700; color:#5a4cc0; font-size:15px; margin-inline-end:4px }
+/* sl-layout:end */
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="title">
+      <h1>תרגול נוסף אחרי מחלה 🏠</h1>
+      <div class="sub">שלום אמה! 👋 כאן תרגילים על הנושאים שלמדתם בעמודים 150–157: כפל וחילוק בפילוג. בכל תרגיל אפשר ללחוץ על 💡 איך פותרים? ולקבל הסבר צעד אחרי צעד. כותבים תשובה ולוחצים Enter, ועל כל תשובה נכונה מקבלים כוכב ⭐. בהצלחה!</div>
+    </div>
+    <div class="prog" aria-live="polite"><span class="stars">⭐ <span id="sc">0</span> / <span id="tot">0</span></span><span class="bar"><i id="barfill"></i></span>
+      <button class="btn" type="button" id="snd" aria-pressed="true">🔊 צלילים</button>
+      <select class="vsel" id="vsel" aria-label="איזה קול מדבר" hidden></select>
+      <span class="vnote" id="vnote" hidden>🗣️ לא מצאתי במחשב קול של אישה בעברית, אז יש רק צלילים. כדי לשמוע עידוד בקול של אישה, פתחי את הדף בדפדפן Microsoft Edge.</span></div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="עמודים">
+    <button class="tab" role="tab" data-p="1" id="tab-1">1 כפל בפילוג <small></small></button>
+    <button class="tab" role="tab" data-p="2" id="tab-2">2 חילוק בפילוג <small></small></button>
+    <button class="tab" role="tab" data-p="3" id="tab-3">3 בעיות מילוליות <small></small></button>
+  </nav>
+
+  <main>
+  <!-- ================= עמוד 1: כפל בפילוג ================= -->
+  <section class="page" data-page="1">
+    <div class="ex special pink">
+      <span class="tag pink">✖️ כפל בפילוג</span>
+      <div class="q"><span class="num">1</span><p>כשכופלים מספר גדול בספרה אחת, מפרקים אותו לחלקים שקל לכפול. לדוגמה: <span class="eq sm">708 × 4 = 700 × 4 + 8 × 4 = 2,800 + 32 = 2,832</span>. כפלי בפילוג:</p></div>
+      <div class="grid2">
+        <div class="row"><span class="let">א</span><span class="eq">605 × 3 = <input class="n" id="u1" data-a="1815" data-trap="195" data-trapmsg="600 × 3 = 1,800 ולא 180. שימי לב לאפסים!" data-hint="פרקי: 605 = 600 + 5. כמה זה 600 × 3?"></span></div>
+        <div class="row"><span class="let">ב</span><span class="eq">4,003 × 2 = <input class="n" id="u2" data-a="8006" data-trap="86" data-trapmsg="4,000 × 2 = 8,000 ולא 80. שימי לב לאלפים!" data-hint="פרקי: 4,003 = 4,000 + 3. כמה זה 4,000 × 2?"></span></div>
+        <div class="row"><span class="let">ג</span><span class="eq">2,100 × 4 = <input class="n" id="u3" data-a="8400" data-trap="840" data-trapmsg="2,100 × 4: אל תשכחי את האפס! 2,000 × 4 = 8,000." data-hint="פרקי: 2,100 = 2,000 + 100. כפלי כל חלק ב-4."></span></div>
+        <div class="row"><span class="let">ד</span><span class="eq">7,005 × 5 = <input class="n" id="u4" data-a="35025" data-trap="3525" data-trapmsg="7,000 × 5 = 35,000 ולא 3,500. שימי לב לספרות!" data-hint="פרקי: 7,005 = 7,000 + 5. כמה זה 7,000 × 5?"></span></div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special green">
+      <span class="tag green">🔍 מצאי את הגורם החסר</span>
+      <div class="q"><span class="num">2</span><p>השלימי 2, 3 או 4:</p></div>
+      <div class="grid2">
+        <div class="row"><span class="let">א</span><span class="eq">3,100 × <input class="n" id="u5" data-a="3" data-hint="חלקי 9,300 ב-3,100."> = 9,300</span></div>
+        <div class="row"><span class="let">ב</span><span class="eq">2,005 × <input class="n" id="u6" data-a="4" data-hint="חלקי 8,020 ב-2,005."> = 8,020</span></div>
+        <div class="row"><span class="let">ג</span><span class="eq"><input class="n" id="u7" data-a="2" data-hint="חלקי 8,020 ב-4,010."> × 4,010 = 8,020</span></div>
+        <div class="row"><span class="let">ד</span><span class="eq"><input class="n" id="u8" data-a="3" data-hint="חלקי 3,600 ב-1,200."> × 1,200 = 3,600</span></div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special yellow">
+      <span class="tag yellow">📊 טבלאת כפל</span>
+      <div class="q"><span class="num">3</span><p>השלימי את הטבלה. כל תא הוא מכפלת המספר בשורה במספר בעמודה.</p></div>
+      <div class="tw"><table class="dt">
+        <tr><th>×</th><th>3</th><th>5</th></tr>
+        <tr><td>103</td><td>309</td><td><input class="n" id="u9" data-a="515" data-hint="כפלי 103 × 5. פרקי: 100 × 5 + 3 × 5."></td></tr>
+        <tr><td><input class="n" id="u10" data-a="204" data-hint="אם המכפלה ב-3 היא 612, חלקי 612 ÷ 3."></td><td>612</td><td>1,020</td></tr>
+        <tr><td>205</td><td><input class="n" id="u11" data-a="615" data-hint="כפלי 205 × 3. פרקי: 200 × 3 + 5 × 3."></td><td>1,025</td></tr>
+      </table></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <button class="btn next" type="button" data-go="2">לעמוד 2 ←</button>
+  </section>
+
+  <!-- ================= עמוד 2: חילוק בפילוג ================= -->
+  <section class="page" data-page="2" hidden>
+    <div class="ex special sky">
+      <span class="tag sky">➗ חילוק בפילוג</span>
+      <div class="q"><span class="num">4</span><p>כשמחלקים, מפרקים את המספר לחלקים שקל לחלק. לדוגמה: <span class="eq sm">364 ÷ 7 = 350 ÷ 7 + 14 ÷ 7 = 50 + 2 = 52</span>. חלקי בפילוג:</p></div>
+      <div class="grid2">
+        <div class="row"><span class="let">א</span><span class="eq">486 ÷ 6 = <input class="n" id="u12" data-a="81" data-trap="9" data-trapmsg="שימי לב: מחלקים 480 (ולא 48) ב-6. 480 ÷ 6 = 80." data-hint="פרקי: 486 = 480 + 6. כמה זה 480 ÷ 6?"></span></div>
+        <div class="row"><span class="let">ב</span><span class="eq">328 ÷ 4 = <input class="n" id="u13" data-a="82" data-trap="10" data-trapmsg="שימי לב: מחלקים 320 (ולא 32) ב-4. 320 ÷ 4 = 80." data-hint="פרקי: 328 = 320 + 8. כמה זה 320 ÷ 4?"></span></div>
+        <div class="row"><span class="let">ג</span><span class="eq">735 ÷ 7 = <input class="n" id="u14" data-a="105" data-trap="15" data-trapmsg="שימי לב: מחלקים 700 (ולא 70) ב-7. 700 ÷ 7 = 100." data-hint="פרקי: 735 = 700 + 35. כמה זה 700 ÷ 7?"></span></div>
+        <div class="row"><span class="let">ד</span><span class="eq">510 ÷ 5 = <input class="n" id="u15" data-a="102" data-trap="12" data-trapmsg="שימי לב: מחלקים 500 (ולא 50) ב-5. 500 ÷ 5 = 100." data-hint="פרקי: 510 = 500 + 10. כמה זה 500 ÷ 5?"></span></div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special violet">
+      <span class="tag violet">➗ חלקי ב-2</span>
+      <div class="q"><span class="num">5</span><p>חלקי. פרקי כל מספר לחלקים שנוח לחלק ב-2:</p></div>
+      <div class="grid2">
+        <div class="row"><span class="let">א</span><span class="eq">4,006 ÷ 2 = <input class="n" id="u16" data-a="2003" data-hint="4,000 ÷ 2 = 2,000. 6 ÷ 2 = 3. חברי."></span></div>
+        <div class="row"><span class="let">ב</span><span class="eq">6,010 ÷ 2 = <input class="n" id="u17" data-a="3005" data-hint="6,000 ÷ 2 = 3,000. 10 ÷ 2 = 5. חברי."></span></div>
+        <div class="row"><span class="let">ג</span><span class="eq">7,200 ÷ 2 = <input class="n" id="u18" data-a="3600" data-hint="פרקי: 7,200 = 7,000 + 200. חלקי כל חלק ב-2."></span></div>
+        <div class="row"><span class="let">ד</span><span class="eq">5,014 ÷ 2 = <input class="n" id="u19" data-a="2507" data-hint="5,000 ÷ 2 = 2,500. 14 ÷ 2 = 7. חברי."></span></div>
+        <div class="row"><span class="let">ה</span><span class="eq">9,030 ÷ 2 = <input class="n" id="u20" data-a="4515" data-hint="9,000 ÷ 2 = 4,500. 30 ÷ 2 = 15. חברי."></span></div>
+        <div class="row"><span class="let">ו</span><span class="eq">3,802 ÷ 2 = <input class="n" id="u21" data-a="1901" data-hint="3,800 ÷ 2 = 1,900. 2 ÷ 2 = 1. חברי."></span></div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special pink">
+      <span class="tag pink">🕵️ מצאי את הטעות</span>
+      <div class="q"><span class="num">6</span><p>נועה פתרה את התרגיל <span class="eq sm">648 ÷ 4</span> כך:</p></div>
+      <div class="hint">נועה: ״פילגתי <span class="eq sm">648 = 640 + 8</span>. חישבתי: <span class="eq sm">640 ÷ 4 = 16</span>, <span class="eq sm">8 ÷ 4 = 2</span>. אז <span class="eq sm">16 + 2 = 18</span>.״</div>
+      <div class="part">
+        <div>איפה הטעות של נועה?</div>
+        <div class="choice" data-correct="a" data-strict data-msgs='{"a":"נכון! 640 ÷ 4 = 160 ולא 16. נועה שכחה אפס!","b":"הפילוג נכון: 648 באמת שווה 640 + 8.","c":"8 ÷ 4 באמת שווה 2. הטעות היא במקום אחר."}'>
+          <button class="btn" type="button" data-v="a">640 ÷ 4 היא 160, לא 16</button>
+          <button class="btn" type="button" data-v="b">הפילוג לא נכון</button>
+          <button class="btn" type="button" data-v="c">8 ÷ 4 אינה 2</button>
+        </div>
+        <div>מה התשובה הנכונה? <span class="eq sm">648 ÷ 4 = <input class="n" id="u22" data-a="162" data-trap="18" data-trapmsg="18 היא התשובה של נועה, שטעתה! 640 ÷ 4 = 160, ולא 16." data-hint="640 ÷ 4 = 160. 8 ÷ 4 = 2. חברי: 160 + 2 = ?"></span></div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <button class="btn next" type="button" data-go="3">לעמוד 3 ←</button>
+  </section>
+
+  <!-- ================= עמוד 3: בעיות מילוליות ================= -->
+  <section class="page" data-page="3" hidden>
+    <div class="ex special green">
+      <span class="tag green">🏊 תחרות שחייה</span>
+      <div class="q"><span class="num">7</span><p>באליפות השחייה 6 שחיינים שוקלים ביחד 420 ק״ג. בתחרות הג׳ודו 4 ג׳ודואיות שוקלות ביחד 240 ק״ג.</p></div>
+      <div class="part">
+        <div class="row"><span class="let">א</span> כמה שוקל כל שחיין בממוצע? <span class="eq sm"><input class="n" id="u23" data-a="70" data-hint="חלקי 420 ÷ 6."></span> ק״ג</div>
+        <div class="row"><span class="let">ב</span> כמה שוקלת כל ג׳ודואית בממוצע? <span class="eq sm"><input class="n" id="u24" data-a="60" data-hint="חלקי 240 ÷ 4."></span> ק״ג</div>
+        <div><span class="let">ג</span> מי שוקל יותר בממוצע?</div>
+        <div class="choice" data-correct="s" data-strict data-msgs='{"s":"נכון! שחיין שוקל 70 ק״ג בממוצע וג׳ודואית 60 ק״ג.","j":"בדקי: 70 יותר גדול מ-60. מי שוקל 70?","e":"בדקי שוב: 420 ÷ 6 ≠ 240 ÷ 4."}'>
+          <button class="btn" type="button" data-v="s">שחיין</button>
+          <button class="btn" type="button" data-v="j">ג׳ודואית</button>
+          <button class="btn" type="button" data-v="e">שווים</button>
+        </div>
+        <div class="row"><span class="let">ד</span> בכמה ק״ג? <span class="eq sm"><input class="n" id="u25" data-a="10" data-hint="70 − 60 = ?"></span> ק״ג</div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special sky">
+      <span class="tag sky">🛗 מעלית</span>
+      <div class="q"><span class="num">8</span><p>על דלת המעלית רשום: ״עד 500 ק״ג״. נכנסו 6 אנשים, כל אחד שוקל בממוצע 78 ק״ג.</p></div>
+      <div class="part">
+        <div class="row"><span class="let">א</span> מה המשקל הכולל של 6 האנשים? <span class="eq sm"><input class="n" id="u26" data-a="468" data-trap="84" data-trapmsg="78 × 6: פרקי — 70 × 6 = 420, 8 × 6 = 48. חברי." data-hint="כפלי 78 × 6. פרקי: 70 × 6 + 8 × 6."></span> ק״ג</div>
+        <div><span class="let">ב</span> האם המעלית עמוסה מדי?</div>
+        <div class="choice" data-correct="no" data-strict data-msgs='{"no":"נכון! 468 קטן מ-500, אז המשקל בסדר.","yes":"בדקי: 468 גדול או קטן מ-500?"}'>
+          <button class="btn" type="button" data-v="yes">כן, עמוסה מדי</button>
+          <button class="btn" type="button" data-v="no">לא, בסדר</button>
+        </div>
+        <div class="row"><span class="let">ג</span> כמה ק״ג אפשר עוד להוסיף עד הגבול? <span class="eq sm"><input class="n" id="u27" data-a="32" data-hint="500 − 468 = ?"></span> ק״ג</div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special yellow">
+      <span class="tag yellow">🔢 סדרת כפל</span>
+      <div class="q"><span class="num">9</span><p>חוקיות הסדרה: כל מספר גדול <b>פי 3</b> מהמספר שלפניו. השלימי:</p></div>
+      <div class="row" style="gap:14px; font-size:20px; font-family:var(--display); font-weight:700; justify-content:center">
+        <span>2</span><span>,</span>
+        <span>6</span><span>,</span>
+        <span>18</span><span>,</span>
+        <span class="eq"><input class="n" id="u28" data-a="54" data-hint="18 × 3 = ?"></span><span>,</span>
+        <span class="eq"><input class="n" id="u29" data-a="162" data-hint="54 × 3 = ?"></span><span>,</span>
+        <span class="eq"><input class="n" id="u30" data-a="486" data-hint="162 × 3 = ?"></span>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special violet">
+      <span class="tag violet">🔄 כפל וחילוק מעורב</span>
+      <div class="q"><span class="num">10</span><p>פתרי בפילוג:</p></div>
+      <div class="grid2">
+        <div class="row"><span class="let">א</span><span class="eq">3,050 × 2 = <input class="n" id="u31" data-a="6100" data-hint="3,000 × 2 + 50 × 2 = ?"></span></div>
+        <div class="row"><span class="let">ב</span><span class="eq">8,004 ÷ 4 = <input class="n" id="u32" data-a="2001" data-hint="8,000 ÷ 4 + 4 ÷ 4 = ?"></span></div>
+        <div class="row"><span class="let">ג</span><span class="eq">1,206 × 3 = <input class="n" id="u33" data-a="3618" data-hint="1,200 × 3 + 6 × 3 = ?"></span></div>
+        <div class="row"><span class="let">ד</span><span class="eq">9,060 ÷ 3 = <input class="n" id="u34" data-a="3020" data-hint="9,000 ÷ 3 + 60 ÷ 3 = ?"></span></div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="finale" id="finale" hidden>🏆 סיימת את כל התרגילים! כל הכבוד, אמה! 🏆</div>
+  </section>
+  </main>
+
+  <div class="foot"><button class="btn" type="button" id="reset">התחלה מחדש</button></div>
+</div>
+
+<dialog class="dlg" id="dlg" aria-labelledby="dlgt">
+  <div class="dh"><h2 id="dlgt"></h2><button class="btn" type="button" id="dlgread">🔊 הקשיבי להסבר</button><button class="btn x" type="button" id="dlgx" aria-label="סגירה">✕</button></div>
+  <div class="db" id="dlgb"></div>
+</dialog>
+
+<script>
+(function(){
+  var KEY = 'tirgul-emma-machalah-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { saved = {}; }
+  saved.v = saved.v || {}; saved.s = saved.s || {};
+  function persist(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){} }
+
+  var GOOD = ['כל הכבוד!','מצוין!','בדיוק!','יופי של חשיבה!','נכון מאוד!','את אלופה!','וואו, נכון!','איזה יופי!','מושלם!'];
+  var BAD  = ['כמעט! בדקי שוב.','לא בדיוק. נסי שוב, את יכולה!','הממ... כדאי לבדוק עוד פעם.','עוד ניסיון קטן!'];
+  var SAY_GOOD = ['כל הכבוד!','מצוין!','יופי!','בדיוק!','נכון מאוד!','איזו חשיבה!','את אלופה!','וואו!','מושלם!','נהדר!'];
+  var SAY_BAD = ['אופס, נסי שוב','כמעט!','עוד ניסיון קטן','לא נורא, נסי שוב'];
+  var SAY_HINT = ['יש לי רמז בשבילך','בואי נבדוק יחד','קראי את הרמז שלי'];
+  var STREAK = {3:'שלוש תשובות נכונות ברצף!', 6:'שש ברצף! את מדהימה!', 10:'עשר ברצף! וואו!', 15:'חמש עשרה ברצף! איזו אלופה!', 20:'עשרים ברצף! אין עלייך!', 30:'שלושים ברצף! זה שיא!'};
+  function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function clean(v){ return String(v).replace(/[^\d]/g,''); }
+  /* one answer = one check: pressing Enter and the 'change' event that follows on blur must not check (and speak) twice */
+  function once(el, key){ var now = Date.now(); if(el._ck === key && now - (el._ct || 0) < 1500) return false; el._ck = key; el._ct = now; return true; }
+  function L(s){ return '⁦' + s + '⁩'; }
+  function F(n,d){ return L(n + '/' + d); }
+
+  /* ---------- sounds ---------- */
+  var snd = { on:true, ctx:null };
+  try { snd.on = localStorage.getItem(KEY+'-snd') !== 'off'; } catch(e){}
+  function ac(){
+    try {
+      if(!snd.ctx){ var C = window.AudioContext || window.webkitAudioContext; if(!C) return null; snd.ctx = new C(); }
+      if(snd.ctx.state === 'suspended') snd.ctx.resume();
+      return snd.ctx;
+    } catch(e){ return null; }
+  }
+  function tone(f, t0, dur, type, vol, f2){
+    var c = ac(); if(!c) return;
+    var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + t0;
+    o.type = type || 'triangle'; o.frequency.setValueAtTime(f, t); if(f2) o.frequency.linearRampToValueAtTime(f2, t+dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.16, t+0.02); g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+0.05);
+  }
+  var GOODS = [
+    function(){ [523,659,784,1047].forEach(function(f,i){ tone(f, i*0.08, 0.25, 'triangle', 0.16); }); },
+    function(){ [1319,1568,1760,2093,2637].forEach(function(f,i){ tone(f, i*0.05, 0.2, 'sine', 0.09); }); },
+    function(){ [1047,1319,1568].forEach(function(f){ tone(f,0,0.9,'sine',0.08); tone(f*2,0,0.35,'sine',0.02); }); },
+    function(){ tone(988,0,0.09,'square',0.05); tone(1319,0.09,0.4,'square',0.05); },
+    function(){ [659,784,988,1319].forEach(function(f,i){ tone(f, i*0.09, 0.14, 'triangle', 0.15); }); tone(1319,0.38,0.45,'sine',0.06); },
+    function(){ tone(523,0,0.12,'triangle',0.14); tone(784,0.12,0.12,'triangle',0.14); tone(659,0.24,0.12,'triangle',0.14); tone(1047,0.36,0.4,'triangle',0.15); },
+    function(){ tone(600,0,0.25,'sine',0.12,1200); tone(1200,0.22,0.3,'triangle',0.08); }
+  ];
+  var BADS = [
+    function(){ tone(392,0,0.3,'sine',0.15,370); tone(330,0.32,0.55,'sine',0.15,277); },
+    function(){ tone(523,0,0.16,'triangle',0.13); tone(392,0.19,0.42,'triangle',0.13); },
+    function(){ tone(320,0,0.5,'sine',0.15,160); },
+    function(){ tone(440,0,0.16,'sine',0.11,415); tone(440,0.2,0.16,'sine',0.11,415); tone(349,0.42,0.5,'sine',0.13,330); },
+    function(){ tone(196,0,0.14,'square',0.035); tone(185,0.17,0.35,'square',0.035); }
+  ];
+  var FANFARES = [
+    function(){ [523,659,784,659,784,1047].forEach(function(f,i){ var d = i===5?0.7:0.16; tone(f, i*0.12, d, 'square', 0.06); tone(f/2, i*0.12, d, 'triangle', 0.09); }); },
+    function(){ tone(784,0,0.12,'square',0.06); tone(784,0.14,0.12,'square',0.06); [1047,1319,1568].forEach(function(f){ tone(f,0.3,0.9,'triangle',0.08); }); tone(523,0.3,0.9,'triangle',0.08); },
+    function(){ [392,523,659,784,1047,1319].forEach(function(f,i){ tone(f, i*0.07, 0.3, 'triangle', 0.12); }); [1047,1319,1568,2093].forEach(function(f){ tone(f,0.5,0.8,'sine',0.05); }); }
+  ];
+  var last = {};
+  function playFrom(list, k){ if(!snd.on) return; var i; do { i = Math.floor(Math.random()*list.length); } while(list.length>1 && i===last[k]); last[k]=i; list[i](); }
+  function playGood(){ playFrom(GOODS,'g'); }
+  function playBad(){ playFrom(BADS,'b'); }
+  function playFanfare(){ playFrom(FANFARES,'f'); }
+  function playStreak(){ if(!snd.on) return; [523,587,659,698,784,880,988,1047].forEach(function(f,i){ tone(f, i*0.06, 0.16, 'triangle', 0.12); }); [1047,1319,1568].forEach(function(f){ tone(f,0.5,0.8,'sine',0.07); }); }
+  function playTick(on){ if(!snd.on) return; tone(on?1250:900,0,0.06,'sine',0.06); }
+
+  /* voice: ONLY a female Hebrew voice (Hila in Edge, Carmit on Apple devices). No female voice -> no speech, sounds only. */
+  var FEM = /hila|הילה|carmit|כרמית|female|woman|נקבה|אישה/i;
+  var voices = [], voice = null, vPref = null;
+  try { vPref = localStorage.getItem(KEY+'-voice'); } catch(e){}
+  var vsel = document.getElementById('vsel'), vnote = document.getElementById('vnote');
+  function vName(v){ return /hila|הילה/i.test(v.name) ? '🗣️ הילה' : /carmit|כרמית/i.test(v.name) ? '🗣️ כרמית' : '🗣️ ' + v.name.replace(/Microsoft |Google | - .*|\(.*\)/g,'').trim(); }
+  function loadVoice(){
+    try { voices = speechSynthesis.getVoices().filter(function(v){ return /^(he|iw)/i.test(v.lang) && FEM.test(v.name); }); } catch(e){ voices = []; }
+    voice = voices.filter(function(v){ return v.name===vPref; })[0] || voices.filter(function(v){ return /natural|online/i.test(v.name); })[0] || voices[0] || null;
+    vsel.innerHTML = voices.map(function(v,i){ return '<option value="'+i+'"'+(v===voice?' selected':'')+'>'+vName(v)+'</option>'; }).join('');
+    vsel.hidden = voices.length < 2;
+    vnote.hidden = !!voice;
+  }
+  vsel.addEventListener('change', function(){ voice = voices[+vsel.value] || voice; try { localStorage.setItem(KEY+'-voice', voice.name); } catch(e){} speak('שלום! אני אעודד אותך'); });
+  try { if('speechSynthesis' in window){ loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; setTimeout(loadVoice, 1500); } else { vnote.hidden = false; } } catch(e){}
+  function speak(text){
+    if(!snd.on || !voice) return;
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.voice = voice; u.lang = voice.lang; u.pitch = 1.05; u.rate = 1;
+      setTimeout(function(){ try { speechSynthesis.speak(u); } catch(e){} }, 250);
+    } catch(e){}
+  }
+  var sb = document.getElementById('snd');
+  function sndLabel(){ sb.textContent = snd.on ? '🔊 צלילים' : '🔇 בלי צלילים'; sb.setAttribute('aria-pressed', snd.on?'true':'false'); }
+  sb.addEventListener('click', function(){ snd.on = !snd.on; try { localStorage.setItem(KEY+'-snd', snd.on?'on':'off'); } catch(e){} sndLabel(); if(snd.on){ playGood(); speak('הצלילים פועלים'); } else { try { speechSynthesis.cancel(); } catch(e){} } });
+  sndLabel();
+
+  /* ---------- mistake diagnosis ---------- */
+  var X = {};
+  var PAT = { 'unit-only':'את עוצרת אחרי שמצאת חלק אחד', 'div-num':'את מחלקת במונה במקום במכנה', 'complement':'את מוצאת את החלק השני במקום את מה ששאלו',
+    'mul-den':'את כופלת במכנה במקום לחלק', 'add-whole':'את מחברת כשצריך לכפול', 'copy':'את כותבת מספר שכבר מופיע בשאלה',
+    'add-not-sub':'את מחברת במקום לחסר', 'sub-not-add':'את מחסרת במקום לחבר', 'add-not-mul':'את מחברת במקום לכפול', 'swap':'את הופכת בין המונה למכנה',
+    'whole-from-total':'את כופלת את כל החלק הידוע במכנה' };
+  var PLACE = ['יחידות','עשרות','מאות','אלפים','עשרות האלפים','מאות האלפים','מיליונים'];
+  function digitCheck(v, ans){
+    var sv = String(v), sa = String(ans), i;
+    if(ans < 10 || sv.length !== sa.length) return null;
+    if(sv !== sa && sv.split('').reverse().join('') === sa) return {t:'reverse', m:'כתבת את הספרות הנכונות, אבל בסדר הפוך.'};
+    var wrong = [];
+    for(i=0;i<sa.length;i++) if(sv[sa.length-1-i]!==sa[sa.length-1-i]) wrong.push(i);
+    if(wrong.length===1) return {t:'place', m:'כמעט! רק ספרת ה' + PLACE[wrong[0]] + ' לא נכונה. בדקי שוב את החישוב.'};
+    return null;
+  }
+  function diagnose(x, v, ans){
+    if(!x) return null;
+    var m = x.match(/^(of|rest|whole|unit):(\d+)\/(\d+):(\d+)$/), n, d, Q;
+    if(m){
+      n = +m[2]; d = +m[3]; Q = +m[4];
+      var unit = Q/d, part = Q/d*n;
+      if(m[1]==='of'){
+        if(n>1 && v===unit) return {t:'unit-only', m:'מצאת ' + F(1,d) + ' מ־' + Q + ', כלומר חלק אחד. אבל צריך ' + F(n,d) + ': ' + n + ' חלקים כאלה.'};
+        if(n>1 && Q%n===0 && v===Q/n) return {t:'div-num', m:'חילקת את ' + Q + ' ב־' + n + ' (המונה). קודם מחלקים במכנה (' + d + ') כדי לדעת כמה שווה חלק אחד.'};
+        if(v===Q-part && n!==d-n) return {t:'complement', m:'מצאת את החלק השני: ' + F(d-n,d) + '. אבל השאלה היא על ' + F(n,d) + '.'};
+        if(v===Q*n) return {t:'mul-den', m:'כפלת את ' + Q + ' ב־' + n + ', ולא חילקת ב־' + d + '. שבר מכמות הוא חלק ממנה, אז התוצאה קטנה מ־' + Q + '.'};
+        if(v===Q*d || v===Q*d*n) return {t:'mul-den', m:'כפלת ב־' + d + ' במקום לחלק. ' + F(n,d) + ' מ־' + Q + ' הוא חלק מ־' + Q + ', אז התוצאה קטנה ממנו.'};
+        if(v===Q) return {t:'copy', m:'כתבת את כל הכמות (' + Q + '). אבל שואלים רק על ' + F(n,d) + ' ממנה.'};
+        return digitCheck(v, ans);
+      }
+      if(m[1]==='rest'){
+        if(v===part) return {t:'complement', m:'מצאת את ' + F(n,d) + ' מ־' + Q + '. אבל השאלה היא על השאר. מה צריך לעשות עם מה שמצאת?'};
+        if(v===unit) return {t:'unit-only', m:'מצאת ' + F(1,d) + ' מ־' + Q + ' (חלק אחד). איזה חלק הוא ״השאר״? כמה חלקים כאלה יש בו?'};
+        if(v===Q-unit && n>1) return {t:'unit-only', m:'הורדת רק ' + F(1,d) + '. אבל צריך להוריד ' + F(n,d) + ': ' + n + ' חלקים כאלה.'};
+        if(v===Q) return {t:'copy', m:'כתבת את כל הכמות (' + Q + '). אבל חלק ממנה כבר לא שייך לשאר.'};
+        return digitCheck(v, ans);
+      }
+      if(m[1]==='unit'){
+        var P = Q;
+        if(v===P*n) return {t:'mul-den', m:'כפלת. אבל ' + P + ' הם ' + n + ' חלקים, אז חלק אחד קטן יותר מ־' + P + '.'};
+        if(v===P) return {t:'copy', m:'כתבת את ' + P + ', אבל אלה ' + n + ' חלקים. כמה שווה חלק אחד מהם?'};
+        if(P%d===0 && v===P/d) return {t:'div-num', m:'חילקת ב־' + d + '. אבל ' + P + ' הם ' + n + ' חלקים (המונה), לא ' + d + '.'};
+        return digitCheck(v, ans);
+      }
+      if(m[1]==='whole'){
+        var P2 = Q, one = P2/n;
+        if(v===P2) return {t:'copy', m:'כתבת את המספר של ' + F(n,d) + '. אבל השלם גדול יותר: יש בו ' + d + ' חלקים כאלה' + (n>1 ? ' (ולא ' + n + ')' : '') + '.'};
+        if(v===P2+d) return {t:'add-whole', m:'חיברת את ' + P2 + ' ואת ' + d + '. אבל אם ' + F(n,d) + ' הוא ' + P2 + ', השלם הוא ' + d + ' חלקים כאלה.'};
+        if(n>1 && v===P2*d) return {t:'whole-from-total', m:'כפלת את ' + P2 + ' ב־' + d + '. אבל ' + P2 + ' הם ' + n + ' חלקים, ולא חלק אחד. קודם מצאי כמה שווה ' + F(1,d) + '.'};
+        if(v===one*(d-n)) return {t:'complement', m:'מצאת רק את החלקים האחרים (' + F(d-n,d) + '). אבל השאלה היא על הכמות כולה, יחד עם ה־' + P2 + '.'};
+        if(v===one) return {t:'unit-only', m:'מצאת כמה שווה ' + F(1,d) + '. עכשיו צריך את השלם: ' + d + ' חלקים כאלה.'};
+        if(v<P2) return {t:'small', m:'השלם תמיד גדול מהחלק! ' + v + ' קטן מ־' + P2 + '.'};
+        return digitCheck(v, ans);
+      }
+    }
+    m = x.match(/^(\d+)([-+*\/])(\d+)$/);
+    if(m){
+      var a = +m[1], op = m[2], b = +m[3];
+      if(op==='-' && v===a+b) return {t:'add-not-sub', m:'חיברת את המספרים, אבל כאן צריך לחסר.'};
+      if(op==='+' && v===Math.abs(a-b)) return {t:'sub-not-add', m:'חיסרת את המספרים, אבל כאן צריך לחבר.'};
+      if(op==='*' && v===a+b) return {t:'add-not-mul', m:'חיברת ' + a + ' ועוד ' + b + '. אבל כאן יש ' + a + ' פעמים ' + b + '.'};
+      if(op==='/' && v===a*b) return {t:'mul-den', m:'כפלת, אבל השבר ' + F(a,b) + ' אומר לחלק את ' + a + ' ב־' + b + '.'};
+      if(op==='/' && v===a-b) return {t:'sub', m:'חיסרת, אבל השבר ' + F(a,b) + ' אומר לחלק: ' + b + ' כפול כמה שווה ' + a + '?'};
+      return digitCheck(v, ans);
+    }
+    return null;
+  }
+  var patSeen = {}, patCount = {};
+  function patternNote(id, t){
+    if(!PAT[t]) return '';
+    if(!patSeen[id+t]){ patSeen[id+t] = 1; patCount[t] = (patCount[t]||0) + 1; }
+    return patCount[t] >= 2 ? 'שמתי לב שכבר ' + (patCount[t]===2 ? 'פעמיים' : patCount[t] + ' פעמים') + ' ' + PAT[t] + '. ' : '';
+  }
+  function wrongMsg(el, id, x, v, ans, tries, hint){
+    if(el.dataset.trap && v===+el.dataset.trap) return el.dataset.trapmsg;
+    var d = diagnose(x, v, ans), repeat = el.dataset.last === String(v);
+    el.dataset.last = String(v);
+    var note = d ? patternNote(id, d.t) : '';
+    if(tries < 2 && !note && !repeat) return pick(BAD);
+    var pre = repeat ? 'כתבת שוב ' + v + '. ' : '';
+    if(d) return pre + note + d.m;
+    if(hint) return pre + 'רמז: ' + hint;
+    return pre + 'קראי שוב את השאלה, ונסי לחשב צעד אחרי צעד.';
+  }
+
+  /* ---------- registry & feedback ---------- */
+  var all = {}, done = {}, exOf = {}, ready = false, exDone = new Map(), pageFull = {};
+  function reg(k, el){ var p = el.closest('.page'); all[k] = p ? p.dataset.page : '0'; exOf[k] = el.closest('.ex'); }
+  function solve(k){ if(!done[k]){ done[k]=1; update(); } }
+  function unsolve(k){ if(done[k]){ delete done[k]; update(); } }
+  var streak = 0;
+  function say(el, kind, msg){
+    var ex = el.closest('.ex'); if(!ex) return;
+    var fb = ex.querySelector(':scope > .fb'); if(!fb) return;
+    fb.className = 'fb'; void fb.offsetWidth;
+    fb.className = 'fb ' + kind; fb.textContent = (kind==='good'?'⭐ ':kind==='oops'?'🤔 ':'💡 ') + msg;
+    if(kind==='good'){
+      streak++;
+      if(STREAK[streak]){ playStreak(); speak(STREAK[streak]); fb.textContent += '  🔥 ' + STREAK[streak]; }
+      else { playGood(); if(Math.random() < 0.7) speak(pick(SAY_GOOD)); }
+    } else if(kind==='oops'){
+      streak = 0; playBad();
+      if(BAD.indexOf(msg) < 0) speak(pick(SAY_HINT)); else if(Math.random() < 0.5) speak(pick(SAY_BAD));
+    }
+  }
+  function nextField(el){ var list = Array.prototype.slice.call(el.closest('.page').querySelectorAll('input.n')).filter(function(i){ return i.offsetParent; }); var i = list.indexOf(el); if(list[i+1]) list[i+1].focus(); }
+
+  /* ---------- generated content (before inputs are wired) ---------- */
+  function fr(n,d){ return '<span class="fr"><span>'+n+'</span><span>'+d+'</span></span>'; }
+  function mx(w,n,d){ return '<span class="mx">' + w + fr(n,d) + '</span>'; }
+  (function(){ /* [[3 5/8]] and [[5/8]] shorthand -> fraction markup */
+    var m = document.querySelector('main');
+    m.innerHTML = m.innerHTML.replace(/\[\[(?:(\d+) )?(\d+)\/(\d+)\]\]/g, function(s, w, n, d){ return w ? mx(w,n,d) : fr(n,d); });
+  })();
+  function parseT(s){ var m = String(s).trim().match(/^(?:(\d+)(?:\s+|$))?(?:(\d+)\/(\d+))?$/); return {w:+(m[1]||0), n:+(m[2]||0), d:+(m[3]||1)}; }
+  function gcd(a,b){ return b ? gcd(b, a%b) : a; }
+  function MS(w,n,d){ return L(n ? (w ? w + ' ' : '') + n + '/' + d : String(w)); }
+  function buildMix(el, kind){
+    var h = '';
+    if(kind !== 'fr') h += '<input class="n mw" aria-label="שלמים">';
+    if(kind !== 'whole') h += '<span class="mf"><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span>';
+    el.innerHTML = h;
+    el.querySelectorAll('input').forEach(function(i){ i.setAttribute('inputmode','numeric'); i.setAttribute('autocomplete','off'); });
+  }
+  function readMix(el){
+    var mw = el.querySelector('.mw'), f = el.querySelectorAll('.mf input');
+    var ws = mw ? clean(mw.value) : '', ns = f.length ? clean(f[0].value) : '', ds = f.length ? clean(f[1].value) : '';
+    return {ws:ws, ns:ns, ds:ds, empty: ws==='' && ns==='' && ds==='', half: (ns==='') !== (ds===''), w:+(ws||0), n: ns==='' ? 0 : +ns, d: ns==='' ? 1 : +(ds||1)};
+  }
+  /* decomposition rows (built before the mixed inputs are wired) */
+  var LBL = {fr:'שבר', whole:'מספר שלם', mix:'מספר מעורב'};
+  document.querySelectorAll('.dec').forEach(function(dc, di){
+    var k = 'dec'+di, types = dc.dataset.types.split(','), t = parseT(dc.dataset.sum);
+    var h = '<div class="row"><span class="eq">' + types.map(function(ty){ return '<span class="slot"><span class="mix" data-kind="'+ty+'"></span><small>'+LBL[ty]+'</small></span>'; }).join(' + ') +
+      ' = ' + mx(t.w,t.n,t.d) + '</span><button class="btn" type="button" data-chk>בדיקה</button></div>';
+    dc.insertAdjacentHTML('beforeend', h);
+    reg(k, dc);
+    var slots = dc.querySelectorAll('.mix');
+    slots.forEach(function(s, si){ buildMix(s, s.dataset.kind);
+      s.querySelectorAll('input').forEach(function(i, j){ i.id = k+'-'+si+'-'+j; if(saved.v[i.id]) i.value = saved.v[i.id];
+        i.addEventListener('input', function(){ saved.v[i.id] = i.value; persist(); dc.querySelectorAll('.mix').forEach(function(x){ x.classList.remove('ok','bad'); }); unsolve(k); });
+        i.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); var all2 = dc.querySelectorAll('input'), idx = Array.prototype.indexOf.call(all2, i); if(all2[idx+1]) all2[idx+1].focus(); else chk(false); } });
+      }); });
+    function chk(quiet){
+      var sn = 0, sd = 1, msg = '';
+      for(var si=0; si<slots.length; si++){
+        var r = readMix(slots[si]), ty = slots[si].dataset.kind;
+        if(r.empty || r.half){ msg = 'יש תיבה ריקה. מלאי את כל התיבות.'; break; }
+        if(r.d === 0){ msg = 'מכנה לא יכול להיות 0.'; break; }
+        if(ty==='fr' && !(r.n>0 && r.n<r.d)){ msg = 'בתיבה של ה״שבר״ כותבים שבר שקטן משלם, כמו ' + MS(0,1,8) + '.'; break; }
+        if(ty==='whole' && !(r.w>0)){ msg = 'בתיבה של ה״מספר השלם״ כותבים מספר בלי שבר, ולא 0.'; break; }
+        if(ty==='mix' && !(r.w>0 && r.n>0 && r.n<r.d)){ msg = 'מספר מעורב הוא שלם ועוד שבר שקטן משלם, למשל ' + MS(1,1,8) + '. בדקי את התיבה של המספר המעורב.'; break; }
+        sn = sn*r.d + (r.w*r.d + r.n)*sd; sd = sd*r.d; var g = gcd(sn, sd); sn /= g; sd /= g;
+      }
+      if(!msg){
+        if(sn*t.d === (t.w*t.d+t.n)*sd){ slots.forEach(function(x){ x.classList.add('ok'); }); solve(k); if(!quiet) say(dc,'good','נכון! ' + pick(GOOD)); return; }
+        msg = 'הסכום של המספרים שכתבת הוא ' + MS(Math.floor(sn/sd), sn%sd, sd) + ', ולא ' + MS(t.w,t.n,t.d) + '. ' + (sn*t.d > (t.w*t.d+t.n)*sd ? 'יצא יותר מדי.' : 'יצא פחות מדי.');
+      }
+      unsolve(k);
+      if(!quiet){ slots.forEach(function(x){ x.classList.add('bad'); }); say(dc,'oops',msg); }
+    }
+    dc.querySelector('[data-chk]').addEventListener('click', function(){ chk(false); });
+    chk(true);
+  });
+  /* star painting */
+  var NS = 'http://www.w3.org/2000/svg';
+  function starPath(cx, cy, R1, R2){ var p = []; for(var i=0;i<10;i++){ var r = i%2 ? R2 : R1, a = Math.PI/5*i - Math.PI/2; p.push((cx + r*Math.cos(a)).toFixed(1) + ',' + (cy + r*Math.sin(a)).toFixed(1)); } return 'M' + p.join(' L') + ' Z'; }
+  document.querySelectorAll('.starpick').forEach(function(sp, si){
+    var k = 'stars'+si, cnt = +sp.dataset.count, n = +sp.dataset.n, d = +sp.dataset.d, target = cnt/d*n, per = 6;
+    reg(k, sp);
+    var st = saved.s[k] || [], on = []; for(var i=0;i<cnt;i++) on.push(!!st[i]);
+    var rows = Math.ceil(cnt/per), svg = document.createElementNS(NS,'svg');
+    svg.setAttribute('viewBox','0 0 ' + (per*42+4) + ' ' + (rows*42+4)); svg.setAttribute('role','img'); svg.setAttribute('aria-label', cnt + ' כוכבים לצביעה');
+    var parts = [];
+    for(var j=0;j<cnt;j++){ var e = document.createElementNS(NS,'path'); e.setAttribute('class','st' + (on[j]?' on':'')); e.setAttribute('d', starPath(23 + (j%per)*42, 23 + Math.floor(j/per)*42, 19, 8)); e.dataset.i = j; svg.appendChild(e); parts.push(e); }
+    var btns = document.createElement('div'); btns.className = 'row';
+    btns.innerHTML = '<button class="btn" type="button" data-chk>בדיקה</button><button class="btn" type="button" data-clr>ניקוי</button>';
+    sp.appendChild(svg); sp.appendChild(btns);
+    function judge(){
+      var c = on.filter(Boolean).length;
+      if(c === target) return '';
+      if(c === 0) return 'עוד לא צבעת כלום.';
+      if(c === n) return 'צבעת ' + n + ' כוכבים, כמו המונה. אבל המונה אומר כמה <b>חלקים</b> לוקחים. לכמה חלקים שווים מחלקים ' + cnt + ' כוכבים?';
+      if(c === cnt/d) return 'צבעת ' + F(1,d) + ' מהכוכבים, כלומר חלק אחד. צריך ' + n + ' חלקים כאלה.';
+      if(c === cnt - target) return 'צבעת את החלק השני: ' + F(d-n,d) + ' מהכוכבים. צריך ' + F(n,d) + '.';
+      return 'צבעת ' + c + ' כוכבים. כמה כוכבים הם ' + F(n,d) + ' מ־' + cnt + '?';
+    }
+    /* painting only changes the picture; she decides when to check with the "בדיקה" button */
+    function sync(){
+      saved.s[k] = on.map(function(b){ return b?1:0; }); saved.s[k+'c'] = 0; persist();
+      sp.classList.remove('ok'); unsolve(k);
+    }
+    function check(quiet){
+      var bad = judge(); sp.classList.toggle('ok', !bad);
+      saved.s[k+'c'] = bad ? 0 : 1; persist();
+      if(!bad) solve(k); else unsolve(k);
+      if(!quiet){ if(bad) say(sp,'oops',bad.replace(/<[^>]+>/g,'')); else say(sp,'good','צביעה נכונה! ' + pick(GOOD)); }
+    }
+    svg.addEventListener('click', function(ev){ var t = ev.target; if(!t.classList || !t.classList.contains('st')) return; var i2 = +t.dataset.i; on[i2] = !on[i2]; t.classList.toggle('on', on[i2]); playTick(on[i2]); sync(); });
+    btns.querySelector('[data-chk]').addEventListener('click', function(){ check(false); });
+    btns.querySelector('[data-clr]').addEventListener('click', function(){ for(var i3=0;i3<on.length;i3++) on[i3] = false; parts.forEach(function(e2){ e2.classList.remove('on'); }); sync(); });
+    if(saved.s[k+'c']) check(true);
+  });
+
+  /* ---------- simple number inputs ---------- */
+  var inputs = Array.prototype.slice.call(document.querySelectorAll('input.n[data-a]'));
+  function checkInput(el, quiet){
+    var v = clean(el.value); if(!quiet && !once(el, v)) return; if(v===''){ el.classList.remove('ok','bad'); unsolve(el.id); return; }
+    var ok = el.dataset.a.split('|').indexOf(String(Number(v))) >= 0;
+    el.classList.toggle('ok', ok); el.classList.toggle('bad', !ok);
+    if(ok){ solve(el.id); } else { unsolve(el.id); el.dataset.tries = (+el.dataset.tries||0)+1; }
+    if(!quiet){
+      if(ok) say(el,'good',pick(GOOD));
+      else {
+        var wm = wrongMsg(el, el.id, el.dataset.x || X[el.id], Number(v), Number(el.dataset.a.split('|')[0]), +el.dataset.tries, el.dataset.hint);
+        if(el.dataset.calc && +el.dataset.tries >= 2) wm += ' (אפשר ללחוץ על 🧮 ולחשב בצד, צעד אחרי צעד.)';
+        say(el,'oops', wm);
+      }
+    }
+  }
+  inputs.forEach(function(el){
+    reg(el.id, el); el.setAttribute('inputmode','numeric'); el.setAttribute('autocomplete','off');
+    el.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); checkInput(el); nextField(el); } });
+    el.addEventListener('change', function(){ checkInput(el); });
+    el.addEventListener('input', function(){ el.classList.remove('ok','bad'); saved.v[el.id]=el.value; persist(); });
+    if(saved.v[el.id]){ el.value = saved.v[el.id]; checkInput(el, true); }
+  });
+
+  /* ---------- fraction answers (numerator over denominator) ---------- */
+  document.querySelectorAll('.fra').forEach(function(f, fi){
+    var k = 'fra'+fi; reg(k, f);
+    var ins = f.querySelectorAll('input'), N = +f.dataset.n, D = +f.dataset.d, tries = 0;
+    ins.forEach(function(i, j){ i.id = k + (j?'d':'n'); i.setAttribute('inputmode','numeric'); i.setAttribute('autocomplete','off');
+      if(saved.v[i.id]) i.value = saved.v[i.id];
+      i.addEventListener('input', function(){ saved.v[i.id] = i.value; persist(); f.classList.remove('ok'); });
+      i.addEventListener('change', function(){ chk(false); });
+      i.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); chk(false); nextField(i); } }); });
+    function chk(quiet){
+      var n = clean(ins[0].value), d = clean(ins[1].value);
+      if(!quiet && !once(f, n + '/' + d)) return;
+      f.classList.remove('ok'); unsolve(k);
+      if(n==='' || d==='') return;
+      n = +n; d = +d;
+      if(n===N && d===D){ f.classList.add('ok'); solve(k); if(!quiet) say(f,'good',pick(GOOD)); return; }
+      if(quiet) return;
+      if(d && n*D===N*d){ f.classList.add('ok'); solve(k); say(f,'good','נכון! ' + F(n,d) + ' שווה ל־' + F(N,D) + '. אפשר לכתוב גם כך.'); return; }
+      tries++;
+      var msg;
+      if(n===D && d===N) msg = 'הפכת בין המונה למכנה. המכנה (למטה) אומר לכמה חלקים מחלקים את השלם, והמונה (למעלה) כמה חלקים יש.';
+      else if(d===D && n===D-N) msg = 'כתבת את החלק שכבר עברו. השאלה היא על החלק שנשאר.';
+      else if(tries < 2) msg = pick(BAD);
+      else msg = 'רמז: ' + (f.dataset.hint || 'קראי שוב את השאלה.');
+      say(f,'oops',msg);
+    }
+    chk(true);
+  });
+
+  /* ---------- multiple choice ---------- */
+  document.querySelectorAll('.choice[data-correct]').forEach(function(ch, ci){
+    var k = 'choice'+ci; reg(k, ch); var msgs = JSON.parse(ch.dataset.msgs), strict = ch.hasAttribute('data-strict');
+    function pickV(v, quiet){
+      ch.querySelectorAll('.btn').forEach(function(x){ x.classList.remove('right','wrong'); });
+      var btn = ch.querySelector('[data-v="'+v+'"]'); var ok = v===ch.dataset.correct;
+      btn.classList.add(ok?'right':'wrong');
+      if(ok) solve(k); else unsolve(k);
+      if(ok && ch.dataset.reveal){ var rv = document.getElementById(ch.dataset.reveal); if(rv) rv.hidden = false; }
+      saved.s[k] = v; persist();
+      if(!quiet) say(ch, ok?'good':(strict?'oops':'info'), msgs[v]);
+    }
+    ch.querySelectorAll('.btn').forEach(function(btn){ btn.addEventListener('click', function(){ pickV(btn.dataset.v); }); });
+    if(saved.s[k]) pickV(saved.s[k], true);
+  });
+
+  /* ---------- mixed-number answers (whole + numerator/denominator) ---------- */
+  document.querySelectorAll('.mix').forEach(function(el){
+    if(el.closest('.dec')) return;
+    buildMix(el, 'mix');
+    var k = el.id; reg(k, el);
+    var t = parseT(el.dataset.v), ins = el.querySelectorAll('input'), tries = 0, lastKey = '';
+    ins.forEach(function(i, j){ i.id = k + '-' + j;
+      if(saved.v[i.id]) i.value = saved.v[i.id];
+      i.addEventListener('input', function(){ saved.v[i.id] = i.value; persist(); el.classList.remove('ok','bad'); });
+      i.addEventListener('keydown', function(e){
+        if(e.key !== 'Enter') return; e.preventDefault();
+        var r = readMix(el);
+        if(j < 2 && (r.half || (j===0 && r.ns==='' && r.ds==='' && t.n))){ ins[j+1].focus(); return; }
+        chk(false); if(el.classList.contains('ok')) nextField(ins[2]);
+      });
+    });
+    el.addEventListener('focusout', function(e){ if(e.relatedTarget && el.contains(e.relatedTarget)) return; var r = readMix(el); if(!r.empty && !r.half) chk(false); });
+    function chk(quiet){
+      var r = readMix(el);
+      if(!quiet && !once(el, [r.ws, r.ns, r.ds].join('/'))) return;
+      el.classList.remove('ok','bad'); unsolve(k);
+      if(r.empty || r.half) return;
+      if(r.d === 0){ if(!quiet) say(el,'oops','מכנה לא יכול להיות 0.'); return; }
+      var w = r.w, n = r.n, d = r.d, equal = (w*d+n)*t.d === (t.w*t.d+t.n)*d;
+      if(equal && n < d){
+        el.classList.add('ok'); solve(k);
+        if(!quiet) say(el,'good', (n && d !== t.d) ? 'נכון! ' + MS(w,n,d) + ' שווה ל־' + MS(t.w,t.n,t.d) + '. ' + pick(GOOD) : pick(GOOD));
+        return;
+      }
+      if(quiet) return;
+      var key = (r.ws ? w : '') + (r.ns ? (r.ws ? ' ' : '') + n + '/' + d : ''), repeat = key === lastKey; lastKey = key;
+      tries++; el.classList.add('bad');
+      var traps = el.dataset.traps ? JSON.parse(el.dataset.traps) : {}, msg, kind = 'oops', op = el.dataset.op;
+      if(traps[key]) msg = traps[key];
+      else if(r.ns !== '' && n >= d){ msg = equal ? 'הערך נכון! אבל ' + F(n,d) + ' הוא שלם או יותר. הוציאי ממנו את השלמים: כמה שלמים יש ב־' + F(n,d) + ', וכמה נשאר?' : 'השבר ' + F(n,d) + ' גדול משלם (או שווה לו). הוציאי ממנו קודם את השלמים, ואז בדקי שוב.'; if(equal) kind = 'info'; }
+      else if(op==='add' && r.ns !== '' && t.d > 1 && d !== t.d && d % t.d === 0) msg = 'המכנה ' + d + '? כשמחברים שברים עם אותו מכנה, מחברים רק את המונים. המכנה נשאר ' + t.d + '.';
+      else if(op==='mul' && r.ns !== '' && t.d > 1 && d !== t.d && d % t.d === 0) msg = 'כפלת גם את המכנה. כשכופלים שבר במספר שלם, כופלים רק את המונה, והמכנה נשאר ' + t.d + '.';
+      else if(tries < 2 && !repeat) msg = pick(BAD);
+      else {
+        var pre = repeat ? 'כתבת שוב ' + MS(w,n,d) + '. ' : '';
+        if(r.ns !== '' && t.n && n*t.d === t.n*d && w !== t.w) msg = pre + 'השבר נכון! אבל מספר השלמים לא. ' + (w === t.w-1 ? 'האם מהשברים יצא עוד שלם?' : w === t.w+1 ? 'האם היה צריך לפרוט שלם?' : 'בדקי שוב את השלמים.');
+        else if(w === t.w && r.ns === '' && t.n) msg = pre + 'השלמים נכונים! אבל חסר השבר.';
+        else if(w === t.w && r.ns !== '') msg = pre + 'השלמים נכונים! בדקי שוב את השבר.';
+        else if(el.dataset.hint) msg = pre + 'רמז: ' + el.dataset.hint;
+        else msg = pre + 'נסי צעד אחרי צעד: קודם השלמים, אחר כך השברים. אפשר ללחוץ על 💡 איך פותרים?';
+      }
+      say(el, kind, msg);
+    }
+    chk(true);
+  });
+
+  /* ---------- help explanations ---------- */
+  function eq(s){ return '<span class="eq sm">'+s+'</span>'; }
+  function bar(d, val, shaded, unk, cap){
+    var W = 280, sw = W/d, s = '<svg class="hbar" viewBox="0 0 '+(W+4)+' 44" aria-hidden="true">';
+    for(var i=0;i<d;i++){ var x = 2+i*sw, on = i >= d-shaded;
+      s += '<rect x="'+x.toFixed(1)+'" y="3" width="'+sw.toFixed(1)+'" height="38"'+(on?' class="on"':'')+'/><text x="'+(x+sw/2).toFixed(1)+'" y="27" text-anchor="middle">'+((on || !unk) ? val : '?')+'</text>'; }
+    return '<div class="hvis">' + s + '</svg>' + (cap ? '<div>'+cap+'</div>' : '') + '</div>';
+  }
+  var HELP = {
+    mixadd: { t:'איך מחברים מספרים מעורבים?', st:[
+      ['דוגמה: ' + mx(2,3,4) + ' + ' + mx(1,2,4) + '.'],
+      ['<b>שלב 1: מחברים את השלמים.</b> ' + eq('2 + 1 = 3') + '.'],
+      ['<b>שלב 2: מחברים את השברים.</b> כשהמכנה זהה, מחברים רק את המונים: ' + fr(3,4) + ' + ' + fr(2,4) + ' = ' + fr(5,4) + '. המכנה נשאר 4!'],
+      ['<b>שלב 3: מוציאים שלמים.</b> ' + fr(4,4) + ' הם שלם אחד, אז ' + fr(5,4) + ' = ' + mx(1,1,4) + '.'],
+      ['<b>שלב 4: מחברים הכול.</b> ' + eq('3 + ') + mx(1,1,4) + ' = ' + mx(4,1,4) + '.'] ]},
+    mixsub: { t:'איך מחסרים כשהשבר הראשון קטן מדי? (פריטה)', st:[
+      ['דוגמה: ' + mx(4,1,5) + ' − ' + mx(1,3,5) + '. אי אפשר להוריד ' + fr(3,5) + ' מ־' + fr(1,5) + '!'],
+      ['<b>פורטים שלם אחד:</b> לוקחים שלם אחד מ־4 והופכים אותו ל־' + fr(5,5) + '. אז ' + mx(4,1,5) + ' = ' + mx(3,6,5) + '.'],
+      ['<b>עכשיו מחסרים:</b> השברים ' + fr(6,5) + ' − ' + fr(3,5) + ' = ' + fr(3,5) + ', והשלמים ' + eq('3 − 1 = 2') + '. התשובה: ' + mx(2,3,5) + '.'],
+      ['<b>גם מספר שלם:</b> ' + eq('5 = ') + mx(4,5,5) + '. ככה אפשר להוריד ממנו שבר.'],
+      ['<b>בדיקה:</b> מחברים את התשובה ואת המספר שהורדנו, וצריך לצאת המספר הראשון.'] ]},
+    of: { t:'איך מוצאים שבר מכמות?', st:[
+      ['דוגמה: כמה זה ' + fr(3,4) + ' מ־20?'],
+      ['<b>שלב 1: מחלקים במכנה</b> (המספר שלמטה): ' + eq('20 : 4 = 5') + '. זה חלק אחד, ' + fr(1,4) + '.'],
+      ['<b>שלב 2: כופלים במונה</b> (המספר שלמעלה): ' + eq('3 × 5 = 15') + '.'],
+      ['<b>זכרי:</b> ״מחלקים במספר שלמטה, כופלים במספר שלמעלה״.'] ]},
+    time: { t:'איך הופכים חלק של דקה לשניות?', st:[
+      ['בדקה יש 60 שניות. לכן ' + fr(1,2) + ' דקה הם ' + eq('60 : 2 = 30') + ' שניות.'],
+      [fr(3,4) + ' דקה: קודם ' + fr(1,4) + ' דקה = ' + eq('60 : 4 = 15') + ' שניות, ואז ' + eq('3 × 15 = 45') + ' שניות.'],
+      ['<b>מספר מעורב:</b> ' + mx(1,1,2) + ' דקות הן 60 שניות ועוד 30 שניות: 90 שניות.'] ]},
+    mixmul: { t:'איך כופלים מספר מעורב במספר שלם?', st:[
+      ['דוגמה: ' + eq('3 × ') + mx(2,3,4) + '.'],
+      ['<b>כופלים את השלמים:</b> ' + eq('3 × 2 = 6') + '.'],
+      ['<b>כופלים את השבר:</b> ' + eq('3 × ') + fr(3,4) + ' = ' + fr(9,4) + '. כופלים רק את המונה! המכנה נשאר 4.'],
+      ['<b>מוציאים שלמים ומחברים:</b> ' + fr(9,4) + ' = ' + mx(2,1,4) + ', אז ' + eq('6 + ') + mx(2,1,4) + ' = ' + mx(8,1,4) + '.'] ]},
+    order: { t:'מה פותרים קודם?', st:[
+      ['<b>1. סוגריים.</b> מה שבתוך הסוגריים פותרים ראשון.'],
+      ['<b>2. כפל וחילוק.</b> לפני חיבור וחיסור, גם אם הם באים אחריהם בתרגיל.'],
+      ['<b>3. חיבור וחיסור,</b> משמאל לימין.'],
+      ['דוגמה: ' + eq('2 + 3 × 4') + '. קודם ' + eq('3 × 4 = 12') + ', ואז ' + eq('2 + 12 = 14') + ' (ולא 20!).'] ]},
+    parts: { t:'שבר, מספר שלם ומספר מעורב', st:[
+      ['<b>שבר:</b> פחות משלם, כמו ' + fr(3,8) + '. המונה קטן מהמכנה.'],
+      ['<b>מספר שלם:</b> בלי שבר, כמו 2.'],
+      ['<b>מספר מעורב:</b> שלם ועוד שבר, כמו ' + mx(1,3,8) + '.'],
+      ['כדי לפרק מספר, מחלקים אותו לכמה חלקים שהסכום שלהם הוא המספר. למשל ' + mx(2,1,4) + ' = ' + fr(1,4) + ' + 2.'] ]}
+  };
+  var HELPMAP = {};
+
+  var dlg = document.getElementById('dlg'), dlgt = document.getElementById('dlgt'), dlgb = document.getElementById('dlgb'), dlgread = document.getElementById('dlgread');
+  var reading = null;
+  function stopReading(){
+    if(reading){ reading.on = false; reading.els.forEach(function(e){ e.classList.remove('reading'); }); reading = null; }
+    dlgread.textContent = '🔊 הקשיבי להסבר';
+    try { speechSynthesis.cancel(); } catch(e){}
+  }
+  function readSteps(els){
+    if(reading){ stopReading(); return; }
+    if(!voice) return;
+    var i = 0; reading = {els:els, on:true}; dlgread.textContent = '⏹ עצירה';
+    var me = reading;
+    function next(){
+      if(!me.on) return;
+      els.forEach(function(e){ e.classList.remove('reading'); });
+      if(i >= els.length){ stopReading(); return; }
+      var el = els[i++]; el.classList.add('reading'); try { el.scrollIntoView({block:'nearest', behavior:'smooth'}); } catch(e){}
+      var u = new SpeechSynthesisUtterance(el.dataset.say); u.voice = voice; u.lang = voice.lang; u.rate = 0.92; u.pitch = 1.05;
+      u.onend = function(){ setTimeout(next, 300); }; u.onerror = function(){ if(me.on) stopReading(); };
+      try { speechSynthesis.speak(u); } catch(e){ stopReading(); }
+    }
+    try { speechSynthesis.cancel(); } catch(e){}
+    setTimeout(next, 200);
+  }
+  dlgread.addEventListener('click', function(){ readSteps(Array.prototype.slice.call(dlgb.querySelectorAll('[data-say]'))); });
+  document.getElementById('dlgx').addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('close', stopReading);
+  dlg.addEventListener('click', function(e){ if(e.target===dlg) dlg.close(); });
+  function openDlg(title, html, canRead){
+    stopReading();
+    dlgt.textContent = title; dlgb.innerHTML = html;
+    dlgread.hidden = !canRead || !voice;
+    if(canRead && !voice) dlgb.insertAdjacentHTML('afterbegin', '<div class="vmsg">🔇 כדי לשמוע את ההסבר בקול של אישה, פתחי את הדף בדפדפן Microsoft Edge.</div>');
+    if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+    dlgb.scrollTop = 0;
+  }
+  /* ---------- exercise-specific help: the exercise's own numbers, results hidden behind "show" buttons ---------- */
+  /* answer box inside the explanation: she writes the step's result; after 2 wrong tries a "peek" button appears */
+  function R(v, alt){
+    var acc = [String(v)].concat(alt ? alt.split('|') : []).join('|'), num = /^[\d,]+$/.test(String(v));
+    return '<span class="hin"><input class="n hn" data-r="' + v + '" data-acc="' + acc + '"' + (num ? ' inputmode="numeric"' : '') + ' autocomplete="off" aria-label="התוצאה שלך">' +
+      '<button class="btn rv" type="button" hidden>👁️ הצצה</button><span class="hfb"></span></span>';
+  }
+  function N(n){ return Number(n).toLocaleString('en-US'); }
+  function tipDiv(a, b){
+    var k = 0, aa = a; while(aa%10===0 && (aa/10)%b===0 && aa/10>=b){ aa/=10; k++; }
+    if(k>=2) return '<span class="tip">💡 טיפ: ' + N(a) + ' הם ' + N(aa) + ' מאות. כמה זה ' + aa + ' מאות לחלק ל־' + b + '? (' + b + ' כפול כמה שווה ' + aa + '?)</span>';
+    if(k===1) return '<span class="tip">💡 טיפ: ' + N(a) + ' הם ' + aa + ' עשרות. כמה זה ' + aa + ' עשרות לחלק ל־' + b + '? (' + b + ' כפול כמה שווה ' + aa + '?)</span>';
+    return '<span class="tip">💡 טיפ: ' + b + ' כפול כמה שווה ' + N(a) + '?</span>';
+  }
+  function tipMul(a, b){
+    if(a%10===0 && a>=100) return '<span class="tip">💡 טיפ: כפלי בלי האפסים, ואחר כך החזירי אותם.</span>';
+    if(a>10 && a%10) return '<span class="tip">💡 טיפ: פרקי את ' + a + ' לעשרות ויחידות: ' + eq((a-a%10) + ' × ' + b + ' + ' + (a%10) + ' × ' + b) + '</span>';
+    return '';
+  }
+  function ofSteps(Q, n, d, what){
+    var u = Q/d, s = ['<b>שלב 1: מחלקים במכנה.</b> המכנה הוא ' + d + ', אז מחלקים את ' + N(Q) + ' ל־' + d + ' חלקים שווים. כל חלק הוא ' + fr(1,d) + ':<br>' + eq(N(Q) + ' : ' + d + ' =') + ' ' + R(N(u)) + tipDiv(Q,d)];
+    if(n>1) s.push('<b>שלב 2: כופלים במונה.</b> המונה הוא ' + n + ', אז לוקחים ' + n + ' חלקים כאלה. כופלים את התוצאה משלב 1 (נסמן אותה ▢) ב־' + n + ':<br>' + eq('▢ × ' + n + ' =') + ' ' + R(N(u*n)) + (what ? ' ' + what : '') + tipMul(u, n));
+    return s;
+  }
+  function restSteps(Q, n, d, part, rest){
+    var s = ofSteps(Q, n, d, part), p = Q/d*n;
+    s.push('<b>שלב ' + (n>1?3:2) + ': ״השאר״.</b> מורידים מכל הכמות (' + N(Q) + ') את מה שמצאת:<br>' + R(N(Q-p)) + ' ' + rest +
+      '<span class="tip">💡 דרך נוספת: אם ' + fr(n,d) + ' הם ' + part + ', אז ' + rest + ' הם ' + fr(d-n,d) + ' (כי ' + fr(d,d) + ' הם השלם).</span>');
+    return s;
+  }
+  var HX = {
+    1: function(){ return [
+      {h:'כפל בפילוג', s:[
+        'כשכופלים מספר גדול בספרה, מפרקים אותו לחלקים שקל לכפול.',
+        '<b>דוגמה:</b> ' + eq('605 × 3') + ': מפרקים ' + eq('605 = 600 + 5') + '.',
+        eq('600 × 3 =') + ' ' + R(1800) + ', ' + eq('5 × 3 =') + ' ' + R(15) + '.',
+        'מחברים: ' + eq('1,800 + 15 =') + ' ' + R(1815)]}
+    ]; },
+    2: function(){ return [
+      {h:'גורם חסר', s:[
+        'כדי למצוא את הגורם החסר, מחלקים את התוצאה במספר הידוע.',
+        '<b>דוגמה:</b> ' + eq('3,100 × ? = 9,300') + '. חלקי: ' + eq('9,300 ÷ 3,100 =') + ' ' + R(3) + '.',
+        'בדקי: ' + eq('3,100 × 3 =') + ' ' + R(9300)]}
+    ]; },
+    3: function(){ return [
+      {h:'טבלאת כפל', s:[
+        'בטבלה, כל תא הוא מכפלת המספר בשורה במספר בעמודה.',
+        '<b>תא חסר:</b> ' + eq('103 × 5 =') + ' ' + R(515) + '. פרקי: ' + eq('100 × 5 + 3 × 5') + '.',
+        '<b>שורה חסרה:</b> אם ' + eq('? × 3 = 612') + ', חלקי: ' + eq('612 ÷ 3 =') + ' ' + R(204) + '.']}
+    ]; },
+    4: function(){ return [
+      {h:'חילוק בפילוג', s:[
+        'כשמחלקים, מפרקים את המספר לחלקים שקל לחלק.',
+        '<b>דוגמה:</b> ' + eq('486 ÷ 6') + ': מפרקים ' + eq('486 = 480 + 6') + '.',
+        eq('480 ÷ 6 =') + ' ' + R(80) + ' (שימי לב: 480, לא 48!)',
+        eq('6 ÷ 6 =') + ' ' + R(1) + '. מחברים: ' + eq('80 + 1 =') + ' ' + R(81)]}
+    ]; },
+    5: function(){ return [
+      {h:'חילוק ב-2', s:[
+        'מפרקים כל מספר לחלקים שנוח לחלק ב-2.',
+        '<b>דוגמה:</b> ' + eq('4,006 ÷ 2') + ': מפרקים ' + eq('4,006 = 4,000 + 6') + '.',
+        eq('4,000 ÷ 2 =') + ' ' + R(2000) + ', ' + eq('6 ÷ 2 =') + ' ' + R(3) + '.',
+        'מחברים: ' + eq('2,000 + 3 =') + ' ' + R(2003)]}
+    ]; },
+    6: function(){ return [
+      {h:'הטעות של נועה', s:[
+        'נועה פילגה: ' + eq('648 = 640 + 8') + '. הפילוג נכון!',
+        eq('640 ÷ 4') + ': נועה כתבה 16. בדקי: ' + eq('16 × 4 =') + ' ' + R(64) + '. זה לא 640!',
+        'התשובה הנכונה: ' + eq('640 ÷ 4 =') + ' ' + R(160) + '. נועה שכחה אפס!',
+        'עכשיו: ' + eq('160 + 2 =') + ' ' + R(162)]}
+    ]; },
+    7: function(){ return [
+      {h:'משקל ממוצע', s:[
+        'כדי למצוא משקל ממוצע, מחלקים את המשקל הכולל במספר האנשים.',
+        '<b>שחיינים:</b> ' + eq('420 ÷ 6 =') + ' ' + R(70) + ' ק"ג.',
+        '<b>ג\'ודואיות:</b> ' + eq('240 ÷ 4 =') + ' ' + R(60) + ' ק"ג.',
+        'ההפרש: ' + eq('70 − 60 =') + ' ' + R(10) + ' ק"ג.']}
+    ]; },
+    8: function(){ return [
+      {h:'מעלית', s:[
+        '<b>משקל כולל:</b> ' + eq('6 × 78') + '. פרקי: ' + eq('6 × 70 =') + ' ' + R(420) + ', ' + eq('6 × 8 =') + ' ' + R(48) + '.',
+        'מחברים: ' + eq('420 + 48 =') + ' ' + R(468) + ' ק"ג.',
+        '<b>468 קטן מ-500</b>, אז המעלית בסדר.',
+        '<b>עד הגבול:</b> ' + eq('500 − 468 =') + ' ' + R(32) + ' ק"ג.']}
+    ]; },
+    9: function(){ return [
+      {h:'סדרת כפל ב-3', s:[
+        'כל מספר בסדרה גדול פי 3 מהקודם. כלומר, כופלים ב-3.',
+        eq('18 × 3 =') + ' ' + R(54),
+        eq('54 × 3 =') + ' ' + R(162),
+        eq('162 × 3 =') + ' ' + R(486)]}
+    ]; },
+    10: function(){ return [
+      {h:'כפל וחילוק מעורב', s:[
+        'פרקי כל תרגיל לחלקים נוחים.',
+        '<b>א.</b> ' + eq('3,050 × 2') + ': ' + eq('3,000 × 2 =') + ' ' + R(6000) + ', ' + eq('50 × 2 =') + ' ' + R(100) + '. סך הכול: ' + R(6100),
+        '<b>ב.</b> ' + eq('8,004 ÷ 4') + ': ' + eq('8,000 ÷ 4 =') + ' ' + R(2000) + ', ' + eq('4 ÷ 4 =') + ' ' + R(1) + '. סך הכול: ' + R(2001),
+        '<b>ג.</b> ' + eq('1,206 × 3') + ': ' + eq('1,200 × 3 =') + ' ' + R(3600) + ', ' + eq('6 × 3 =') + ' ' + R(18) + '. סך הכול: ' + R(3618),
+        '<b>ד.</b> ' + eq('9,060 ÷ 3') + ': ' + eq('9,000 ÷ 3 =') + ' ' + R(3000) + ', ' + eq('60 ÷ 3 =') + ' ' + R(20) + '. סך הכול: ' + R(3020)]}
+    ]; }
+  };
+
+  /* ---------- side calculation: small guided steps, result goes straight into the answer box ---------- */
+  var OPS = {'+':'+', '-':'−', '*':'×', '/':':'};
+  function S(t, a, op, b){ return {t:t, a:a, op:op, b:b, ans:ev2(a,op,b)}; }
+  function ev2(a,op,b){ return op==='+'?a+b : op==='-'?a-b : op==='*'?a*b : a/b; }
+  var CSTEPS = {};
+  function stepsFor(el){
+    if(CSTEPS[el.id]) return CSTEPS[el.id]();
+    var x = el.dataset.x || X[el.id]; if(!x) return null;
+    var m = x.match(/^(of|rest|whole|unit):(\d+)\/(\d+):(\d+)$/);
+    if(m){
+      var n = +m[2], d = +m[3], Q = +m[4];
+      if(m[1]==='of'){ var a = [S('מחלקים במכנה: כמה זה ' + fr(1,d) + ' מ־' + Q + '?', Q,'/',d)]; if(n>1) a.push(S('כופלים במונה: ' + n + ' חלקים כאלה.', Q/d,'*',n)); return a; }
+      if(m[1]==='rest'){ var b = [S('מחלקים במכנה: כמה זה ' + fr(1,d) + ' מ־' + Q + '?', Q,'/',d)]; if(n>1) b.push(S('כופלים במונה: כמה זה ' + fr(n,d) + '?', Q/d,'*',n)); b.push(S('״השאר״: מכל הכמות מורידים את מה שמצאת.', Q,'-',Q/d*n)); return b; }
+      if(m[1]==='unit') return [S(Q + ' הם ' + n + ' חלקים. כמה שווה חלק אחד?', Q,'/',n)];
+      if(m[1]==='whole'){ if(n===1) return [S('השלם הוא ' + d + ' חלקים, ובכל חלק ' + Q + ':', d,'*',Q)];
+        return [S(Q + ' הם ' + n + ' חלקים (המונה). כמה שווה חלק אחד?', Q,'/',n), S('השלם הוא ' + d + ' חלקים (המכנה):', d,'*',Q/n)]; }
+    }
+    m = x.match(/^(\d+)([-+*\/])(\d+)$/);
+    if(m) return [S('חשבי:', +m[1], m[2], +m[3])];
+    return null;
+  }
+  function fmt(n){ return Number(n).toLocaleString('en-US'); }
+  function stepHint(st, v, tries){
+    var a = st.a, b = st.b;
+    if(st.op==='/' && v===a*b) return 'כפלת במקום לחלק. כאן מחלקים.';
+    if(st.op==='*' && v===a+b) return 'חיברת במקום לכפול.';
+    if(st.op==='-' && v===a+b) return 'חיברת במקום לחסר.';
+    if(st.op==='+' && v===Math.abs(a-b)) return 'חיסרת במקום לחבר.';
+    if(tries < 2) return pick(BAD);
+    if(st.op==='/'){
+      var k = 0, aa = a; while(aa%10===0 && (aa/10)%b===0 && aa/10>=b){ aa/=10; k++; }
+      if(k) return 'רמז: חשבי קודם ' + L(aa + ' : ' + b) + ', ואחר כך הוסיפי ' + (k===1?'אפס אחד':k + ' אפסים') + '.';
+      return 'רמז: ' + b + ' כפול כמה שווה ' + a + '?';
+    }
+    if(st.op==='*'){
+      if(a%10===0 || b%10===0) return 'רמז: כפלי קודם בלי האפסים, ואחר כך הוסיפי אותם.';
+      if(Math.max(a,b) > 10) { var big = Math.max(a,b), sm = Math.min(a,b); return 'רמז: פרקי את ' + big + ' לעשרות ויחידות: ' + L(sm + ' × ' + (big - big%10) + ' + ' + sm + ' × ' + big%10) + '.'; }
+      return 'רמז: היעזרי בלוח הכפל.';
+    }
+    return 'רמז: חשבי בנפרד את האלפים, המאות, העשרות והיחידות.';
+  }
+  function openCalc(target){
+    var steps = stepsFor(target); if(!steps) return;
+    var html = '<div class="vmsg">נפתור בשלבים קטנים. כתבי את התוצאה של כל צעד ולחצי Enter. בסוף התוצאה תעבור לבד למקום הנכון.</div>';
+    steps.forEach(function(st, i){
+      html += '<div class="cstep"' + (i ? ' hidden' : '') + '><div><b>צעד ' + (i+1) + ':</b> ' + st.t + '</div>' +
+        '<div class="row"><span class="eq">' + fmt(st.a) + ' ' + OPS[st.op] + ' ' + fmt(st.b) + ' = <input class="n cin" inputmode="numeric" autocomplete="off" aria-label="תוצאת צעד ' + (i+1) + '"></span><button class="btn" type="button">בדיקה</button></div><div class="cfb" aria-live="polite"></div></div>';
+    });
+    var fin = steps[steps.length-1].ans;
+    html += '<div class="cfinal" hidden><div>🎉 התוצאה: <b class="eq">' + fmt(fin) + '</b></div><button class="btn next" type="button" data-put>📥 העבירי לתשובה</button></div>';
+    openDlg('🧮 חישוב בצד', html, false);
+    var boxes = dlgb.querySelectorAll('.cstep'), finBox = dlgb.querySelector('.cfinal');
+    steps.forEach(function(st, i){
+      var box = boxes[i], inp = box.querySelector('input'), fbk = box.querySelector('.cfb'), tries = 0;
+      function chk(){
+        var v = clean(inp.value); if(v==='') return;
+        v = +v;
+        if(v===st.ans){
+          box.classList.add('done'); inp.disabled = true; fbk.className = 'cfb ok'; fbk.textContent = '✓ ' + pick(GOOD); playGood();
+          if(boxes[i+1]){ boxes[i+1].hidden = false; boxes[i+1].querySelector('input').focus(); }
+          else { finBox.hidden = false; finBox.querySelector('button').focus(); }
+        } else { tries++; fbk.className = 'cfb bad'; fbk.textContent = '🤔 ' + stepHint(st, v, tries); playBad(); }
+      }
+      inp.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); chk(); } });
+      box.querySelector('.btn').addEventListener('click', chk);
+    });
+    finBox.querySelector('[data-put]').addEventListener('click', function(){
+      target.value = String(fin);
+      target.dispatchEvent(new Event('input'));
+      dlg.close();
+      target.dispatchEvent(new Event('change'));
+      target.focus();
+    });
+    setTimeout(function(){ var f = dlgb.querySelector('.cin'); if(f) f.focus(); }, 50);
+  }
+  inputs.forEach(function(el){
+    if(el.closest('.venn') || el.closest('#oftable')) return;
+    if(!stepsFor(el)) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn calcbtn'; b.textContent = '🧮';
+    b.title = 'חישוב בצד'; b.setAttribute('aria-label','חישוב בצד');
+    b.addEventListener('click', function(){ openCalc(el); });
+    el.insertAdjacentElement('afterend', b);
+    el.dataset.calc = '1';
+  });
+
+  /* ---------- progress & tabs ---------- */
+  function update(){
+    var keys = Object.keys(all), got = keys.filter(function(k){ return done[k]; }).length;
+    document.getElementById('sc').textContent = got; document.getElementById('tot').textContent = keys.length;
+    document.getElementById('barfill').style.width = (keys.length ? got/keys.length*100 : 0) + '%';
+    var newPage = null;
+    ['1','2','3'].forEach(function(p){
+      var ks = keys.filter(function(k){ return all[k]===p; }), g = ks.filter(function(k){ return done[k]; }).length;
+      var t = document.getElementById('tab-'+p); if(!t) return;
+      var full = ks.length>0 && g===ks.length;
+      t.querySelector('small').textContent = g+'/'+ks.length; t.classList.toggle('full', full);
+      if(full && !pageFull[p] && ready) newPage = p;
+      pageFull[p] = full;
+    });
+    var exNew = false;
+    document.querySelectorAll('.ex').forEach(function(ex){
+      var ks = keys.filter(function(k){ return exOf[k]===ex; }); if(!ks.length) return;
+      var ok = ks.every(function(k){ return done[k]; });
+      if(ok && !exDone.get(ex) && ready) exNew = true;
+      exDone.set(ex, ok); ex.classList.toggle('done', ok);
+    });
+    var fin = document.getElementById('finale'), allDone = keys.length && got===keys.length;
+    var wasHidden = fin.hidden; fin.hidden = !allDone;
+    if(wasHidden && allDone && ready){ setTimeout(playFanfare, 700); setTimeout(playStreak, 2000); speak('סיימת את כל התרגילים! כל הכבוד אמה!'); return; }
+    if(newPage){ setTimeout(playFanfare, 600); speak('סיימת את עמוד ' + ['','אחד','שתיים','שלוש'][+newPage] + '! כל הכבוד!'); }
+    else if(exNew){ setTimeout(playFanfare, 500); }
+  }
+  var tabs = document.querySelectorAll('.tab');
+  function show(p){
+    document.querySelectorAll('.page').forEach(function(s){ s.hidden = s.dataset.page!==p; });
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.p===p ? 'true':'false'); });
+    try { localStorage.setItem(KEY+'-tab', p); } catch(e){}
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.dataset.p); }); });
+  document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.go); window.scrollTo({top:0, behavior:'smooth'}); }); });
+  var startTab = '1'; try { startTab = localStorage.getItem(KEY+'-tab') || '1'; } catch(e){}
+  show(startTab);
+
+  var rs = document.getElementById('reset'), armed = false;
+  rs.addEventListener('click', function(){
+    if(!armed){ armed = true; rs.textContent = 'בטוח? כל התשובות יימחקו. לחצי שוב'; setTimeout(function(){ armed=false; rs.textContent='התחלה מחדש'; }, 4000); return; }
+    try { localStorage.removeItem(KEY); localStorage.removeItem(KEY+'-tab'); } catch(e){}
+    location.reload();
+  });
+  update();
+  ready = true;
+})();
+</script>
+</body>
+</html>
+<!-- sl-layout:start -->
+<script>window.__SIDEKEY='tirgul-emma-machalah-v1';window.__KIDNAME='××ž×”';
+(function(){
+  /* layout add-on: runs after the worksheet engine, only rearranges and adds the work panel */
+  var KEYS = window.__SIDEKEY || 'tirgul-side';
+  var NAME = window.__KIDNAME || '';
+  var wrap = document.querySelector('.wrap'); if(!wrap) return;
+  var H = function(h){ var d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; };
+  var ICON = {
+    pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>',
+    marker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l-3 5h6l1-2"/><path d="M9 15l7-11 4 3-7 11z"/></svg>',
+    eraser:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h12"/><path d="M4 15l9-9 6 6-7 7H8z"/><path d="M9 10l6 6"/></svg>',
+    trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+    undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>',
+    redo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg>',
+    kb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h0M10 10h0M14 10h0M18 10h0M7 14h10"/></svg>',
+    grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>',
+    geo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21V4l17 17z"/><path d="M7 17v-4l4 4z"/><path d="M3 9h2M3 13h2"/></svg>',
+    ruler:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20L20 4"/><circle cx="4" cy="20" r="1.6" fill="currentColor"/><circle cx="20" cy="4" r="1.6" fill="currentColor"/></svg>',
+    rect:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="6" width="17" height="12" rx="1"/></svg>',
+    tri:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 4L21 20H3z"/></svg>',
+    circle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>',
+    angle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h17M4 20L15 5"/><path d="M10 20a6 6 0 00-2.4-4.8"/></svg>',    zin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg>',
+    zout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/></svg>',
+    wave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 15c3-8 5-8 6 0s4 4 6-3 4-5 6 0"/></svg>'
+  };
+
+  /* ---------- 0. sound on Safari (Mac, iPhone, iPad) and Chrome ----------
+     Browsers start sound only after a tap. Every Web Audio context the page makes is resumed on each tap, the iPhone
+     silent switch is told this is "playback", and speech is unlocked with one silent word on the first tap. */
+  (function(){
+    var ctxs = [], AC = window.AudioContext || window.webkitAudioContext;
+    if(AC && !AC.__sl){
+      var Wrapped = function(o){ var c = o ? new AC(o) : new AC(); ctxs.push(c); return c; };
+      Wrapped.prototype = AC.prototype; Wrapped.__sl = true;
+      try { window.AudioContext = Wrapped; window.webkitAudioContext = Wrapped; } catch(e){}
+    }
+    try { if(navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}
+    var first = true, silent = null;
+    function wav(){ /* 0.1 s of silence */
+      var n = 800, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = function(o, s){ for(var i=0;i<s.length;i++) v.setUint8(o + i, s.charCodeAt(i)); };
+      w(0,'RIFF'); v.setUint32(4, 36 + n*2, true); w(8,'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36,'data'); v.setUint32(40, n*2, true);
+      return URL.createObjectURL(new Blob([b], {type:'audio/wav'}));
+    }
+    function wake(){
+      ctxs.forEach(function(c){ if(c.state !== 'running' && c.state !== 'closed'){ try { c.resume(); } catch(e){} } });
+      if(!first) return; first = false;
+      try { silent = new Audio(wav()); silent.setAttribute('playsinline', ''); var pr = silent.play(); if(pr && pr.catch) pr.catch(function(){}); } catch(e){}
+      try { if(window.speechSynthesis && !speechSynthesis.speaking){ var u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'he-IL'; speechSynthesis.speak(u); } } catch(e){}
+    }
+    ['pointerdown','touchend','keydown','click'].forEach(function(t){ document.addEventListener(t, wake, true); });
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) ctxs.forEach(function(c){ if(c.state !== 'running' && c.state !== 'closed'){ try { c.resume(); } catch(e){} } }); });
+  })();
+  /* ---------- 1. frame: top bar, two columns ---------- */
+  var app = H('<div class="sl-app"></div>');
+  var bar = H('<header class="sl-appbar">' +
+    '<h1 class="sl-ttl"></h1><span class="sl-sp"></span>' +
+    '<button class="sl-abtn" type="button" id="sideToggle" aria-pressed="true"><span>▥</span><span class="sl-lbl">הסתרת צד העבודה</span></button>' +
+    '<button class="sl-abtn sl-ic sl-hidephone" type="button" id="fullBtn" aria-label="מסך מלא" title="מסך מלא">⛶</button></header>');
+  var cols = H('<div class="sl-cols"></div>');
+  var ws = H('<section class="sl-ws" aria-label="התרגילים"></section>');
+  var side = H('<aside class="sl-side" id="side" aria-label="צד העבודה" data-big="nb"></aside>');
+  wrap.parentNode.insertBefore(app, wrap);
+  app.appendChild(bar); app.appendChild(cols); cols.appendChild(ws); cols.appendChild(side); ws.appendChild(wrap);
+  var h1 = wrap.querySelector('.title h1');
+  bar.querySelector('.sl-ttl').textContent = h1 ? h1.textContent.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}‍️]/gu, '').replace(/\s+/g, ' ').trim() : document.title;
+  var snd = document.getElementById('snd'); if(snd){ snd.classList.add('sl-abtn'); bar.insertBefore(snd, bar.querySelector('.sl-sp').nextSibling); }
+  var vsel = document.getElementById('vsel'); if(vsel) bar.insertBefore(vsel, snd ? snd.nextSibling : null);
+
+  /* header of the exercise column: name, stars, how-to */
+  var top = wrap.querySelector('.top'), prog = top && top.querySelector('.prog'), sub = top && top.querySelector('.sub');
+  if(top){
+    var head = H('<div class="sl-wshead"></div>');
+    if(NAME) head.appendChild(H('<span class="sl-who"><span class="sl-av">👧</span>' + NAME + '</span>'));
+    head.appendChild(H('<span class="sl-pstars" aria-label="עמודים שהושלמו"></span>'));
+    if(prog) head.appendChild(prog);
+    if(sub){ var det = H('<details class="sl-howto"><summary><b>?</b>איך עובדים בדף?</summary></details>'); det.appendChild(sub); head.appendChild(det); }
+    top.appendChild(head);
+  }
+  var tabsEls = document.querySelectorAll('.tabs .tab');
+  function pageStars(){
+    var n = tabsEls.length, f = 0; tabsEls.forEach(function(t){ if(t.classList.contains('full')) f++; });
+    var ps = document.querySelector('.sl-pstars'); if(!ps) return;
+    var s = ''; if(n > 8) s = '⭐'; else for(var i=0;i<n;i++) s += i < f ? '⭐' : '☆'; ps.innerHTML = s + '<b>' + f + '/' + n + '</b>'; ps.title = 'עמודים שהושלמו: ' + f + ' מתוך ' + n;
+  }
+  var tabsBox = document.querySelector('.tabs'); if(tabsBox) new MutationObserver(pageStars).observe(tabsBox, {subtree:true, attributes:true, attributeFilter:['class']});
+  pageStars();
+
+  /* exercise cards: coloured title strip with the number, the title and the help button */
+  var COLORS = ['pink','yellow','green','sky','violet'];
+  document.querySelectorAll('.ex').forEach(function(ex){
+    var num = ex.querySelector('.q .num'), tag = ex.querySelector(':scope > .tag');
+    var col = COLORS.filter(function(c){ return ex.classList.contains(c); })[0] || 'violet';
+    var strip = H('<div class="sl-exh sl-' + col + '"><span class="sl-exn"></span><span class="sl-ext"></span></div>');
+    strip.querySelector('.sl-exn').textContent = num ? num.textContent : '';
+    strip.querySelector('.sl-ext').textContent = tag ? tag.textContent : '';
+    if(!num) strip.querySelector('.sl-exn').remove();
+    var hb = ex.querySelector('.helpbtn'); if(hb) strip.appendChild(hb);
+    ex.insertBefore(strip, ex.firstChild);
+  });
+
+  /* "next page" buttons and tabs scroll the exercise column, not the window */
+  document.addEventListener('click', function(e){
+    var t = e.target.closest && e.target.closest('[data-go],.tab');
+    if(!t) return;
+    setTimeout(function(){ ws.scrollTo({top:0, behavior:'smooth'}); switchPage(); }, 30);
+  });
+
+  /* ---------- 2. work panel ---------- */
+  var COLS = ['#1d1b2e','#2f6fe0','#e0403a','#2f9e55','#8a63d2'];
+  function colorDots(id, n){ return COLS.slice(0, n).map(function(c, i){ return '<button class="sl-dot2" type="button" data-color="' + c + '" style="background:' + c + '" aria-label="צבע" aria-pressed="' + (i===1) + '"></button>'; }).join(''); }
+  side.innerHTML =
+    '<button class="sl-abtn sl-shut" type="button" id="sideClose">✕ סגירה</button>' +
+    '<section class="sl-card sl-sd-nb">' +
+      '<div class="sl-stabs" role="tablist"><button class="sl-stab" role="tab" type="button" data-big="wb" aria-selected="false">' + ICON.wave + ' לוח מחיק</button>' +
+      '<button class="sl-stab" role="tab" type="button" data-big="nb" aria-selected="true">' + ICON.grid + ' מחברת משבצות</button></div>' +
+      '<div class="sl-pad sl-grid sl-typing" id="nbPad"><div class="sl-hint">' + ICON.kb + '<div><div>לוחצים על משבצת וכותבים, במקלדת או בכפתורים.</div><div class="sl-ex"><span><bdi dir="ltr">3/5</bdi> שבר</span><span><bdi dir="ltr">2 3/5</bdi> מעורב</span><span><bdi dir="ltr">2^3</bdi> חזקה</span><span><bdi dir="ltr">√9</bdi> שורש</span><span>📐 מקשי גאומטריה</span></div><div>Enter עובר לשורה הבאה.</div></div></div></div>' +
+      '<div class="sl-kp" id="nbKeys" dir="ltr"></div>' +
+      '<div class="sl-tools" id="nbTools">' +
+        '<button class="sl-tb" type="button" data-act="clear" aria-label="מחיקת הכול" title="מחיקת הכול">' + ICON.trash + '</button>' +
+        '<button class="sl-tb" type="button" data-act="undo" aria-label="ביטול" title="ביטול">' + ICON.undo + '</button>' +
+        '<span class="sl-sep"></span>' + colorDots('nb', 4) + '<span class="sl-sep"></span>' +
+        '<button class="sl-tb sl-wide" type="button" data-act="zout" aria-label="משבצות קטנות" title="משבצות קטנות">' + ICON.zout + '</button>' +
+        '<button class="sl-tb sl-wide" type="button" data-act="zin" aria-label="משבצות גדולות" title="משבצות גדולות">' + ICON.zin + '</button>' +
+        '<span class="sl-sep"></span>' +
+        '<button class="sl-tb" type="button" data-act="keys" aria-pressed="true" aria-label="מקלדת חשבון" title="מקלדת חשבון: להציג או להסתיר">' + ICON.kb + '</button>' +
+      '</div>' +    '</section>' +
+    '<section class="sl-card sl-sd-wb">' +
+      '<div class="sl-pad" id="wbPad"><canvas></canvas></div>' +
+      '<div id="wbTools">' +
+      '<div class="sl-tools">' +
+        '<button class="sl-tb" type="button" data-act="clear" aria-label="מחיקת הכול" title="מחיקת הכול">' + ICON.trash + '</button>' +
+        '<button class="sl-tb" type="button" data-act="redo" aria-label="שחזור" title="שחזור">' + ICON.redo + '</button>' +
+        '<button class="sl-tb" type="button" data-act="undo" aria-label="ביטול" title="ביטול">' + ICON.undo + '</button>' +
+        '<span class="sl-sep"></span>' + colorDots('wb', 4) + '<span class="sl-sep"></span>' +
+        '<button class="sl-tb" type="button" data-act="geo" aria-pressed="false" aria-label="גאומטריה" title="גאומטריה: סרגל, צורות ורשת">' + ICON.geo + '</button>' +
+        '<button class="sl-tb" type="button" data-tool="eraser" aria-label="מחק" title="מחק">' + ICON.eraser + '</button>' +
+        '<button class="sl-tb" type="button" data-tool="marker" data-mcolor="#f472b6" aria-label="מרקר ורוד" title="מרקר ורוד" style="color:#e0559a">' + ICON.marker + '</button>' +
+        '<button class="sl-tb" type="button" data-tool="marker" data-mcolor="#facc15" aria-label="מרקר צהוב" title="מרקר צהוב" style="color:#d4a106">' + ICON.marker + '</button>' +
+        '<button class="sl-tb" type="button" data-tool="pen" aria-pressed="true" aria-label="עט" title="עט">' + ICON.pen + '</button>' +
+      '</div>' +
+      '<div class="sl-tools sl-geo" hidden>' +
+        '<span class="sl-geolbl">גאומטריה:</span>' +
+        '<button class="sl-tb" type="button" data-act="grid" aria-pressed="false" aria-label="רשת משבצות" title="רשת משבצות: הצורות נצמדות למשבצות ומקבלות מידות">' + ICON.grid + '</button>' +
+        '<span class="sl-sep"></span>' +
+        '<button class="sl-tb" type="button" data-tool="line" aria-label="סרגל: קו ישר" title="סרגל: קו ישר">' + ICON.ruler + '</button>' +
+        '<button class="sl-tb" type="button" data-tool="rect" aria-label="מלבן" title="מלבן">' + ICON.rect + '</button>' +
+        '<button class="sl-tb" type="button" data-tool="tri" aria-label="משולש: 3 נקודות" title="משולש: לוחצים על 3 נקודות">' + ICON.tri + '</button>' +
+        '<button class="sl-tb" type="button" data-tool="circle" aria-label="עיגול" title="עיגול: מהמרכז החוצה">' + ICON.circle + '</button>' +
+        '<button class="sl-tb" type="button" data-tool="angle" aria-label="זווית: 3 נקודות" title="זווית: לוחצים על נקודה, קודקוד ונקודה, ומקבלים את גודל הזווית">' + ICON.angle + '</button>' +
+      '</div>' +
+      '</div>' +
+    '</section>';
+  var fab = H('<button class="sl-abtn sl-fabside" type="button" id="sideOpen">✏️ מחברת ולוח</button>');
+  app.appendChild(fab);
+
+  /* ---------- 3. drawing pads (pen, marker, eraser, undo/redo, geometry shapes), saved per worksheet page ---------- */
+  var penSeen = false, U = 26;
+  function fmt(n){ return String(Math.round(n * 10) / 10); }
+  function dist(a, b){ return Math.hypot(b[0] - a[0], b[1] - a[1]); }
+  function angleAt(a, v, b){ var d = Math.abs(Math.atan2(a[1]-v[1], a[0]-v[0]) - Math.atan2(b[1]-v[1], b[0]-v[0])) * 180 / Math.PI; return d > 180 ? 360 - d : d; }
+  var POINTS = {tri:3, angle:3};
+  function Pad(el, toolsEl, onChange){
+    var cv = el.querySelector('canvas'), ctx = cv.getContext('2d'), off = document.createElement('canvas'), octx = off.getContext('2d');
+    var self = {strokes:[], redo:[], tool:'pen', color:COLS[1], mcolor:'#facc15', el:el, grid:false}, cur = null, multi = null, dpr = 1, W = 0, Hh = 0;
+    function size(){
+      var r = el.getBoundingClientRect(); if(!r.width || !r.height) return;
+      dpr = window.devicePixelRatio || 1; W = r.width; Hh = r.height;
+      [cv, off].forEach(function(c){ c.width = Math.round(W*dpr); c.height = Math.round(Hh*dpr); });
+      redraw();
+    }
+    function label(c, txt, x, y, col){
+      c.save(); c.font = 'bold 15px "Segoe UI", Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,.95)'; c.strokeText(txt, x, y); c.fillStyle = col; c.fillText(txt, x, y); c.restore();
+    }
+    function shape(c, s){
+      var p = s.p, a = p[0], b = p[1] || a, k = s.k, g = s.g;
+      c.strokeStyle = s.c; c.fillStyle = s.c; c.lineWidth = 3; c.beginPath();
+      if(k === 'line'){ c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); }
+      if(k === 'rect'){ c.rect(Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(b[0]-a[0]), Math.abs(b[1]-a[1])); }
+      if(k === 'circle'){ c.arc(a[0], a[1], dist(a, b), 0, Math.PI * 2); }
+      if(k === 'tri' || k === 'angle'){ c.moveTo(a[0], a[1]); for(var i=1;i<p.length;i++) c.lineTo(p[i][0], p[i][1]); if(k === 'tri' && p.length === 3) c.closePath(); }
+      c.stroke();
+      if(k === 'circle'){ c.beginPath(); c.setLineDash([5, 5]); c.lineWidth = 1.5; c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); c.setLineDash([]); c.beginPath(); c.arc(a[0], a[1], 3, 0, Math.PI*2); c.fill(); }
+      if(k === 'tri' || k === 'angle' || k === 'line') p.forEach(function(q){ c.beginPath(); c.arc(q[0], q[1], 3.5, 0, Math.PI*2); c.fill(); });
+      /* measurements: lengths in squares when the grid is on, angles always */
+      if(k === 'line' && g && dist(a, b) > 4) label(c, fmt(dist(a, b) / U), (a[0]+b[0])/2, (a[1]+b[1])/2 - 13, s.c);
+      if(k === 'rect' && g){ var x0 = Math.min(a[0], b[0]), y0 = Math.min(a[1], b[1]), w = Math.abs(b[0]-a[0]), h = Math.abs(b[1]-a[1]);
+        if(w > 4) label(c, fmt(w / U), x0 + w/2, y0 - 13, s.c); if(h > 4) label(c, fmt(h / U), x0 - 16, y0 + h/2, s.c); }
+      if(k === 'circle' && g && dist(a, b) > 4) label(c, 'r=' + fmt(dist(a, b) / U), (a[0]+b[0])/2, (a[1]+b[1])/2 - 13, s.c);
+      if(k === 'tri'){ var cx = 0, cy = 0; p.forEach(function(q){ cx += q[0] / p.length; cy += q[1] / p.length; });
+        p.forEach(function(q, i){ var dx = q[0] - cx, dy = q[1] - cy, d = Math.hypot(dx, dy) || 1; label(c, 'ABC'[i], q[0] + dx/d*16, q[1] + dy/d*16, '#1d1b2e'); });
+        if(p.length === 3 && g) p.forEach(function(q, i){ var r2 = p[(i+1) % 3], mx = (q[0]+r2[0])/2, my = (q[1]+r2[1])/2, dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy) || 1; label(c, fmt(dist(q, r2) / U), mx + dx/d*14, my + dy/d*14, s.c); });
+        if(p.length === 3) p.forEach(function(q, i){ var A = p[(i+2) % 3], B = p[(i+1) % 3], dx = (A[0]+B[0])/2 - q[0], dy = (A[1]+B[1])/2 - q[1], d = Math.hypot(dx, dy) || 1; label(c, Math.round(angleAt(A, q, B)) + '°', q[0] + dx/d*26, q[1] + dy/d*26, '#7a3fb0'); });
+      }
+      if(k === 'angle' && p.length === 3){ var v = p[1], deg = angleAt(p[0], v, p[2]), a1 = Math.atan2(p[0][1]-v[1], p[0][0]-v[0]), a2 = Math.atan2(p[2][1]-v[1], p[2][0]-v[0]);
+        var diff = a2 - a1; while(diff > Math.PI) diff -= 2*Math.PI; while(diff < -Math.PI) diff += 2*Math.PI;
+        c.beginPath(); c.lineWidth = 2; c.arc(v[0], v[1], 22, a1, a1 + diff, diff < 0); c.stroke();
+        var mid = a1 + diff/2; label(c, Math.round(deg) + '°', v[0] + Math.cos(mid)*42, v[1] + Math.sin(mid)*42, '#7a3fb0'); }
+    }
+    function line(c, s){
+      var p = s.p; if(!p.length) return;
+      c.save(); c.setTransform(dpr,0,0,dpr,0,0); c.lineCap = 'round'; c.lineJoin = 'round';
+      if(s.t === 'shape'){ shape(c, s); c.restore(); return; }
+      if(s.t === 'eraser'){ c.globalCompositeOperation = 'destination-out'; c.strokeStyle = '#000'; c.lineWidth = 26; }
+      else if(s.t === 'marker'){ c.globalAlpha = .38; c.strokeStyle = s.c; c.lineWidth = 18; }
+      else { c.strokeStyle = s.c; c.lineWidth = 3; }
+      c.beginPath(); c.moveTo(p[0][0], p[0][1]);
+      if(p.length === 1) c.lineTo(p[0][0]+.1, p[0][1]+.1);
+      for(var i=1;i<p.length;i++){ var mx = (p[i-1][0]+p[i][0])/2, my = (p[i-1][1]+p[i][1])/2; c.quadraticCurveTo(p[i-1][0], p[i-1][1], mx, my); }
+      c.lineTo(p[p.length-1][0], p[p.length-1][1]); c.stroke(); c.restore();
+    }
+    function redraw(){
+      octx.setTransform(1,0,0,1,0,0); octx.clearRect(0,0,off.width,off.height);
+      self.strokes.forEach(function(s){ line(octx, s); });
+      paint();
+    }
+    function paint(){ ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(off,0,0); if(multi) line(ctx, multi); if(cur) line(ctx, cur); }
+    function pt(e){ var r = el.getBoundingClientRect(); return [Math.round((e.clientX-r.left)*10)/10, Math.round((e.clientY-r.top)*10)/10]; }
+    function snap(q){ return self.grid ? [Math.round(q[0] / U) * U, Math.round(q[1] / U) * U] : q; }
+    function isShape(t){ return t === 'line' || t === 'rect' || t === 'circle' || t === 'tri' || t === 'angle'; }
+    function commit(s){ s.at = Date.now(); self.strokes.push(s); self.redo = []; redraw(); onChange(); }
+    el.addEventListener('pointerdown', function(e){
+      if(self.tool === 'type') return;
+      if(e.pointerType === 'pen') penSeen = true;
+      if(e.pointerType === 'touch' && penSeen) return;          /* palm rejection once a stylus was used */
+      if(e.button > 0) return;
+      e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch(err){}
+      if(POINTS[self.tool]){                                    /* triangle / angle: tap the points one by one */
+        if(!multi || multi.k !== self.tool) multi = {t:'shape', k:self.tool, p:[], c:self.color, g:self.grid};
+        multi.p.push(snap(pt(e)));
+        if(multi.p.length === POINTS[self.tool]){ var m = multi; multi = null; commit(m); } else paint();
+        return;
+      }
+      if(isShape(self.tool)){ var s0 = snap(pt(e)); cur = {t:'shape', k:self.tool, p:[s0, s0], c:self.color, g:self.grid, id:e.pointerId}; paint(); return; }
+      cur = {t:self.tool, c:self.tool === 'marker' ? self.mcolor : self.color, p:[pt(e)], id:e.pointerId}; paint();
+    });
+    el.addEventListener('pointermove', function(e){
+      if(!cur || e.pointerId !== cur.id) return;
+      if(cur.t === 'shape'){ cur.p[1] = snap(pt(e)); paint(); return; }
+      var list = e.getCoalescedEvents ? e.getCoalescedEvents() : []; if(!list.length) list = [e]; list.forEach(function(ev){ cur.p.push(pt(ev)); }); paint();
+    });
+    function end(e){ if(!cur || e.pointerId !== cur.id) return; delete cur.id; var s = cur; cur = null;
+      if(s.t === 'shape' && dist(s.p[0], s.p[1]) < 4){ paint(); return; } commit(s); }
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    toolsEl.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      if(b.dataset.tool){ self.tool = b.dataset.tool; if(b.dataset.mcolor) self.mcolor = b.dataset.mcolor; multi = null; paint();
+        toolsEl.querySelectorAll('[data-tool]').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+        if(self.onTool) self.onTool(self.tool); }
+      if(b.dataset.color){ self.color = b.dataset.color; toolsEl.querySelectorAll('[data-color]').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+        if(self.tool === 'eraser' || self.tool === 'marker'){ var pb = toolsEl.querySelector('[data-tool="pen"]'); pb.click(); } if(self.onColor) self.onColor(self.color); }
+      if(b.dataset.act === 'undo'){ if(multi){ multi = null; paint(); return; } if(self.strokes.length){ self.redo.push(self.strokes.pop()); redraw(); onChange(); } }
+      if(b.dataset.act === 'redo' && self.redo.length){ self.strokes.push(self.redo.pop()); redraw(); onChange(); }
+      if(b.dataset.act === 'grid') self.setGrid(!self.grid, true);
+      if(b.dataset.act === 'geo'){ var row = toolsEl.querySelector('.sl-geo'); row.hidden = !row.hidden; b.setAttribute('aria-pressed', !row.hidden);
+        if(row.hidden && isShape(self.tool)) toolsEl.querySelector('[data-tool="pen"]').click(); }
+      if(b.dataset.act === 'clear'){
+        if(!b.classList.contains('sl-warn')){ b.classList.add('sl-warn'); b.title = 'לחצי שוב כדי למחוק הכול'; setTimeout(function(){ b.classList.remove('sl-warn'); b.title = 'מחיקת הכול'; }, 2500); return; }
+        b.classList.remove('sl-warn'); self.strokes = []; self.redo = []; multi = null; redraw(); onChange();
+      }
+    });
+    self.setGrid = function(on, user){ self.grid = !!on; el.classList.toggle('sl-wbgrid', self.grid); var gb = toolsEl.querySelector('[data-act="grid"]'); if(gb) gb.setAttribute('aria-pressed', self.grid); if(user) onChange(); };
+    self.size = size; self.redraw = redraw;
+    self.load = function(d){ self.strokes = (d && d.s) || []; self.redo = []; multi = null; self.setGrid(d && d.g); redraw(); };
+    self.dump = function(){ return {s:self.strokes, g:self.grid}; };
+    if(window.ResizeObserver) new ResizeObserver(size).observe(el); else window.addEventListener('resize', size);
+    setTimeout(size, 0);
+    return self;
+  }
+
+  var page = '1';
+  function store(){ try { return JSON.parse(localStorage.getItem(KEYS + '-side')) || {}; } catch(e){ return {}; } }
+  var saveT = null;
+  function save(){ clearTimeout(saveT); saveT = setTimeout(function(){ var all = store(); all[page] = {nb:nb.dump(), wb:wb.dump()}; try { localStorage.setItem(KEYS + '-side', JSON.stringify(all)); } catch(e){} }, 300); }
+  var wb = Pad(document.getElementById('wbPad'), document.getElementById('wbTools'), save);
+
+  /* ---------- 4. grid notebook: typing only, left to right, notes line by line, no calculating ----------
+     3/5 fraction · 2 3/5 mixed · (2+3)/5 fraction of a group · 2^3 or 2^(n+1) power · √9 or √(16+9) root · * × · - −  */
+  var nbPad = document.getElementById('nbPad'), nbTools = document.getElementById('nbTools'), nbKeys = document.getElementById('nbKeys');
+  var lines = [], hist = [], lastState = '[]';
+  var nb = {el:nbPad, color:COLS[1]};
+  var doc = document.createElement('div'); doc.className = 'sl-doc'; nbPad.appendChild(doc);
+  var hint = nbPad.querySelector('.sl-hint');
+  function pref(k, v){ try { if(v === undefined) return localStorage.getItem(KEYS + '-' + k); localStorage.setItem(KEYS + '-' + k, v); } catch(e){} }
+  var CELLS = [20, 26, 32, 40], cellI = Math.min(3, Math.max(0, +(pref('cell') || 1)));
+  function setCell(i){ cellI = Math.min(CELLS.length - 1, Math.max(0, i)); nbPad.style.setProperty('--cell', CELLS[cellI] + 'px'); pref('cell', cellI); }
+  setCell(cellI);
+  function showHint(){ hint.hidden = lines.some(function(l){ return l.raw || l.el.classList.contains('sl-editing'); }); }
+
+  function pretty(s){
+    var i = 0;
+    var OPS = {'*':'×', '-':'−', '<':'&lt;', '>':'&gt;', '&':'&amp;', '"':'&quot;'};
+    function atom(){
+      var c = s[i], m;
+      if(c === '('){ i++; var inner = seq(')'); if(s[i] === ')') i++; return {h:'(' + inner + ')', inner:inner, p:true}; }
+      if(c === '√'){ i++; var a = atom(); if(!a) return {h:'√'}; a = post(a, true); return {h:'<span class="sl-rt"><span class="sl-rs">√</span><span class="sl-rad">' + (a.p ? a.inner : a.h) + '</span></span>'}; }
+      m = s.slice(i).match(/^(\d+(?:[.,]\d+)?|[A-Za-zא-ת]+)/);
+      if(m){ i += m[0].length; return {h:m[0]}; }
+      return null;
+    }
+    function post(a, noFrac){
+      for(;;){
+        if(s[i] === '^'){ i++; var e = atom(); a = e ? {h:a.h + '<sup>' + (e.p ? e.inner : e.h) + '</sup>'} : {h:a.h + '^'}; continue; }
+        if(noFrac) return a;
+        var j = i; while(s[j] === ' ') j++;
+        if(s[j] === '/'){ var save = i; i = j + 1; while(s[i] === ' ') i++; var bb = atom();
+          if(bb){ bb = post(bb, true); a = {h:'<span class="sl-f"><span>' + (a.p ? a.inner : a.h) + '</span><span>' + (bb.p ? bb.inner : bb.h) + '</span></span>'}; continue; }
+          i = save; }
+        return a;
+      }
+    }
+    function seq(end){
+      var out = '';
+      while(i < s.length && s[i] !== end){ var a = atom(); if(a) out += post(a).h; else { out += OPS[s[i]] || s[i]; i++; } }
+      return out;
+    }
+    var html = ''; while(i < s.length){ html += seq(null); if(i < s.length){ html += s[i] === '<' ? '&lt;' : s[i]; i++; } }
+    return html;
+  }
+  function render(l){ l.el.dir = 'ltr'; l.el.innerHTML = pretty(l.raw); l.el.style.color = l.c; }
+  function mkLine(l, at){
+    var el = document.createElement('div'); el.className = 'sl-ln'; el.spellcheck = false; el.setAttribute('autocapitalize','off'); el.setAttribute('autocomplete','off');
+    l.el = el; if(at == null || at >= lines.length){ doc.appendChild(el); lines.push(l); } else { doc.insertBefore(el, lines[at].el); lines.splice(at, 0, l); }
+    render(l); wire(l); return l;
+  }
+  function editing(){ return lines.filter(function(l){ return l.el.classList.contains('sl-editing'); })[0]; }
+  var kpOn = pref('keys') === null ? window.matchMedia('(any-pointer:coarse)').matches : pref('keys') === '1';
+  function edit(l){
+    finishAll(l);
+    if(!l.el.classList.contains('sl-editing')){ l.el.contentEditable = 'true'; l.el.classList.add('sl-editing'); l.el.textContent = l.raw; }
+    l.el.setAttribute('inputmode', kpOn ? 'none' : 'text');
+    l.el.focus(); var r = document.createRange(); r.selectNodeContents(l.el); r.collapse(false); var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    l.el.scrollIntoView({block:'nearest'});
+    showHint();
+  }
+  function finishAll(except){ lines.slice().forEach(function(x){ if(x !== except && x.el.classList.contains('sl-editing')) finish(x); }); }
+  function state(){ return JSON.stringify(lines.map(function(l){ return {raw:l.raw, c:l.c}; })); }
+  function remember(){ var now = state(); if(now !== lastState){ hist.push(lastState); if(hist.length > 80) hist.shift(); lastState = now; save(); } }
+  function trim(){ while(lines.length && !lines[lines.length-1].raw && !lines[lines.length-1].el.classList.contains('sl-editing')){ lines.pop().el.remove(); } }
+  function finish(l){
+    if(!l.el.classList.contains('sl-editing')) return;
+    l.el.classList.remove('sl-editing'); l.raw = l.el.textContent.replace(/\s+/g,' ').trim(); l.el.contentEditable = 'false';
+    render(l); trim(); showHint(); remember();
+  }
+  function newLineAfter(l){ finish(l); var i = lines.indexOf(l); edit(mkLine({raw:'', c:l.c}, i < 0 ? null : i + 1)); }
+  function wire(l){
+    l.el.addEventListener('blur', function(){ finish(l); });
+    l.el.addEventListener('pointerdown', function(e){ e.stopPropagation(); if(!l.el.classList.contains('sl-editing')){ e.preventDefault(); edit(l); } });
+    l.el.addEventListener('keydown', function(e){
+      var i = lines.indexOf(l);
+      if(e.key === 'Enter'){ e.preventDefault(); newLineAfter(l); }
+      else if(e.key === 'Backspace' && !l.el.textContent && i > 0){ e.preventDefault(); var prev = lines[i-1]; lines.splice(i, 1); l.el.remove(); edit(prev); remember(); }
+      else if(e.key === 'ArrowUp' && i > 0){ e.preventDefault(); edit(lines[i-1]); }
+      else if(e.key === 'ArrowDown' && i < lines.length - 1){ e.preventDefault(); edit(lines[i+1]); }
+      else if(e.key === 'Escape'){ e.preventDefault(); finish(l); }
+    });
+  }
+  /* a tap below the last line starts a new line there (empty lines above it keep the space) */
+  doc.addEventListener('pointerdown', function(e){
+    if(e.target.closest('.sl-ln')) return;
+    e.preventDefault(); finishAll();
+    var ROW = CELLS[cellI] * 2, r = doc.getBoundingClientRect(), row = Math.max(0, Math.floor((e.clientY - r.top + doc.scrollTop) / ROW));
+    var y = 0; lines.forEach(function(l){ y += l.el.offsetHeight; }); var have = Math.round(y / ROW);
+    var l = null; for(var k = have; k <= row || !l; k++) l = mkLine({raw:'', c:nb.color});
+    edit(l);
+  });
+
+  /* keypad and tool buttons must not take the keyboard away from the line being typed */
+  [nbTools, nbKeys].forEach(function(x){ x.addEventListener('mousedown', function(e){ if(e.target.closest('button')) e.preventDefault(); }); });
+  function current(){ var l = editing(); if(!l){ l = lines.length && !lines[lines.length-1].raw ? lines[lines.length-1] : mkLine({raw:'', c:nb.color}); edit(l); } return l; }
+  function insert(s){ var l = current(); l.el.focus(); if(!document.execCommand('insertText', false, s)) l.el.textContent += s; }
+  var KEYS_MAIN = ['7','8','9','+','−','(',')', '4','5','6','×',':','=','⌫', '1','2','3','a/b','x²','√','↵', '0','.','xⁿ','<','>','📐','⤡'];
+  var KEYS_GEO  = ['7','8','9','∠','△','°','⌫', '4','5','6','π','⊥','∥','↵', '1','2','3','ס"מ','סמ"ר','x²','=', '0','.','123','A','B','C','⤡'];
+  var KEYMAP = {'−':' - ', '+':' + ', '×':' * ', ':':' : ', '=':' = ', '<':' < ', '>':' > ', 'a/b':'/', 'x²':'^2', 'xⁿ':'^', '√':'√',
+    'ס"מ':' ס"מ', 'סמ"ר':' סמ"ר', '⊥':' ⊥ ', '∥':' ∥ ', '∠':'∠', '△':'△'};
+  var TITLES = {'⌫':'מחיקת תו','↵':'שורה חדשה','⤡':'מקלדת קטנה / גדולה','a/b':'שבר','x²':'בריבוע','xⁿ':'חזקה','√':'שורש','📐':'מקשי גאומטריה','123':'חזרה למקשי חשבון',
+    '∠':'זווית','△':'משולש','°':'מעלות','π':'פאי','⊥':'מאונך','∥':'מקביל','ס"מ':'סנטימטר','סמ"ר':'סנטימטר רבוע'};
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+  function keypad(which){
+    nbKeys.dataset.page = which;
+    nbKeys.innerHTML = (which === 'geo' ? KEYS_GEO : KEYS_MAIN).map(function(k){
+      var cls = /^[0-9.]$/.test(k) ? ' sl-dig' : /^(↵|⌫|⤡|📐|123)$/.test(k) ? ' sl-fn' : /[א-ת]/.test(k) ? ' sl-unit' : '';
+      var lbl = k === 'a/b' ? '<span class="sl-f"><span>a</span><span>b</span></span>' : k === 'x²' ? 'x<sup>2</sup>' : k === 'xⁿ' ? 'x<sup>n</sup>' : k === '√' ? '<span class="sl-rt"><span class="sl-rs">√</span><span class="sl-rad">x</span></span>' : esc(k);
+      var t = esc(TITLES[k] || k);
+      return '<button type="button" class="sl-k' + cls + '" data-k="' + esc(k) + '" title="' + t + '" aria-label="' + t + '"><span>' + lbl + '</span></button>';
+    }).join('');
+  }
+  keypad('main');
+  nbKeys.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return; var k = b.dataset.k;
+    if(k === '📐'){ keypad('geo'); return; }
+    if(k === '123'){ keypad('main'); return; }
+    if(k === '⤡'){ nbKeys.classList.toggle('sl-small'); pref('keysmall', nbKeys.classList.contains('sl-small') ? '1' : '0'); return; }
+    if(k === '↵'){ newLineAfter(current()); return; }
+    if(k === '⌫'){ var l = current(); if(!l.el.textContent){ var i = lines.indexOf(l); if(i > 0){ lines.splice(i, 1); l.el.remove(); edit(lines[i-1]); remember(); } return; }
+      l.el.focus(); if(!document.execCommand('delete')) l.el.textContent = l.el.textContent.slice(0, -1); return; }
+    insert(KEYMAP[k] || k);
+  });  if(pref('keysmall') === '1') nbKeys.classList.add('sl-small');
+  function setKeys(on){ kpOn = on; nbKeys.hidden = !on; pref('keys', on ? '1' : '0'); nbTools.querySelector('[data-act="keys"]').setAttribute('aria-pressed', on);
+    var l = editing(); if(l){ l.el.setAttribute('inputmode', on ? 'none' : 'text'); l.el.blur(); edit(l); } }
+  nbKeys.hidden = !kpOn; nbTools.querySelector('[data-act="keys"]').setAttribute('aria-pressed', kpOn);
+
+  nbTools.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    if(b.dataset.color){ nb.color = b.dataset.color; nbTools.querySelectorAll('[data-color]').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+      var a = editing(); if(a){ a.c = nb.color; a.el.style.color = nb.color; } }
+    if(b.dataset.act === 'zin') setCell(cellI + 1);
+    if(b.dataset.act === 'zout') setCell(cellI - 1);
+    if(b.dataset.act === 'keys') setKeys(!kpOn);
+    if(b.dataset.act === 'undo'){ finishAll(); if(hist.length){ var s = hist.pop(); setLines(JSON.parse(s)); lastState = s; save(); } }
+    if(b.dataset.act === 'clear'){
+      if(!b.classList.contains('sl-warn')){ b.classList.add('sl-warn'); b.title = 'לחצי שוב כדי למחוק הכול'; setTimeout(function(){ b.classList.remove('sl-warn'); b.title = 'מחיקת הכול'; }, 2500); return; }
+      b.classList.remove('sl-warn'); finishAll(); setLines([]); remember();
+    }
+  });
+  function setLines(arr){ lines.forEach(function(l){ l.el.remove(); }); lines = []; arr.forEach(function(x){ mkLine({raw:x.raw || '', c:x.c || COLS[1]}); }); showHint(); }
+  nb.dump = function(){ return {l:lines.map(function(l){ return {raw:l.raw, c:l.c}; })}; };
+  nb.load = function(d){
+    var arr = (d && d.l) || ((d && d.t) || []).slice().sort(function(a, b){ return a.y - b.y; });   /* d.t: older saved notes */
+    setLines(arr); hist = []; lastState = state();
+  };
+  nb.size = function(){};
+  nb.pretty = pretty;
+  /* ---------- 5. page switching, show/hide, full screen ---------- */
+  function curPage(){ var p = document.querySelector('.page:not([hidden])'); return p ? p.dataset.page : '1'; }
+  function switchPage(){
+    var p = curPage(); if(p === page && switchPage.done) return; switchPage.done = true;
+    finishAll();
+    if(page !== p){ var all = store(); all[page] = {nb:nb.dump(), wb:wb.dump()}; try { localStorage.setItem(KEYS + '-side', JSON.stringify(all)); } catch(e){} }
+    page = p; var d = store()[p] || {}; nb.load(d.nb); wb.load(d.wb);
+  }
+  switchPage();
+
+  side.querySelectorAll('.sl-stab').forEach(function(b){ b.addEventListener('click', function(){
+    side.dataset.big = b.dataset.big; side.querySelectorAll('.sl-stab').forEach(function(x){ x.setAttribute('aria-selected', x === b); });
+    setTimeout(function(){ nb.size(); wb.size(); }, 280);
+  }); });
+
+  var phone = window.matchMedia('(max-width:760px)');
+  var tg = document.getElementById('sideToggle');
+  function label(){ var shown = phone.matches ? app.classList.contains('sl-sideopen') : !app.classList.contains('sl-noside');
+    tg.setAttribute('aria-pressed', shown); tg.querySelector('.sl-lbl').textContent = shown ? 'הסתרת צד העבודה' : 'הצגת צד העבודה'; }
+  function setSide(show){
+    if(phone.matches) app.classList.toggle('sl-sideopen', show); else app.classList.toggle('sl-noside', !show);
+    try { localStorage.setItem(KEYS + '-sideshow', show ? '1' : '0'); } catch(e){}
+    label(); setTimeout(function(){ nb.size(); wb.size(); }, 320);
+  }
+  tg.addEventListener('click', function(){ setSide(phone.matches ? !app.classList.contains('sl-sideopen') : app.classList.contains('sl-noside')); });
+  document.getElementById('sideClose').addEventListener('click', function(){ setSide(false); });
+  fab.addEventListener('click', function(){ setSide(true); });
+  try { if(!phone.matches && localStorage.getItem(KEYS + '-sideshow') === '0') app.classList.add('sl-noside'); } catch(e){}
+  (phone.addEventListener ? phone.addEventListener.bind(phone, 'change') : phone.addListener.bind(phone))(function(){ label(); setTimeout(function(){ nb.size(); wb.size(); }, 50); });
+  label();
+  var fb = document.getElementById('fullBtn');
+  fb.addEventListener('click', function(){
+    try { if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch(e){}
+  });
+  window.__side = {nb:nb, wb:wb, setSide:setSide, lines:function(){ return lines; }, pretty:pretty, setCell:setCell, switchPage:switchPage};
+})();
+
+</script>
+<!-- sl-layout:end -->
