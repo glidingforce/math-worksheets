@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>תרגול טבלת הכפל לפי הסדר</title>
+<meta name="claude:search" content="Interactive Hebrew multiplication table practice page (תרגול טבלת הכפל, לוח הכפל). Eight cards, for the tables of 2 to 9, each with ten exercises in order, from times 1 to times 10; the child types the product. Stars, sounds, a Hebrew voice, step-by-step help and saved progress.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Varela+Round&display=swap">
+<style>
+/* Layout: one centered worksheet column, page tabs on top, each exercise a card with live feedback and a "how to solve" popup */
+:root{
+  --bg:#f3f8ef; --surface:#ffffff; --surface-2:#f7faf4; --ink:#22302a; --muted:#5d6e64; --line:#d5e3d4;
+  --leaf:#3f9a54; --leaf-soft:#dcefd8; --sky:#2f7fbf; --sky-soft:#e3f0fa; --sun:#e9a91c; --sun-soft:#fff3d2;
+  --coral:#d9566a; --coral-soft:#fde4e8; --violet:#6c5fc0; --violet-soft:#ebe8fa;
+  --ok:#2c8f4b; --ok-soft:#dcf3e2; --bad:#c9443b; --bad-soft:#fde3e0; --field:#ffffff;
+  --calc:#3b4250; --calc-2:#4b5363; --key:#f4f5f7; --keyw:#ff9f43; --screen:#dfe8cf;
+  --display:"Rubik","Arial Hebrew",Arial,sans-serif; --body:"Varela Round","Rubik","Arial Hebrew",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#121c16; --surface:#1b2820; --surface-2:#16221b; --ink:#e7f0e9; --muted:#9db1a4; --line:#2d4135;
+  --leaf:#6cc27f; --leaf-soft:#1f3a27; --sky:#6fb2e6; --sky-soft:#17304a; --sun:#f3c55a; --sun-soft:#3a3115;
+  --coral:#f08a98; --coral-soft:#43202a; --violet:#a99ef0; --violet-soft:#2a2650;
+  --ok:#5fcf80; --ok-soft:#173a24; --bad:#f2837a; --bad-soft:#47201d; --field:#10180f;
+  --calc:#2a303b; --calc-2:#363d4a; --key:#d9dce2; --screen:#b9c8a6; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#121c16; --surface:#1b2820; --surface-2:#16221b; --ink:#e7f0e9; --muted:#9db1a4; --line:#2d4135;
+  --leaf:#6cc27f; --leaf-soft:#1f3a27; --sky:#6fb2e6; --sky-soft:#17304a; --sun:#f3c55a; --sun-soft:#3a3115;
+  --coral:#f08a98; --coral-soft:#43202a; --violet:#a99ef0; --violet-soft:#2a2650;
+  --ok:#5fcf80; --ok-soft:#173a24; --bad:#f2837a; --bad-soft:#47201d; --field:#10180f;
+  --calc:#2a303b; --calc-2:#363d4a; --key:#d9dce2; --screen:#b9c8a6; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{ background:var(--bg); color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.55; direction:rtl }
+.wrap{ max-width:820px; margin:0 auto; padding-block:0 48px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)) }
+h1,.num,.tab,.eq,.btn{ font-family:var(--display) }
+.top{ display:flex; flex-direction:column; gap:12px; padding-block:22px 6px }
+.title h1{ margin:0; font-size:clamp(24px,5vw,32px); font-weight:800; text-wrap:balance }
+.title .sub{ color:var(--muted); font-size:15px }
+.prog{ display:flex; align-items:center; gap:10px; background:var(--surface); border:1.5px solid var(--line); border-radius:16px; padding:10px 14px; flex-wrap:wrap }
+.prog .stars{ font-family:var(--display); font-weight:700; font-size:18px; white-space:nowrap; font-variant-numeric:tabular-nums }
+.prog .bar{ flex:1; height:12px; background:var(--leaf-soft); border-radius:99px; overflow:hidden; min-width:60px }
+.prog .bar i{ display:block; height:100%; width:0; background:linear-gradient(90deg,var(--sun),var(--leaf)); border-radius:99px; transition:width .5s }
+.vsel{ font:inherit; font-size:14px; border:2px solid var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink); padding:5px 6px; max-width:170px }
+.vnote{ font-size:13px; color:var(--muted); width:100% }
+.tabs{ display:flex; gap:8px; flex-wrap:wrap; position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); padding-block:10px }
+body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg) }
+.tab{ border:2px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:7px 16px; font-size:16px; font-weight:500; cursor:pointer; display:flex; gap:8px; align-items:center }
+.tab[aria-selected="true"]{ background:var(--leaf); border-color:var(--leaf); color:#fff }
+.tab small{ font-size:13px; opacity:.85; font-variant-numeric:tabular-nums }
+.tab.full::after{ content:"✓"; font-weight:800 }
+
+.page{ display:flex; flex-direction:column; gap:18px; padding-top:8px }
+.page[hidden],[hidden]{ display:none!important }
+.ex{ background:var(--surface); border:1.5px solid var(--line); border-radius:20px; padding:18px 18px 14px; display:flex; flex-direction:column; gap:12px; min-width:0 }
+.ex.special{ border-width:2px } .ex.pink{ border-color:var(--coral) } .ex.green{ border-color:var(--leaf) } .ex.yellow{ border-color:var(--sun) } .ex.violet{ border-color:var(--violet) } .ex.sky{ border-color:var(--sky) }
+.ex.done{ box-shadow:0 0 0 3px var(--ok-soft) }
+.q{ display:flex; gap:10px; align-items:flex-start; font-size:18px }
+.q .num{ flex:none; width:32px; height:32px; border-radius:10px; background:var(--violet-soft); color:var(--violet); display:grid; place-items:center; font-weight:800 }
+.q p{ margin:0; padding-top:2px; flex:1 }
+.tag{ align-self:flex-start; font-family:var(--display); font-weight:700; font-size:14px; border-radius:999px; padding:2px 12px; color:#fff }
+.tag.pink{ background:var(--coral) } .tag.green{ background:var(--leaf) } .tag.yellow{ background:var(--sun); color:#2b2200 } .tag.violet{ background:var(--violet) } .tag.sky{ background:var(--sky) }
+.part{ display:flex; flex-direction:column; gap:8px; padding:10px 12px; background:var(--surface-2); border-radius:14px }
+.part b.l{ color:var(--sky) }
+.hint{ background:var(--sky-soft); border-radius:12px; padding:8px 12px; font-size:15px }
+.row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+.let{ flex:none; width:28px; height:28px; border-radius:50%; border:2px solid var(--sky); color:var(--sky); display:inline-grid; place-items:center; font-weight:700; font-size:14px; font-family:var(--display) }
+.grid2{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px 20px }
+.lab{ color:var(--muted) }
+
+.eq{ direction:ltr; unicode-bidi:bidi-override; display:inline-flex; align-items:center; gap:6px; font-size:21px; font-weight:500; white-space:nowrap }
+input.n{ width:3.6em; font:inherit; font-family:var(--display); font-size:20px; text-align:center; direction:ltr; border:2.5px solid var(--line); border-radius:10px; padding:2px 4px; background:var(--field); color:var(--ink) }
+input.n:focus{ outline:3px solid var(--sky-soft); border-color:var(--sky) }
+input.n.ok{ border-color:var(--ok); background:var(--ok-soft) }
+input.n.bad{ border-color:var(--bad); background:var(--bad-soft); animation:shake .35s }
+@keyframes shake{ 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+@keyframes pop{ 50%{transform:scale(1.12)} }
+@media (prefers-reduced-motion: reduce){ *{ animation:none!important; transition:none!important } }
+
+.fb{ min-height:28px; font-family:var(--display); font-weight:500; font-size:16px; border-radius:12px; padding:3px 12px; align-self:flex-start }
+.fb:empty{ padding:0; min-height:0 }
+.fb.good{ background:var(--ok-soft); color:var(--ok); animation:pop .35s } .fb.oops{ background:var(--bad-soft); color:var(--bad) } .fb.info{ background:var(--sky-soft); color:var(--sky) }
+
+.btn{ font-size:16px; font-weight:500; border:2px solid var(--line); background:var(--surface-2); color:var(--ink); border-radius:12px; padding:6px 14px; cursor:pointer }
+.btn:hover{ border-color:var(--sky) } .btn:focus-visible,.tab:focus-visible{ outline:3px solid var(--sky); outline-offset:2px }
+.btn.right{ border-color:var(--ok); background:var(--ok-soft); color:var(--ok) }
+.btn.wrong{ border-color:var(--bad); background:var(--bad-soft); color:var(--bad) }
+.choice{ display:flex; gap:10px; flex-wrap:wrap }
+.thumb .btn{ font-size:20px; padding:2px 12px }
+.next{ align-self:center; background:var(--leaf); border-color:var(--leaf); color:#fff; font-size:18px; padding:9px 24px }
+.op{ font:inherit; font-family:var(--display); font-size:22px; width:44px; height:40px; border-radius:10px; border:2.5px dashed var(--sky); background:var(--sky-soft); color:var(--ink); cursor:pointer }
+.build{ display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+.build.ok .op{ border-style:solid; border-color:var(--ok); background:var(--ok-soft) }
+.build.ok input.n{ border-color:var(--ok); background:var(--ok-soft) }
+.chk{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:6px 0; border-bottom:1.5px dashed var(--line) }
+
+/* tables */
+.tw{ overflow-x:auto; max-width:100% }
+table.dt{ border-collapse:separate; border-spacing:0; margin-inline:auto; border:2px solid var(--sky); border-radius:14px; overflow:hidden }
+table.dt th,table.dt td{ border-bottom:1.5px solid var(--line); border-left:1.5px solid var(--line); padding:6px 10px; text-align:center; font-family:var(--display); font-size:17px; font-variant-numeric:tabular-nums }
+table.dt th{ background:var(--sky-soft); font-weight:700 }
+table.dt tr:last-child td{ border-bottom:0 }
+table.dt td:first-child{ font-weight:700; background:var(--sky-soft) }
+table.dt td input.n{ width:3.4em; font-size:17px }
+
+/* help popup */
+.helpbtn{ flex:none; align-self:flex-start; font-size:15px; padding:4px 12px; background:var(--sun-soft); border-color:var(--sun); white-space:nowrap }
+dialog.dlg{ border:0; border-radius:20px; padding:0; width:min(580px, calc(100vw - 24px)); max-height:86vh; background:var(--surface); color:var(--ink); direction:rtl; box-shadow:0 20px 60px rgba(0,0,0,.3) }
+dialog.dlg::backdrop{ background:rgba(16,30,20,.5) }
+.dlg .dh{ display:flex; align-items:center; gap:8px; padding:12px 14px; border-bottom:1.5px solid var(--line); flex-wrap:wrap }
+.dlg .dh h2{ margin:0; font-family:var(--display); font-size:20px; flex:1; min-width:160px }
+.dlg .db{ padding:14px; display:flex; flex-direction:column; gap:10px; overflow:auto; max-height:calc(86vh - 70px) }
+.dlg .x{ font-size:18px; padding:2px 10px }
+.hsec{ display:flex; flex-direction:column; gap:8px; border-top:2px dashed var(--line); padding-top:8px }
+.vmsg + .hsec, .vmsg + .vmsg + .hsec{ border-top:0; padding-top:0 }
+.hsech{ display:flex; align-items:center; gap:8px }
+.hsech h3{ margin:0; font-family:var(--display); font-size:18px; flex:1; color:var(--leaf) }
+.hsech .btn{ font-size:14px; padding:2px 10px }
+.hstep{ background:var(--surface-2); border:2px solid var(--line); border-radius:14px; padding:8px 12px; transition:border-color .2s, background .2s }
+.hstep.reading{ border-color:var(--leaf); background:var(--leaf-soft) }
+.hstep .eq{ font-size:18px }
+.tip{ display:block; color:var(--muted); font-size:14px; margin-top:4px }
+.vmsg{ font-size:13px; color:var(--muted) }
+.hin{ display:inline-flex; align-items:center; gap:4px; vertical-align:middle; flex-wrap:wrap }
+.hin input.hn{ width:4em; font-size:17px; padding:1px 3px }
+.hin input.hn.peek{ border-color:var(--sun); background:var(--sun-soft) }
+.hin input.hn:disabled{ opacity:1; -webkit-text-fill-color:var(--ink) }
+.rv{ font-size:14px; padding:1px 9px; border-color:var(--violet); background:var(--violet-soft) }
+.hfb{ font-size:13px; color:var(--muted); font-family:var(--display) }
+
+.finale{ text-align:center; background:var(--sun-soft); border:2px solid var(--sun); border-radius:20px; padding:18px; font-family:var(--display); font-size:20px; font-weight:700 }
+.foot{ display:flex; justify-content:center; padding-top:24px }
+/* order of operations */
+.rule{ background:var(--sun-soft); border:2px solid var(--sun); border-radius:16px; padding:10px 14px; font-size:17px }
+.sym{ direction:ltr; unicode-bidi:isolate; font-weight:800; font-family:var(--display) }
+.steps{ display:flex; gap:10px; align-items:flex-start; padding:10px 12px; background:var(--surface-2); border-radius:14px; border:2px solid transparent }
+.steps.ok{ border-color:var(--ok); background:var(--ok-soft) }
+.sw{ display:flex; flex-direction:column; gap:6px; align-items:flex-start; min-width:0 }
+.sline{ padding-top:18px; font-size:22px }
+.sline.old{ color:var(--muted) }
+.sline.fin{ color:var(--ok); font-weight:800; padding-top:4px }
+.opb{ font:inherit; font-family:var(--display); font-size:22px; font-weight:700; width:40px; height:40px; border-radius:50%; border:2.5px solid var(--sky); background:var(--surface); color:var(--ink); cursor:pointer; box-shadow:0 2px 0 var(--sky-soft) }
+.opb:hover{ background:var(--sky-soft) }
+.opb.sel{ background:var(--sun-soft); border-color:var(--sun) }
+.tk.sel{ background:var(--sun-soft); border-radius:8px; padding:0 4px }
+.arc{ position:relative; display:inline-block; border-top:3px solid var(--coral); border-radius:50% 50% 0 0 / 12px 12px 0 0; padding:2px 4px 0 }
+.arc::before{ content:attr(data-r); position:absolute; top:-21px; left:50%; transform:translateX(-50%); color:var(--coral); font-size:16px; font-weight:800 }
+.shint{ font-size:14px; color:var(--muted) }
+.sask{ align-items:center }
+.bx{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:8px 12px; background:var(--surface-2); border-radius:14px; border:2px solid transparent }
+.bx.ok{ border-color:var(--ok); background:var(--ok-soft) }
+.bx.ok .op{ border-style:solid; border-color:var(--ok); background:var(--ok-soft) }
+.bx .eq input.n{ width:2.8em }
+.bx .bf{ font-size:26px; font-weight:800; min-width:18px; text-align:center }
+.story{ font-size:24px; letter-spacing:1px; line-height:1.3 }
+.trees{ display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px }
+.tcard{ background:var(--surface-2); border-radius:16px; padding:10px 12px; display:flex; flex-direction:column; gap:8px }
+.tree{ position:relative; width:100%; max-width:330px; margin-inline:auto; direction:ltr }
+.tree svg{ width:100%; height:auto; display:block }
+.tree svg rect{ fill:var(--surface); stroke:var(--sky); stroke-width:2.5 }
+.tree svg circle{ fill:var(--coral-soft); stroke:var(--coral); stroke-width:2 }
+.tree svg text{ font-family:Rubik,Arial; font-weight:700; fill:var(--ink); font-size:19px }
+.tree svg line{ stroke:var(--muted); stroke-width:2 }
+.tree input.n{ position:absolute; transform:translate(-50%,-50%); width:2.8em; font-size:18px; padding:0 2px }
+.vt input.n{ width:3em }
+/* parentheses, cards, multi-select */
+.pr{ font-weight:800; color:var(--violet); font-size:24px }
+.bx .bp{ font-size:28px; font-weight:800; color:var(--violet) }
+.card{ display:inline-grid; place-items:center; width:34px; height:40px; border:2.5px solid var(--sun); background:var(--sun-soft); border-radius:8px; font-family:var(--display); font-weight:800; font-size:20px; vertical-align:middle }
+.multi{ display:flex; gap:10px; flex-wrap:wrap; align-items:center }
+.multi .btn.sel{ border-color:var(--sky); background:var(--sky-soft) }
+.multi .btn.sel::before{ content:"✔ "; color:var(--sky); font-weight:800 }
+.multi .btn.wrong::before{ content:"✘ "; color:var(--bad) }
+.multi .btn.right::before{ color:var(--ok) }
+.multi .chkb{ background:var(--sun-soft); border-color:var(--sun) }
+/* multiplication table: eight cards side by side */
+body{ margin:0 }
+.wrap{ max-width:1180px }
+.tables{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px }
+.tables .ex{ padding:14px 12px 12px; gap:10px }
+.tables .q{ align-items:center; flex-wrap:wrap; justify-content:space-between; gap:8px }
+.tables .q .num{ width:44px; height:44px; font-size:25px; border-radius:12px; color:#fff }
+.tables .q p{ padding:0; font-family:var(--display); font-weight:700; white-space:nowrap }
+.ex.sky .num{ background:var(--sky) } .ex.green .num{ background:var(--leaf) } .ex.pink .num{ background:var(--coral) } .ex.violet .num{ background:var(--violet) } .tables .ex.yellow .num{ background:var(--sun); color:#2b2200 }
+.tables .helpbtn{ align-self:center; font-size:14px; padding:4px 9px }
+.rows{ display:flex; flex-direction:column; gap:6px; background:var(--surface-2); border-radius:14px; padding:10px 6px }
+.rows .eq{ justify-content:center; font-size:22px; gap:7px; font-variant-numeric:tabular-nums }
+.rows .eq span{ min-width:1.35em; text-align:center }
+.rows input.n{ width:2.9em; font-size:20px; padding:3px 2px; -webkit-appearance:none; appearance:none }
+.tables .fb{ align-self:stretch; font-size:15px }
+@media (max-width:1020px){ .tables{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media (max-width:480px){
+  .wrap{ padding-left:10px; padding-right:10px } .tables{ gap:10px }
+  .tables .ex{ padding:10px 7px; border-radius:16px } .rows{ padding:8px 2px }
+  .rows .eq{ font-size:18px; gap:3px } .rows input.n{ width:2.6em; font-size:18px }
+  .tables .q{ justify-content:flex-start } .tables .helpbtn{ width:100% } .tables .q .num{ width:38px; height:38px; font-size:22px }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="title">
+      <h1>תרגול טבלת הכפל לפי הסדר ✖️</h1>
+      <div class="sub">פותרים כל טבלה לפי הסדר. כתבי את התשובה ולחצי Enter, או עברי למשבצת הבאה, ומיד תראי אם צדקת. על כל תשובה נכונה מקבלים כוכב ⭐. נתקעת? לחצי על המשבצת ואז על ״💡 איך פותרים?״.</div>
+    </div>
+    <div class="prog" aria-live="polite"><span class="stars">⭐ <span id="sc">0</span> / <span id="tot">0</span></span><span class="bar"><i id="barfill"></i></span>
+      <button class="btn" type="button" id="snd" aria-pressed="true">🔊 צלילים</button>
+      <select class="vsel" id="vsel" aria-label="איזה קול מדבר" hidden></select>
+      <span class="vnote" id="vnote" hidden>🗣️ לא מצאתי במחשב קול של אישה בעברית, אז יש רק צלילים. כדי לשמוע עידוד והסברים בקול של אישה, פתחי את הדף בדפדפן Microsoft Edge.</span></div>
+  </header>
+  <main>
+  <section class="page" data-page="1">
+    <div class="tables" id="tables"></div>
+    <div class="finale" id="finale" hidden>🏆 כל הכבוד! פתרת את כל טבלת הכפל, 80 תרגילים! 🏆<br>רוצה עוד סיבוב? לחצי למטה על ״התחלה מחדש״.</div>
+  </section>
+  </main>
+  <div class="foot"><button class="btn" type="button" id="reset">התחלה מחדש</button></div>
+</div>
+
+<dialog class="dlg" id="dlg" aria-labelledby="dlgt">
+  <div class="dh"><h2 id="dlgt"></h2><button class="btn" type="button" id="dlgread">🔊 הקשיבי להסבר</button><button class="btn x" type="button" id="dlgx" aria-label="סגירה">✕</button></div>
+  <div class="db" id="dlgb"></div>
+</dialog>
+
+<script>
+  /* ---------- 0. sound on Safari (Mac, iPhone, iPad) and Chrome ----------
+     Browsers start sound only after a tap. Every Web Audio context the page makes is resumed on each tap, the iPhone
+     silent switch is told this is "playback", and speech is unlocked with one silent word on the first tap. */
+  (function(){
+    var ctxs = [], AC = window.AudioContext || window.webkitAudioContext;
+    if(AC && !AC.__sl){
+      var Wrapped = function(o){ var c = o ? new AC(o) : new AC(); ctxs.push(c); return c; };
+      Wrapped.prototype = AC.prototype; Wrapped.__sl = true;
+      try { window.AudioContext = Wrapped; window.webkitAudioContext = Wrapped; } catch(e){}
+    }
+    try { if(navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}
+    var first = true, silent = null;
+    function wav(){ /* 0.1 s of silence */
+      var n = 800, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = function(o, s){ for(var i=0;i<s.length;i++) v.setUint8(o + i, s.charCodeAt(i)); };
+      w(0,'RIFF'); v.setUint32(4, 36 + n*2, true); w(8,'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36,'data'); v.setUint32(40, n*2, true);
+      return URL.createObjectURL(new Blob([b], {type:'audio/wav'}));
+    }
+    function wake(){
+      ctxs.forEach(function(c){ if(c.state !== 'running' && c.state !== 'closed'){ try { c.resume(); } catch(e){} } });
+      if(!first) return; first = false;
+      try { silent = new Audio(wav()); silent.setAttribute('playsinline', ''); var pr = silent.play(); if(pr && pr.catch) pr.catch(function(){}); } catch(e){}
+      try { if(window.speechSynthesis && !speechSynthesis.speaking){ var u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'he-IL'; speechSynthesis.speak(u); } } catch(e){}
+    }
+    ['pointerdown','touchend','keydown','click'].forEach(function(t){ document.addEventListener(t, wake, true); });
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) ctxs.forEach(function(c){ if(c.state !== 'running' && c.state !== 'closed'){ try { c.resume(); } catch(e){} } }); });
+  })();
+(function(){
+  var KEY = 'tirgul-tavlat-hakefel-seder-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { saved = {}; }
+  saved.v = saved.v || {}; saved.s = saved.s || {};
+  function persist(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){} }
+
+  var GOOD = ['כל הכבוד!','מצוין!','בדיוק!','יופי של חשיבה!','נכון מאוד!','את אלופה!','וואו, נכון!','איזה יופי!','מושלם!'];
+  var BAD  = ['כמעט! בדקי שוב.','לא בדיוק. נסי שוב, את יכולה!','הממ... כדאי לבדוק עוד פעם.','עוד ניסיון קטן!'];
+  var SAY_GOOD = ['כל הכבוד!','מצוין!','יופי!','בדיוק!','נכון מאוד!','איזו חשיבה!','את אלופה!','וואו!','מושלם!','נהדר!'];
+  var SAY_BAD = ['אופס, נסי שוב','כמעט!','עוד ניסיון קטן','לא נורא, נסי שוב'];
+  var SAY_HINT = ['יש לי רמז בשבילך','בואי נבדוק יחד','קראי את הרמז שלי'];
+  var STREAK = {3:'שלוש תשובות נכונות ברצף!', 6:'שש ברצף! את מדהימה!', 10:'עשר ברצף! וואו!', 15:'חמש עשרה ברצף! איזו אלופה!', 20:'עשרים ברצף! אין עלייך!', 30:'שלושים ברצף! זה שיא!'};
+  function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function clean(v){ return String(v).replace(/[^\d]/g,''); }
+  /* one answer = one check: pressing Enter and the 'change' event that follows on blur must not check (and speak) twice */
+  function once(el, key){ var now = Date.now(); if(el._ck === key && now - (el._ct || 0) < 1500) return false; el._ck = key; el._ct = now; return true; }
+  function L(s){ return '⁦' + s + '⁩'; }
+
+  /* ---------- sounds ---------- */
+  var snd = { on:true, ctx:null };
+  try { snd.on = localStorage.getItem(KEY+'-snd') !== 'off'; } catch(e){}
+  function ac(){
+    try {
+      if(!snd.ctx){ var C = window.AudioContext || window.webkitAudioContext; if(!C) return null; snd.ctx = new C(); }
+      if(snd.ctx.state === 'suspended') snd.ctx.resume();
+      return snd.ctx;
+    } catch(e){ return null; }
+  }
+  function tone(f, t0, dur, type, vol, f2){
+    var c = ac(); if(!c) return;
+    var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + t0;
+    o.type = type || 'triangle'; o.frequency.setValueAtTime(f, t); if(f2) o.frequency.linearRampToValueAtTime(f2, t+dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.16, t+0.02); g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+0.05);
+  }
+  var GOODS = [
+    function(){ [523,659,784,1047].forEach(function(f,i){ tone(f, i*0.08, 0.25, 'triangle', 0.16); }); },
+    function(){ [1319,1568,1760,2093,2637].forEach(function(f,i){ tone(f, i*0.05, 0.2, 'sine', 0.09); }); },
+    function(){ [1047,1319,1568].forEach(function(f){ tone(f,0,0.9,'sine',0.08); tone(f*2,0,0.35,'sine',0.02); }); },
+    function(){ tone(988,0,0.09,'square',0.05); tone(1319,0.09,0.4,'square',0.05); },
+    function(){ [659,784,988,1319].forEach(function(f,i){ tone(f, i*0.09, 0.14, 'triangle', 0.15); }); tone(1319,0.38,0.45,'sine',0.06); },
+    function(){ tone(523,0,0.12,'triangle',0.14); tone(784,0.12,0.12,'triangle',0.14); tone(659,0.24,0.12,'triangle',0.14); tone(1047,0.36,0.4,'triangle',0.15); },
+    function(){ tone(600,0,0.25,'sine',0.12,1200); tone(1200,0.22,0.3,'triangle',0.08); }
+  ];
+  var BADS = [
+    function(){ tone(392,0,0.3,'sine',0.15,370); tone(330,0.32,0.55,'sine',0.15,277); },
+    function(){ tone(523,0,0.16,'triangle',0.13); tone(392,0.19,0.42,'triangle',0.13); },
+    function(){ tone(320,0,0.5,'sine',0.15,160); },
+    function(){ tone(440,0,0.16,'sine',0.11,415); tone(440,0.2,0.16,'sine',0.11,415); tone(349,0.42,0.5,'sine',0.13,330); },
+    function(){ tone(196,0,0.14,'square',0.035); tone(185,0.17,0.35,'square',0.035); }
+  ];
+  var FANFARES = [
+    function(){ [523,659,784,659,784,1047].forEach(function(f,i){ var d = i===5?0.7:0.16; tone(f, i*0.12, d, 'square', 0.06); tone(f/2, i*0.12, d, 'triangle', 0.09); }); },
+    function(){ tone(784,0,0.12,'square',0.06); tone(784,0.14,0.12,'square',0.06); [1047,1319,1568].forEach(function(f){ tone(f,0.3,0.9,'triangle',0.08); }); tone(523,0.3,0.9,'triangle',0.08); },
+    function(){ [392,523,659,784,1047,1319].forEach(function(f,i){ tone(f, i*0.07, 0.3, 'triangle', 0.12); }); [1047,1319,1568,2093].forEach(function(f){ tone(f,0.5,0.8,'sine',0.05); }); }
+  ];
+  var last = {};
+  function playFrom(list, k){ if(!snd.on) return; var i; do { i = Math.floor(Math.random()*list.length); } while(list.length>1 && i===last[k]); last[k]=i; list[i](); }
+  function playGood(){ playFrom(GOODS,'g'); }
+  function playBad(){ playFrom(BADS,'b'); }
+  function playFanfare(){ playFrom(FANFARES,'f'); }
+  function playStreak(){ if(!snd.on) return; [523,587,659,698,784,880,988,1047].forEach(function(f,i){ tone(f, i*0.06, 0.16, 'triangle', 0.12); }); [1047,1319,1568].forEach(function(f){ tone(f,0.5,0.8,'sine',0.07); }); }
+  function playKey(){ if(!snd.on) return; tone(900,0,0.04,'square',0.025); }
+  function playDead(){ if(!snd.on) return; tone(160,0,0.12,'square',0.04); }
+  function playMagic(){ if(!snd.on) return; [880,1175,1568,2093].forEach(function(f,i){ tone(f, i*0.06, 0.25, 'sine', 0.07); }); }
+
+  /* voice: ONLY a female Hebrew voice (Hila in Edge, Carmit on Apple). None -> sounds only. */
+  var FEM = /hila|הילה|carmit|כרמית|female|woman|נקבה|אישה/i;
+  var voices = [], voice = null, vPref = null;
+  try { vPref = localStorage.getItem(KEY+'-voice'); } catch(e){}
+  var vsel = document.getElementById('vsel'), vnote = document.getElementById('vnote');
+  function vName(v){ return /hila|הילה/i.test(v.name) ? '🗣️ הילה' : /carmit|כרמית/i.test(v.name) ? '🗣️ כרמית' : '🗣️ ' + v.name.replace(/Microsoft |Google | - .*|\(.*\)/g,'').trim(); }
+  function loadVoice(){
+    try { voices = speechSynthesis.getVoices().filter(function(v){ return /^(he|iw)/i.test(v.lang) && FEM.test(v.name); }); } catch(e){ voices = []; }
+    voice = voices.filter(function(v){ return v.name===vPref; })[0] || voices.filter(function(v){ return /natural|online/i.test(v.name); })[0] || voices[0] || null;
+    vsel.innerHTML = voices.map(function(v,i){ return '<option value="'+i+'"'+(v===voice?' selected':'')+'>'+vName(v)+'</option>'; }).join('');
+    vsel.hidden = voices.length < 2;
+    vnote.hidden = !!voice;
+  }
+  vsel.addEventListener('change', function(){ voice = voices[+vsel.value] || voice; try { localStorage.setItem(KEY+'-voice', voice.name); } catch(e){} speak('שלום! אני אעודד אותך'); });
+  try { if('speechSynthesis' in window){ loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; setTimeout(loadVoice, 1500); } else { vnote.hidden = false; } } catch(e){}
+  function speak(text){
+    if(!snd.on || !voice) return;
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.voice = voice; u.lang = voice.lang; u.pitch = 1.05; u.rate = 1;
+      setTimeout(function(){ try { speechSynthesis.speak(u); } catch(e){} }, 250);
+    } catch(e){}
+  }
+  var sb = document.getElementById('snd');
+  function sndLabel(){ sb.textContent = snd.on ? '🔊 צלילים' : '🔇 בלי צלילים'; sb.setAttribute('aria-pressed', snd.on?'true':'false'); }
+  sb.addEventListener('click', function(){ snd.on = !snd.on; try { localStorage.setItem(KEY+'-snd', snd.on?'on':'off'); } catch(e){} sndLabel(); if(snd.on){ playGood(); speak('הצלילים פועלים'); } else { try { speechSynthesis.cancel(); } catch(e){} } });
+  sndLabel();
+
+  /* ---------- the tables of 2 to 9, in order from 1 to 10, product missing ---------- */
+  var TTL = '💡 איך פותרים? כפל ב־', RST = 'התחלה מחדש';
+  var FIN = 'כל הכבוד! פתרת את כל טבלת הכפל! שמונים תרגילים! איזו אלופה!';
+  STREAK[40] = 'ארבעים ברצף! מדהים!'; STREAK[60] = 'שישים ברצף! לא ייאמן!'; STREAK[80] = 'שמונים ברצף! בלי אף טעות!';
+  if(!saved.seed){ saved.seed = 1 + Math.floor(Math.random()*2147483000); persist(); }
+  var rs0 = saved.seed;
+  function rnd(n){ rs0 = rs0 * 48271 % 2147483647; return rs0 % n; }
+  var COL = ['sky','green','pink','violet','yellow','pink','sky','green'], ROWS = {}, lastRow = {};
+  document.getElementById('tables').innerHTML = COL.map(function(col, i){
+    var a = i + 2, bs = [1,2,3,4,5,6,7,8,9,10], off = rnd(3), h = '';
+
+    bs.forEach(function(b, j){
+      var miss = false, id = 'm' + a + '-' + b, c = a*b;
+      ROWS[id] = {a:a, b:b, c:c, miss:miss};
+      var inp = '<input class="n" id="' + id + '" maxlength="3" data-a="' + (miss ? b : c) + '" aria-label="' + (miss ? a + ' כפול כמה שווה ' + c : 'כמה זה ' + a + ' כפול ' + b) + '">';
+      h += '<div class="eq"><span>' + a + '</span>×' + (miss ? inp : '<span>' + b + '</span>') + '=' + (miss ? '<span>' + c + '</span>' : inp) + '</div>';
+    });
+    return '<div class="ex special ' + col + '"><div class="q"><span class="num">' + a + '</span><p>כפל ב־' + a + '</p></div><div class="rows">' + h + '</div><div class="fb" aria-live="polite"></div></div>';
+  }).join('');
+  document.getElementById('tables').addEventListener('focusin', function(e){ var r = ROWS[e.target.id]; if(r) lastRow[r.a] = e.target.id; });
+
+  /* what went wrong, never the answer */
+  function why(r, v){
+    var a = r.a, b = r.b, c = r.c;
+    if(r.miss){
+      if(v === c) return 'כתבת את התוצאה. אבל חסר כאן המספר שכופלים בו: ' + a + ' כפול כמה נותן ' + c + '?';
+      if(v === c - a) return 'חיסרת ' + a + ' מ־' + c + '. אבל כאן יש כפל: כמה פעמים ' + a + ' נותן ' + c + '?';
+      if(v === 0) return 'אפס פעמים ' + a + ' זה 0. צריך להגיע ל־' + c + '.';
+      return 'בדקי את עצמך: ' + L(a + ' × ' + v + ' = ' + a*v) + ', ולא ' + c + '. המספר שכתבת ' + (v > b ? 'גדול מדי.' : 'קטן מדי.');
+    }
+    if(v === a + b) return 'חיברת ' + a + ' ועוד ' + b + '. אבל כאן כופלים: ' + b + ' פעמים ' + a + '.';
+    if(c > 9 && String(v).split('').reverse().join('') === String(c)) return 'הספרות נכונות, אבל בסדר הפוך. קודם כותבים את העשרות, ואחר כך את היחידות.';
+    if(v === c + a) return 'ספרת ' + a + ' פעם אחת יותר מדי. צריך בדיוק ' + b + ' פעמים ' + a + '.';
+    if(v === c - a) return 'ספרת ' + a + ' פעם אחת פחות מדי. צריך בדיוק ' + b + ' פעמים ' + a + '.';
+    if(v % a === 0 && v) return 'המספר ' + v + ' באמת נמצא בטבלה של ' + a + ', אבל הוא ' + (v > c ? 'גדול' : 'קטן') + ' מדי.';
+    return 'המספר ' + v + ' לא נמצא בטבלה של ' + a + '. נסי לספור בקפיצות של ' + a + '.';
+  }
+  function wrongMsg(el, id, x, v, ans, tries){
+    var repeat = el.dataset.last === String(v); el.dataset.last = String(v);
+    if(tries < 2) return pick(BAD);
+    return (repeat ? 'כתבת שוב ' + v + '. ' : '') + why(ROWS[id], v) + (tries > 2 ? ' אפשר ללחוץ על ״💡 איך פותרים?״.' : '');
+  }
+  /* ---------- registry & feedback ---------- */
+  var all = {}, done = {}, exOf = {}, ready = false, exDone = new Map(), pageFull = {};
+  function reg(k, el){ var p = el.closest('.page'); all[k] = p ? p.dataset.page : '0'; exOf[k] = el.closest('.ex'); }
+  function solve(k){ if(!done[k]){ done[k]=1; update(); } }
+  function unsolve(k){ if(done[k]){ delete done[k]; update(); } }
+  var streak = 0;
+  function say(el, kind, msg){
+    var ex = el.closest('.ex'); if(!ex) return;
+    var fb = ex.querySelector(':scope > .fb'); if(!fb) return;
+    fb.className = 'fb'; void fb.offsetWidth;
+    fb.className = 'fb ' + kind; fb.textContent = (kind==='good'?'⭐ ':kind==='oops'?'🤔 ':'💡 ') + msg;
+    if(kind==='good'){
+      streak++;
+      if(STREAK[streak]){ playStreak(); speak(STREAK[streak]); fb.textContent += '  🔥 ' + STREAK[streak]; }
+      else { playGood(); if(Math.random() < 0.7) speak(pick(SAY_GOOD)); }
+    } else if(kind==='oops'){
+      streak = 0; playBad();
+      if(BAD.indexOf(msg) < 0) speak(pick(SAY_HINT)); else if(Math.random() < 0.5) speak(pick(SAY_BAD));
+    }
+  }
+  function nextField(el){ var list = Array.prototype.slice.call(el.closest('.page').querySelectorAll('input.n')).filter(function(i){ return i === el || (i.offsetParent && !i.classList.contains('ok')); }); var i = list.indexOf(el); if(list[i+1]) list[i+1].focus(); }
+  /* ---------- simple number inputs ---------- */
+  var inputs = Array.prototype.slice.call(document.querySelectorAll('input.n[data-a]'));
+  function checkInput(el, quiet){
+    var v = clean(el.value); if(!quiet && el._ck === v) return; el._ck = v; if(v===''){ el.classList.remove('ok','bad'); unsolve(el.id); return; }
+    var ok = el.dataset.a.split('|').indexOf(String(Number(v))) >= 0;
+    el.classList.toggle('ok', ok); el.classList.toggle('bad', !ok);
+    if(ok){ solve(el.id); } else { unsolve(el.id); el.dataset.tries = (+el.dataset.tries||0)+1; }
+    if(!quiet){
+      if(ok) say(el,'good',pick(GOOD));
+      else say(el,'oops', wrongMsg(el, el.id, el.dataset.x, Number(v), Number(el.dataset.a.split('|')[0]), +el.dataset.tries, el.dataset.hint));
+    }
+  }
+  inputs.forEach(function(el){
+    reg(el.id, el); el.setAttribute('inputmode','numeric'); el.setAttribute('autocomplete','off');
+    el.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); checkInput(el); if(el.classList.contains('ok')) nextField(el); else el.select(); } });
+    el.addEventListener('change', function(){ checkInput(el); });
+    el.addEventListener('input', function(){ el._ck = null; el.classList.remove('ok','bad'); saved.v[el.id]=el.value; persist(); });
+    if(saved.v[el.id]){ el.value = saved.v[el.id]; checkInput(el, true); }
+  });
+  /* ---------- help ---------- */
+  function E(s){ return '<span class="eq">' + s + '</span>'; }
+  function T(s){ return '<span class="tip">💡 ' + s + '</span>'; }
+  function R(v, alt){
+    var acc = [String(v)].concat(alt ? alt.split('|') : []).join('|'), num = /^[\d,]+$/.test(String(v));
+    return '<span class="hin"><input class="n hn" data-r="' + v + '" data-acc="' + acc + '"' + (num ? ' inputmode="numeric"' : '') + ' autocomplete="off" aria-label="התוצאה שלך">' +
+      '<button class="btn rv" type="button" hidden>👁️ הצצה</button><span class="hfb"></span></span>';
+  }
+  /* help for one exercise: an easy fact she knows, then a small step to the one she needs */
+  function X(p, q){ return E(p + ' × ' + q + ' =') + ' ' + R(p*q); }
+  function A(p, s, q){ return E(p + ' ' + s + ' ' + q + ' =') + ' ' + R(s === '+' ? p+q : p-q); }
+  function stepsFor(r){
+    var a = r.a, b = r.b, c = r.c, s = [];
+    if(r.miss){
+      s.push('השאלה היא: כמה פעמים ' + a + ' נותן ' + c + '?');
+      if(b === 10) s.push('בסוף המספר ' + c + ' יש 0. כמה עשרות יש בו? ' + R(a), 'אז באיזה מספר כפלנו את ' + a + '? ' + R(10));
+      else if(b > 5) s.push('מתחילים ממה שקל: ' + X(5, a), 'כמה עוד חסר מהמספר שיצא לך עד ' + c + '? ' + R(c-5*a), 'כמה פעמים ' + a + ' יש במה שחסר? ' + R(b-5), 'מוסיפים את 5 הפעמים הראשונות. כמה פעמים ביחד? ' + R(b));
+      else {
+        var jumps = []; for(var i=1;i<=b;i++) jumps.push(R(a*i));
+        s.push('סופרים בקפיצות של ' + a + ' עד שמגיעים ל־' + c + ': ' + jumps.join(' '), 'כמה קפיצות עשית? ' + R(b));
+      }
+      s.push('בודקים: כמה זה ' + a + ' כפול המספר שמצאת? ' + R(c) + T('יצא ' + c + '? מצוין, אפשר לכתוב את המספר בתרגיל.'));
+      return s;
+    }
+    var k = [1,10,2,5,9,3,4,6,7,8].filter(function(x){ return x === b || x === a; })[0], n = k === b ? a : b;
+    if(k !== b) s.push('אפשר להחליף את הסדר: ' + E(a + ' × ' + b) + ' זה כמו ' + E(b + ' × ' + a) + '.');
+    if(k === 1) s.push('פעם אחת ' + n + '. כמה זה? ' + R(n) + T('כשכופלים ב־1, המספר לא משתנה.'));
+    else if(k === 10) s.push('זה ' + n + ' עשרות. כמה זה? ' + R(10*n) + T('כשכופלים ב־10, כותבים 0 בסוף.'));
+    else if(k === 2) s.push('פעמיים ' + n + ' זה כמו לחבר: ' + A(n, '+', n));
+    else if(k === 5) s.push('מתחילים מ־10: ' + X(10, n), '5 זה חצי מ־10. אז כמה זה חצי? ' + R(5*n));
+    else if(k === 9) s.push('9 זה כמעט 10. ' + X(10, n), 'מורידים ממה שיצא פעם אחת ' + n + '. כמה נשאר? ' + R(9*n));
+    else if(k === 3) s.push('קודם פעמיים: ' + X(2, n), 'מוסיפים למה שיצא עוד פעם אחת ' + n + '. כמה עכשיו? ' + R(3*n));
+    else if(k === 4) s.push('4 זה פעמיים 2. קודם פעמיים: ' + X(2, n), 'ועכשיו פעמיים מה שיצא לך. כמה זה? ' + R(4*n));
+    else if(k === 6) s.push('6 זה 5 ועוד 1. קודם: ' + X(5, n), 'מוסיפים למה שיצא עוד פעם אחת ' + n + '. כמה עכשיו? ' + R(6*n));
+    else s.push(k + ' זה 5 ועוד ' + (k-5) + '. קודם: ' + X(5, n), 'אחר כך: ' + X(k-5, n), 'מחברים את שתי התוצאות. כמה יצא? ' + R(k*n));
+    return s;
+  }
+  var HX = {};
+  [2,3,4,5,6,7,8,9].forEach(function(a){
+    HX[a] = function(){
+      var ids = Object.keys(ROWS).filter(function(id){ return ROWS[id].a === a; });
+      var els = Array.prototype.slice.call(document.querySelectorAll('.rows input')).filter(function(e){ return ids.indexOf(e.id) >= 0; });
+      var open = els.filter(function(e){ return !done[e.id]; })[0], id = lastRow[a];
+      if(!id || (done[id] && open)) id = (open || els[0]).id;
+      var r = ROWS[id];
+      return [ {h: E(a + ' × ' + (r.miss ? '▢' : r.b) + ' = ' + (r.miss ? r.c : '▢')), s: stepsFor(r).concat('רוצה הסבר לתרגיל אחר? סגרי, לחצי על המשבצת שלו, ופתחי שוב את ההסבר.')} ];
+    };
+  });
+  var dlg = document.getElementById('dlg'), dlgt = document.getElementById('dlgt'), dlgb = document.getElementById('dlgb'), dlgread = document.getElementById('dlgread');
+  var reading = null;
+  function stopReading(){
+    if(reading){ reading.on = false; reading.els.forEach(function(e){ e.classList.remove('reading'); }); reading = null; }
+    dlgread.textContent = '🔊 הקשיבי להסבר';
+    try { speechSynthesis.cancel(); } catch(e){}
+  }
+  function readSteps(els){
+    if(reading){ stopReading(); return; }
+    if(!voice) return;
+    var i = 0, me = {els:els, on:true}; reading = me; dlgread.textContent = '⏹ עצירה';
+    function next(){
+      if(!me.on) return;
+      els.forEach(function(e){ e.classList.remove('reading'); });
+      if(i >= els.length){ stopReading(); return; }
+      var el = els[i++]; el.classList.add('reading'); try { el.scrollIntoView({block:'nearest', behavior:'smooth'}); } catch(e){}
+      var u = new SpeechSynthesisUtterance(el.dataset.say); u.voice = voice; u.lang = voice.lang; u.rate = 0.92; u.pitch = 1.05;
+      u.onend = function(){ setTimeout(next, 300); }; u.onerror = function(){ if(me.on) stopReading(); };
+      try { speechSynthesis.speak(u); } catch(e){ stopReading(); }
+    }
+    try { speechSynthesis.cancel(); } catch(e){}
+    setTimeout(next, 200);
+  }
+  function toSay(html){
+    var s = html.replace(/<span class="hin">[\s\S]*?<span class="hfb"><\/span><\/span>/g, ' כמה? ')
+      .replace(/<span class="tip">/g, '. ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ')
+      .replace(/▢/g, ' הריבוע ').replace(/(\d)\s*:\s*(\d)/g, '$1 לחלק ל$2').replace(/(\d)\s*:\s*\(/g, '$1 לחלק ל(').replace(/\(/g, ' פותחים סוגריים ').replace(/\)/g, ' סוגרים סוגריים ').replace(/−/g, ' פחות ').replace(/\+/g, ' ועוד ').replace(/×/g, ' כפול ').replace(/=/g, ' שווה ')
+      .replace(/₪/g, ' שקלים ').replace(/[״"💡✓]/g, '').replace(/\s+/g, ' ').trim();
+    if(html.indexOf('class="hin"') >= 0) s += '. חשבי בעצמך, וכתבי את התוצאה בתיבה.';
+    return s;
+  }
+  function normA(s){ return String(s).replace(/[\s,״"'׳]/g, '').toLowerCase(); }
+  function checkHelpBox(inp){
+    var v = normA(inp.value), box = inp.closest('.hin'), fb = box.querySelector('.hfb'), peek = box.querySelector('.rv');
+    if(v === '' || inp.disabled) return;
+    if(inp.dataset.acc.split('|').map(normA).indexOf(v) >= 0){
+      inp.classList.remove('bad'); inp.classList.add('ok'); inp.disabled = true; peek.hidden = true; fb.textContent = '✓'; playGood();
+    } else {
+      var t = (+inp.dataset.t || 0) + 1; inp.dataset.t = t;
+      inp.classList.remove('bad'); void inp.offsetWidth; inp.classList.add('bad'); playBad();
+      fb.textContent = t < 2 ? 'נסי שוב' : 'אפשר להציץ';
+      if(t >= 2) peek.hidden = false;
+    }
+  }
+  dlgb.addEventListener('keydown', function(e){ if(e.key==='Enter' && e.target.classList.contains('hn')){ e.preventDefault(); checkHelpBox(e.target); } });
+  dlgb.addEventListener('change', function(e){ if(e.target.classList.contains('hn')) checkHelpBox(e.target); });
+  dlgb.addEventListener('input', function(e){ if(e.target.classList.contains('hn')) e.target.classList.remove('bad'); });
+  dlgb.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.rv'); if(!b) return;
+    var box = b.closest('.hin'), inp = box.querySelector('.hn');
+    inp.value = inp.dataset.r; inp.classList.remove('bad'); inp.classList.add('peek'); inp.disabled = true;
+    b.hidden = true; box.querySelector('.hfb').textContent = '👁️';
+  });
+  dlgread.addEventListener('click', function(){ readSteps(Array.prototype.slice.call(dlgb.querySelectorAll('[data-say]'))); });
+  document.getElementById('dlgx').addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('close', stopReading);
+  dlg.addEventListener('click', function(e){ if(e.target===dlg) dlg.close(); });
+  function openHelp(num){
+    stopReading();
+    var html = voice ? '' : '<div class="vmsg">🔇 כדי לשמוע את ההסבר בקול של אישה, פתחי את הדף בדפדפן Microsoft Edge.</div>';
+    html += '<div class="vmsg">ההסבר מראה <b>איך</b> לפתור. בכל תיבה כתבי את מה שחישבת ולחצי Enter. אם לא הצלחת פעמיים, אפשר להציץ 👁️. 💪</div>';
+    HX[num]().forEach(function(sec){
+      html += '<div class="hsec"><div class="hsech"><h3 data-say="' + toSay(sec.h) + '">' + sec.h + '</h3>' + (voice ? '<button class="btn" type="button" data-readsec>🔊 הקשיבי</button>' : '') + '</div>' +
+        sec.s.map(function(st){ return '<div class="hstep" data-say="' + toSay(st).replace(/"/g,'') + '">' + st + '</div>'; }).join('') + '</div>';
+    });
+    html += '<button class="btn next" type="button" data-close>הבנתי, בואי ננסה! ✏️</button>';
+    dlgt.textContent = TTL + num; dlgb.innerHTML = html; dlgread.hidden = !voice;
+    if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+    dlgb.scrollTop = 0;
+    dlgb.querySelector('[data-close]').addEventListener('click', function(){ dlg.close(); });
+    dlgb.querySelectorAll('[data-readsec]').forEach(function(b){ b.addEventListener('click', function(){ readSteps(Array.prototype.slice.call(b.closest('.hsec').querySelectorAll('[data-say]'))); }); });
+  }
+  document.querySelectorAll('.ex').forEach(function(ex){
+    var num = ex.querySelector('.q .num'); if(!num) return;
+    var n = num.textContent.trim(); if(!HX[n]) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn helpbtn'; b.textContent = '💡 איך פותרים?';
+    b.addEventListener('click', function(){ openHelp(n); });
+    ex.querySelector('.q').appendChild(b);
+  });
+
+  /* ---------- progress & tabs ---------- */
+  function update(){
+    var keys = Object.keys(all), got = keys.filter(function(k){ return done[k]; }).length;
+    document.getElementById('sc').textContent = got; document.getElementById('tot').textContent = keys.length;
+    document.getElementById('barfill').style.width = (keys.length ? got/keys.length*100 : 0) + '%';
+    var newPage = null;
+    ['1','2','3','4'].forEach(function(p){
+      var ks = keys.filter(function(k){ return all[k]===p; }), g = ks.filter(function(k){ return done[k]; }).length;
+      var t = document.getElementById('tab-'+p); if(!t) return;
+      var full = ks.length>0 && g===ks.length;
+      t.querySelector('small').textContent = g+'/'+ks.length; t.classList.toggle('full', full);
+      if(full && !pageFull[p] && ready) newPage = p;
+      pageFull[p] = full;
+    });
+    var exNew = false;
+    document.querySelectorAll('.ex').forEach(function(ex){
+      var ks = keys.filter(function(k){ return exOf[k]===ex; }); if(!ks.length) return;
+      var ok = ks.every(function(k){ return done[k]; });
+      if(ok && !exDone.get(ex) && ready) exNew = true;
+      exDone.set(ex, ok); ex.classList.toggle('done', ok);
+    });
+    var fin = document.getElementById('finale'), allDone = keys.length && got===keys.length;
+    var wasHidden = fin.hidden; fin.hidden = !allDone;
+    if(wasHidden && allDone && ready){ setTimeout(playFanfare, 700); setTimeout(playStreak, 2000); speak(FIN); return; }
+    if(newPage){ setTimeout(playFanfare, 600); speak('סיימת את עמוד ' + ['','אחד','שתיים','שלוש','ארבע'][+newPage] + '! כל הכבוד!'); }
+    else if(exNew){ setTimeout(playFanfare, 500); }
+  }
+  var tabs = document.querySelectorAll('.tab');
+  function show(p){
+    document.querySelectorAll('.page').forEach(function(s){ s.hidden = s.dataset.page!==p; });
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.p===p ? 'true':'false'); });
+    try { localStorage.setItem(KEY+'-tab', p); } catch(e){}
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.dataset.p); }); });
+  document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.go); window.scrollTo({top:0, behavior:'smooth'}); }); });
+  var startTab = '1'; try { startTab = localStorage.getItem(KEY+'-tab') || '1'; } catch(e){}
+  show(startTab);
+
+  var rs = document.getElementById('reset'), armed = false;
+  rs.addEventListener('click', function(){
+    if(!armed){ armed = true; rs.textContent = 'בטוח? כל התשובות יימחקו. לחצי שוב'; setTimeout(function(){ armed=false; rs.textContent=RST; }, 4000); return; }
+    try { localStorage.removeItem(KEY); localStorage.removeItem(KEY+'-tab'); } catch(e){}
+    location.reload();
+  });
+  update();
+  ready = true;
+})();
+</script>
+</body>
+</html>
