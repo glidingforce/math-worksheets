@@ -29,6 +29,27 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0edf6;color:#2d2a3e;mi
 .card:hover .card-arrow{transform:translateX(-4px);color:#7c3aed}
 .footer{text-align:center;padding:16px;color:#a0a0b8;font-size:13px}
 @media(max-width:480px){.card{padding:16px;gap:12px}.card-icon{width:48px;height:48px;font-size:24px}}
+.row{display:flex;align-items:stretch;gap:10px}
+.row[hidden]{display:none}
+.row .card{flex:1;min-width:0}
+.done-tag{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:#d1fae5;color:#065f46;font-size:14px;font-weight:700}
+.del{flex-shrink:0;width:60px;border:2px solid #ddd6fe;border-radius:16px;background:#fff;color:#6d28d9;font:inherit;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.del span{font-size:22px}
+.del:hover{border-color:#dc2626;color:#b91c1c}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #7c3aed;outline-offset:2px}
+.empty{background:#fff;border-radius:16px;padding:28px;text-align:center;font-size:18px}
+.back{display:block;margin:0 auto;border:0;background:none;color:#6d28d9;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:12px}
+.back[hidden]{display:none}
+#pw{margin:auto;border:0;border-radius:18px;padding:24px;width:min(360px,calc(100vw - 32px));color:inherit;box-shadow:0 12px 40px rgba(40,20,90,.3)}
+#pw::backdrop{background:rgba(40,20,90,.45)}
+#pw h2{font-size:20px;color:#4c1d95;margin-bottom:6px}
+#pw p{font-size:15px;line-height:1.5}
+#pw label{display:block;margin:14px 0 6px;font-weight:700}
+#pw input{width:100%;padding:10px;font-size:22px;text-align:center;letter-spacing:6px;direction:ltr;border:2px solid #c4b5fd;border-radius:12px}
+#pwerr{min-height:24px;margin-top:6px;color:#b91c1c}
+.btns{display:flex;gap:10px;margin-top:10px}
+.btns button{flex:1;padding:11px;border-radius:12px;border:2px solid #c4b5fd;background:#fff;color:#4c1d95;font:inherit;font-weight:700;cursor:pointer}
+.btns .go{background:#6d28d9;border-color:#6d28d9;color:#fff}
 </style>
 </head>
 <body>
@@ -38,15 +59,100 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0edf6;color:#2d2a3e;mi
   <p>לומדות, מתרגלות, מצליחות!</p>
 </div>
 <div class="cards">
-<a class="card" href="tirgul-maya-lifney-mivchan.html"><div class="card-icon maya">&#x1F308;</div><div class="card-body"><div class="card-title">מתחזקות לקראת המבחן</div><div class="card-child">&#x05DE;&#x05D0;&#x05D9;&#x05D4;</div><div class="card-date">2026-12-28</div></div><div class="card-arrow">&#x2190;</div></a>
-<a class="card" href="tirgul-tavlat-hakefel-seder.html"><div class="card-icon other">&#x1F4D6;</div><div class="card-body"><div class="card-title">תרגול טבלת הכפל לפי הסדר</div><div class="card-date">2026-12-26</div></div><div class="card-arrow">&#x2190;</div></a>
-<a class="card" href="tirgul-tavlat-hakefel.html"><div class="card-icon other">&#x1F4D6;</div><div class="card-body"><div class="card-title">תרגול טבלת הכפל</div><div class="card-date">2026-12-26</div></div><div class="card-arrow">&#x2190;</div></a>
-<a class="card" href="tirgul-maya-sofash.html"><div class="card-icon maya">&#x1F308;</div><div class="card-body"><div class="card-title">שיעורי בית לסופש</div><div class="card-child">&#x05DE;&#x05D0;&#x05D9;&#x05D4;</div><div class="card-date">2026-12-25</div></div><div class="card-arrow">&#x2190;</div></a>
-<a class="card" href="tirgul-emma-machalah.html"><div class="card-icon emma">&#x2B50;</div><div class="card-body"><div class="card-title">תרגול נוסף אחרי מחלה</div><div class="card-child">&#x05D0;&#x05DE;&#x05D4;</div><div class="card-date">2026-12-23</div></div><div class="card-arrow">&#x2190;</div></a>
-<a class="card" href="tirgul-maya-hazara-59.html"><div class="card-icon maya">&#x1F308;</div><div class="card-body"><div class="card-title">חזרה: חיבור וחיסור</div><div class="card-child">&#x05DE;&#x05D0;&#x05D9;&#x05D4;</div><div class="card-date">2026-12-23</div></div><div class="card-arrow">&#x2190;</div></a>
-<a class="card" href="tirgul-emma-mivchan-machatzit-a.html"><div class="card-icon emma">&#x2B50;</div><div class="card-body"><div class="card-title">מתכוננות למבחן המסכם: מחצית א׳</div><div class="card-child">&#x05D0;&#x05DE;&#x05D4;</div><div class="card-date">2026-12-22</div></div><div class="card-arrow">&#x2190;</div></a>
-<a class="card" href="tirgul-maya-mivchan.html"><div class="card-icon maya">&#x1F308;</div><div class="card-body"><div class="card-title">מתכוננות למבחן</div><div class="card-child">&#x05DE;&#x05D0;&#x05D9;&#x05D4;</div><div class="card-date">2026-12-22</div></div><div class="card-arrow">&#x2190;</div></a>
+<a class="card" href="tirgul-maya-lifney-mivchan.html" data-key="tirgul-maya-lifney-mivchan-v1"><div class="card-icon maya">&#x1F308;</div><div class="card-body"><div class="card-title">מתחזקות לקראת המבחן</div><div class="card-child">&#x05DE;&#x05D0;&#x05D9;&#x05D4;</div><div class="card-date">2026-12-28</div></div><div class="card-arrow">&#x2190;</div></a>
+<a class="card" href="tirgul-tavlat-hakefel.html" data-key="tirgul-tavlat-hakefel-v1"><div class="card-icon other">&#x1F4D6;</div><div class="card-body"><div class="card-title">תרגול טבלת הכפל</div><div class="card-date">2026-12-26</div></div><div class="card-arrow">&#x2190;</div></a>
+<a class="card" href="tirgul-tavlat-hakefel-seder.html" data-key="tirgul-tavlat-hakefel-seder-v1"><div class="card-icon other">&#x1F4D6;</div><div class="card-body"><div class="card-title">תרגול טבלת הכפל לפי הסדר</div><div class="card-date">2026-12-26</div></div><div class="card-arrow">&#x2190;</div></a>
+<a class="card" href="tirgul-maya-sofash.html" data-key="tirgul-maya-sofash-v1"><div class="card-icon maya">&#x1F308;</div><div class="card-body"><div class="card-title">שיעורי בית לסופש</div><div class="card-child">&#x05DE;&#x05D0;&#x05D9;&#x05D4;</div><div class="card-date">2026-12-25</div></div><div class="card-arrow">&#x2190;</div></a>
+<a class="card" href="tirgul-maya-hazara-59.html" data-key="tirgul-maya-hazara-59-v1"><div class="card-icon maya">&#x1F308;</div><div class="card-body"><div class="card-title">חזרה: חיבור וחיסור</div><div class="card-child">&#x05DE;&#x05D0;&#x05D9;&#x05D4;</div><div class="card-date">2026-12-23</div></div><div class="card-arrow">&#x2190;</div></a>
+<a class="card" href="tirgul-emma-machalah.html" data-key="tirgul-emma-machalah-v1"><div class="card-icon emma">&#x2B50;</div><div class="card-body"><div class="card-title">תרגול נוסף אחרי מחלה</div><div class="card-child">&#x05D0;&#x05DE;&#x05D4;</div><div class="card-date">2026-12-23</div></div><div class="card-arrow">&#x2190;</div></a>
+<a class="card" href="tirgul-maya-mivchan.html" data-key="tirgul-maya-mivchan-v2"><div class="card-icon maya">&#x1F308;</div><div class="card-body"><div class="card-title">מתכוננות למבחן</div><div class="card-child">&#x05DE;&#x05D0;&#x05D9;&#x05D4;</div><div class="card-date">2026-12-22</div></div><div class="card-arrow">&#x2190;</div></a>
+<a class="card" href="tirgul-emma-mivchan-machatzit-a.html" data-key="tirgul-emma-mivchan-a-v1"><div class="card-icon emma">&#x2B50;</div><div class="card-body"><div class="card-title">מתכוננות למבחן המסכם: מחצית א׳</div><div class="card-child">&#x05D0;&#x05DE;&#x05D4;</div><div class="card-date">2026-12-22</div></div><div class="card-arrow">&#x2190;</div></a>
 </div>
+<button class="back" id="back" type="button" hidden></button>
 <div class="footer">נבנה באהבה עם Claude</div>
+<dialog id="pw" aria-labelledby="pwt"><form id="pwf" autocomplete="off">
+  <h2 id="pwt"></h2><p id="pwd"></p>
+  <label for="pwi">סיסמה</label>
+  <input id="pwi" type="password" inputmode="numeric" autocomplete="off" maxlength="8">
+  <p id="pwerr" role="alert"></p>
+  <div class="btns"><button class="go" id="pwgo" type="submit"></button><button id="pwx" type="button">ביטול</button></div>
+</form></dialog>
+<script>
+/* A finished page gets a delete button. Deleting takes it off the list on this device only
+   (this is a static public page: it cannot delete files, and the code is a child lock, not security). */
+(function(){
+  var CODE = '2222', HKEY = 'math-worksheets-hidden';
+  var wrap = document.querySelector('.cards'), back = document.getElementById('back');
+  var dlg = document.getElementById('pw'), inp = document.getElementById('pwi'), err = document.getElementById('pwerr'), act = null;
+  function hidden(){ try { var a = JSON.parse(localStorage.getItem(HKEY)); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+  function setHidden(a){ try { localStorage.setItem(HKEY, JSON.stringify(a)); return true; } catch(e){ return false; } }
+  var empty = document.createElement('div'); empty.className = 'empty'; empty.textContent = 'אין כאן דפים כרגע. כל הכבוד על העבודה! 🌟';
+  var rows = Array.prototype.map.call(wrap.querySelectorAll('.card'), function(card){
+    var row = document.createElement('div'); row.className = 'row';
+    wrap.insertBefore(row, card); row.appendChild(card);
+    return {row: row, card: card, file: card.getAttribute('href'), key: card.dataset.key, title: card.querySelector('.card-title').textContent};
+  });
+  wrap.appendChild(empty);
+  function paint(){
+    var h = hidden(), n = 0;
+    rows.forEach(function(r){ r.row.hidden = h.indexOf(r.file) >= 0; if(r.row.hidden) n++; });
+    empty.hidden = n < rows.length; empty.style.display = empty.hidden ? 'none' : '';
+    back.hidden = !n; back.textContent = 'החזרת דפים שנמחקו (' + n + ')';
+  }
+  function ask(title, text, go, fn){
+    document.getElementById('pwt').textContent = title; document.getElementById('pwd').textContent = text;
+    document.getElementById('pwgo').textContent = go; inp.value = ''; err.textContent = ''; act = fn;
+    dlg.showModal(); inp.focus();
+  }
+  document.getElementById('pwf').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(inp.value.trim() !== CODE){ err.textContent = 'הסיסמה לא נכונה. אפשר לנסות שוב.'; inp.value = ''; inp.focus(); return; }
+    if(act() === false){ err.textContent = 'הדפדפן לא מאפשר לשמור את השינוי.'; return; }
+    dlg.close(); paint(); scan();
+  });
+  document.getElementById('pwx').addEventListener('click', function(){ dlg.close(); });
+  back.addEventListener('click', function(){
+    ask('להחזיר את הדפים?', 'כל הדפים שנמחקו במכשיר הזה יחזרו לרשימה.', 'החזרה', function(){ return setHidden([]); });
+  });
+  function mark(r, ok){
+    var tag = r.card.querySelector('.done-tag'), b = r.row.querySelector('.del');
+    if(!ok){ if(tag) tag.remove(); if(b) b.remove(); return; }
+    if(b) return;
+    tag = document.createElement('div'); tag.className = 'done-tag'; tag.textContent = '✅ הסתיים בהצלחה';
+    r.card.querySelector('.card-body').appendChild(tag);
+    b = document.createElement('button'); b.type = 'button'; b.className = 'del'; b.innerHTML = '<span aria-hidden="true">🗑️</span>מחיקה';
+    b.setAttribute('aria-label', 'מחיקת הדף ' + r.title);
+    b.addEventListener('click', function(){
+      ask('למחוק את הדף?', '"' + r.title + '" יימחק מהרשימה במכשיר הזה.', 'מחיקה', function(){ var h = hidden(); if(h.indexOf(r.file) < 0) h.push(r.file); return setHidden(h); });
+    });
+    r.row.appendChild(b);
+  }
+  /* The page itself knows whether all its stars were earned: open it out of sight and read its counter. */
+  var busy = false;
+  function scan(){
+    if(busy) return; busy = true;
+    var q = rows.filter(function(r){
+      var s = null; try { s = r.key && localStorage.getItem(r.key); } catch(e){}
+      if(!s) mark(r, false);
+      return s && !r.row.hidden;
+    });
+    (function next(){
+      var r = q.shift(); if(!r){ busy = false; return; }
+      var f = document.createElement('iframe'), over = false;
+      f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+      f.style.cssText = 'position:fixed;left:-3000px;top:0;width:1000px;height:700px;border:0;visibility:hidden';
+      function end(){
+        if(over) return; over = true; clearTimeout(t);
+        try { var d = f.contentDocument, a = +d.getElementById('sc').textContent, b = +d.getElementById('tot').textContent; mark(r, b > 0 && a === b); } catch(e){}
+        f.remove(); next();
+      }
+      var t = setTimeout(end, 15000);
+      f.addEventListener('load', end); f.src = r.file; document.body.appendChild(f);
+    })();
+  }
+  paint(); scan();
+  window.addEventListener('pageshow', function(e){ if(e.persisted){ paint(); scan(); } });
+})();
+</script>
 </body>
 </html>
