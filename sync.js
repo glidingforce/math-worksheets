@@ -154,6 +154,7 @@
   var sc = document.getElementById('sc'), tot = document.getElementById('tot'), KEY = null;
   Array.prototype.some.call(document.scripts, function(s){ var m = /var KEY = '([^']+)'/.exec(s.src ? '' : s.textContent); if(m) KEY = m[1]; return m; });
   if(!KEY || !sc || !tot) return;
+  if(!token() && location.hash !== '#connect') return; /* the parent found connecting devices too complicated: show nothing about it */
   function count(){ return {sc: +sc.textContent || 0, tot: +tot.textContent || 0}; }
 
   var bar = document.createElement('div'); bar.className = 'mw-bar'; bar.dir = 'rtl';
