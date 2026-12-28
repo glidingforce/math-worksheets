@@ -2,41 +2,49 @@
     {
         "file":  "tirgul-maya-lifney-mivchan.html",
         "title":  "מתחזקות לקראת המבחן",
-        "updated":  "2026-12-28"
-    },
-    {
-        "file":  "tirgul-tavlat-hakefel-seder.html",
-        "title":  "תרגול טבלת הכפל לפי הסדר",
-        "updated":  "2026-12-26"
+        "updated":  "2026-12-28",
+        "key":  "tirgul-maya-lifney-mivchan-v1"
     },
     {
         "file":  "tirgul-tavlat-hakefel.html",
         "title":  "תרגול טבלת הכפל",
-        "updated":  "2026-12-26"
+        "updated":  "2026-12-26",
+        "key":  "tirgul-tavlat-hakefel-v1"
+    },
+    {
+        "file":  "tirgul-tavlat-hakefel-seder.html",
+        "title":  "תרגול טבלת הכפל לפי הסדר",
+        "updated":  "2026-12-26",
+        "key":  "tirgul-tavlat-hakefel-seder-v1"
     },
     {
         "file":  "tirgul-maya-sofash.html",
         "title":  "שיעורי בית לסופש",
-        "updated":  "2026-12-25"
-    },
-    {
-        "file":  "tirgul-emma-machalah.html",
-        "title":  "תרגול נוסף אחרי מחלה",
-        "updated":  "2026-12-23"
+        "updated":  "2026-12-25",
+        "key":  "tirgul-maya-sofash-v1"
     },
     {
         "file":  "tirgul-maya-hazara-59.html",
         "title":  "חזרה: חיבור וחיסור",
-        "updated":  "2026-12-23"
+        "updated":  "2026-12-23",
+        "key":  "tirgul-maya-hazara-59-v1"
     },
     {
-        "file":  "tirgul-emma-mivchan-machatzit-a.html",
-        "title":  "מתכוננות למבחן המסכם: מחצית א׳",
-        "updated":  "2026-12-22"
+        "file":  "tirgul-emma-machalah.html",
+        "title":  "תרגול נוסף אחרי מחלה",
+        "updated":  "2026-12-23",
+        "key":  "tirgul-emma-machalah-v1"
     },
     {
         "file":  "tirgul-maya-mivchan.html",
         "title":  "מתכוננות למבחן",
-        "updated":  "2026-12-22"
+        "updated":  "2026-12-22",
+        "key":  "tirgul-maya-mivchan-v2"
+    },
+    {
+        "file":  "tirgul-emma-mivchan-machatzit-a.html",
+        "title":  "מתכוננות למבחן המסכם: מחצית א׳",
+        "updated":  "2026-12-22",
+        "key":  "tirgul-emma-mivchan-a-v1"
     }
 ]
