@@ -45,13 +45,13 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0edf6;color:#2d2a3e;mi
 </div>
 <div class="cards">
 <a class="card" href="tirgul-maya-lifney-mivchan.html" data-key="tirgul-maya-lifney-mivchan-v1"><div class="card-icon maya">&#x1F308;</div><div class="card-body"><div class="card-title">מתחזקות לקראת המבחן</div><div class="card-child">&#x05DE;&#x05D0;&#x05D9;&#x05D4;</div><div class="card-date">2026-12-28</div></div><div class="card-arrow">&#x2190;</div></a>
-<a class="card" href="tirgul-tavlat-hakefel-seder.html" data-key="tirgul-tavlat-hakefel-seder-v1"><div class="card-icon other">&#x1F4D6;</div><div class="card-body"><div class="card-title">תרגול טבלת הכפל לפי הסדר</div><div class="card-date">2026-12-26</div></div><div class="card-arrow">&#x2190;</div></a>
 <a class="card" href="tirgul-tavlat-hakefel.html" data-key="tirgul-tavlat-hakefel-v1"><div class="card-icon other">&#x1F4D6;</div><div class="card-body"><div class="card-title">תרגול טבלת הכפל</div><div class="card-date">2026-12-26</div></div><div class="card-arrow">&#x2190;</div></a>
+<a class="card" href="tirgul-tavlat-hakefel-seder.html" data-key="tirgul-tavlat-hakefel-seder-v1"><div class="card-icon other">&#x1F4D6;</div><div class="card-body"><div class="card-title">תרגול טבלת הכפל לפי הסדר</div><div class="card-date">2026-12-26</div></div><div class="card-arrow">&#x2190;</div></a>
 <a class="card" href="tirgul-maya-sofash.html" data-key="tirgul-maya-sofash-v1"><div class="card-icon maya">&#x1F308;</div><div class="card-body"><div class="card-title">שיעורי בית לסופש</div><div class="card-child">&#x05DE;&#x05D0;&#x05D9;&#x05D4;</div><div class="card-date">2026-12-25</div></div><div class="card-arrow">&#x2190;</div></a>
-<a class="card" href="tirgul-emma-machalah.html" data-key="tirgul-emma-machalah-v1"><div class="card-icon emma">&#x2B50;</div><div class="card-body"><div class="card-title">תרגול נוסף אחרי מחלה</div><div class="card-child">&#x05D0;&#x05DE;&#x05D4;</div><div class="card-date">2026-12-23</div></div><div class="card-arrow">&#x2190;</div></a>
 <a class="card" href="tirgul-maya-hazara-59.html" data-key="tirgul-maya-hazara-59-v1"><div class="card-icon maya">&#x1F308;</div><div class="card-body"><div class="card-title">חזרה: חיבור וחיסור</div><div class="card-child">&#x05DE;&#x05D0;&#x05D9;&#x05D4;</div><div class="card-date">2026-12-23</div></div><div class="card-arrow">&#x2190;</div></a>
-<a class="card" href="tirgul-emma-mivchan-machatzit-a.html" data-key="tirgul-emma-mivchan-a-v1"><div class="card-icon emma">&#x2B50;</div><div class="card-body"><div class="card-title">מתכוננות למבחן המסכם: מחצית א׳</div><div class="card-child">&#x05D0;&#x05DE;&#x05D4;</div><div class="card-date">2026-12-22</div></div><div class="card-arrow">&#x2190;</div></a>
+<a class="card" href="tirgul-emma-machalah.html" data-key="tirgul-emma-machalah-v1"><div class="card-icon emma">&#x2B50;</div><div class="card-body"><div class="card-title">תרגול נוסף אחרי מחלה</div><div class="card-child">&#x05D0;&#x05DE;&#x05D4;</div><div class="card-date">2026-12-23</div></div><div class="card-arrow">&#x2190;</div></a>
 <a class="card" href="tirgul-maya-mivchan.html" data-key="tirgul-maya-mivchan-v2"><div class="card-icon maya">&#x1F308;</div><div class="card-body"><div class="card-title">מתכוננות למבחן</div><div class="card-child">&#x05DE;&#x05D0;&#x05D9;&#x05D4;</div><div class="card-date">2026-12-22</div></div><div class="card-arrow">&#x2190;</div></a>
+<a class="card" href="tirgul-emma-mivchan-machatzit-a.html" data-key="tirgul-emma-mivchan-a-v1"><div class="card-icon emma">&#x2B50;</div><div class="card-body"><div class="card-title">מתכוננות למבחן המסכם: מחצית א׳</div><div class="card-child">&#x05D0;&#x05DE;&#x05D4;</div><div class="card-date">2026-12-22</div></div><div class="card-arrow">&#x2190;</div></a>
 </div>
 <div class="link" id="link"></div>
 <div class="footer">נבנה באהבה עם Claude</div>
@@ -77,7 +77,7 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0edf6;color:#2d2a3e;mi
     t = setTimeout(end, 15000); f.addEventListener('load', end, {once: true}); f.src = c.file; document.body.appendChild(f);
   }); }
   function foot(msg){
-    if(!MW) return; link.textContent = msg || (MW.connected() ? '☁️ ההתקדמות נשמרת בגיטהאב ועוברת בין המכשירים' : '📴 המכשיר הזה לא מחובר, וההתקדמות נשמרת רק בו');
+    if(!MW || (!MW.connected() && location.hash !== '#connect')) return; link.textContent = msg || (MW.connected() ? '☁️ ההתקדמות נשמרת בגיטהאב ועוברת בין המכשירים' : '📴 המכשיר הזה לא מחובר, וההתקדמות נשמרת רק בו');
     if(MW.connected() && !msg) return;
     var b = document.createElement('button'); b.type = 'button'; b.textContent = '🔗 חיבור לגיטהאב'; b.addEventListener('click', function(){ MW.connect(load); }); link.appendChild(b);
   }
