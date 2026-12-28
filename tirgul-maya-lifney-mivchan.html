@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מתחזקות לקראת המבחן</title>
+<meta name="claude:search" content="Interactive Hebrew grade 3 math practice before a test (הכנה למבחן, כיתה ג). Six pages: reading a clock, setting clock hands, order of operations, column subtraction with regrouping, word problems, missing numbers, digit and place value, obtuse, right and acute triangles on a dot board. Stars, sounds, a Hebrew voice, step-by-step help and saved progress.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Varela+Round&display=swap">
+<style>
+/* Layout: one centered worksheet column, page tabs on top, each exercise a card with live feedback and a "how to solve" popup */
+:root{
+  --bg:#f3f8ef; --surface:#ffffff; --surface-2:#f7faf4; --ink:#22302a; --muted:#5d6e64; --line:#d5e3d4;
+  --leaf:#3f9a54; --leaf-soft:#dcefd8; --sky:#2f7fbf; --sky-soft:#e3f0fa; --sun:#e9a91c; --sun-soft:#fff3d2;
+  --coral:#d9566a; --coral-soft:#fde4e8; --violet:#6c5fc0; --violet-soft:#ebe8fa;
+  --ok:#2c8f4b; --ok-soft:#dcf3e2; --bad:#c9443b; --bad-soft:#fde3e0; --field:#ffffff;
+  --calc:#3b4250; --calc-2:#4b5363; --key:#f4f5f7; --keyw:#ff9f43; --screen:#dfe8cf;
+  --display:"Rubik","Arial Hebrew",Arial,sans-serif; --body:"Varela Round","Rubik","Arial Hebrew",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#121c16; --surface:#1b2820; --surface-2:#16221b; --ink:#e7f0e9; --muted:#9db1a4; --line:#2d4135;
+  --leaf:#6cc27f; --leaf-soft:#1f3a27; --sky:#6fb2e6; --sky-soft:#17304a; --sun:#f3c55a; --sun-soft:#3a3115;
+  --coral:#f08a98; --coral-soft:#43202a; --violet:#a99ef0; --violet-soft:#2a2650;
+  --ok:#5fcf80; --ok-soft:#173a24; --bad:#f2837a; --bad-soft:#47201d; --field:#10180f;
+  --calc:#2a303b; --calc-2:#363d4a; --key:#d9dce2; --screen:#b9c8a6; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#121c16; --surface:#1b2820; --surface-2:#16221b; --ink:#e7f0e9; --muted:#9db1a4; --line:#2d4135;
+  --leaf:#6cc27f; --leaf-soft:#1f3a27; --sky:#6fb2e6; --sky-soft:#17304a; --sun:#f3c55a; --sun-soft:#3a3115;
+  --coral:#f08a98; --coral-soft:#43202a; --violet:#a99ef0; --violet-soft:#2a2650;
+  --ok:#5fcf80; --ok-soft:#173a24; --bad:#f2837a; --bad-soft:#47201d; --field:#10180f;
+  --calc:#2a303b; --calc-2:#363d4a; --key:#d9dce2; --screen:#b9c8a6; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{ background:var(--bg); color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.55; direction:rtl }
+.wrap{ max-width:820px; margin:0 auto; padding-block:0 48px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)) }
+h1,.num,.tab,.eq,.btn{ font-family:var(--display) }
+.top{ display:flex; flex-direction:column; gap:12px; padding-block:22px 6px }
+.title h1{ margin:0; font-size:clamp(24px,5vw,32px); font-weight:800; text-wrap:balance }
+.title .sub{ color:var(--muted); font-size:15px }
+.prog{ display:flex; align-items:center; gap:10px; background:var(--surface); border:1.5px solid var(--line); border-radius:16px; padding:10px 14px; flex-wrap:wrap }
+.prog .stars{ font-family:var(--display); font-weight:700; font-size:18px; white-space:nowrap; font-variant-numeric:tabular-nums }
+.prog .bar{ flex:1; height:12px; background:var(--leaf-soft); border-radius:99px; overflow:hidden; min-width:60px }
+.prog .bar i{ display:block; height:100%; width:0; background:linear-gradient(90deg,var(--sun),var(--leaf)); border-radius:99px; transition:width .5s }
+.vsel{ font:inherit; font-size:14px; border:2px solid var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink); padding:5px 6px; max-width:170px }
+.vnote{ font-size:13px; color:var(--muted); width:100% }
+.tabs{ display:flex; gap:8px; flex-wrap:wrap; position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); padding-block:10px }
+body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg) }
+.tab{ border:2px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:7px 16px; font-size:16px; font-weight:500; cursor:pointer; display:flex; gap:8px; align-items:center }
+.tab[aria-selected="true"]{ background:var(--leaf); border-color:var(--leaf); color:#fff }
+.tab small{ font-size:13px; opacity:.85; font-variant-numeric:tabular-nums }
+.tab.full::after{ content:"✓"; font-weight:800 }
+
+.page{ display:flex; flex-direction:column; gap:18px; padding-top:8px }
+.page[hidden],[hidden]{ display:none!important }
+.ex{ background:var(--surface); border:1.5px solid var(--line); border-radius:20px; padding:18px 18px 14px; display:flex; flex-direction:column; gap:12px; min-width:0 }
+.ex.special{ border-width:2px } .ex.pink{ border-color:var(--coral) } .ex.green{ border-color:var(--leaf) } .ex.yellow{ border-color:var(--sun) } .ex.violet{ border-color:var(--violet) } .ex.sky{ border-color:var(--sky) }
+.ex.done{ box-shadow:0 0 0 3px var(--ok-soft) }
+.q{ display:flex; gap:10px; align-items:flex-start; font-size:18px }
+.q .num{ flex:none; width:32px; height:32px; border-radius:10px; background:var(--violet-soft); color:var(--violet); display:grid; place-items:center; font-weight:800 }
+.q p{ margin:0; padding-top:2px; flex:1 }
+.tag{ align-self:flex-start; font-family:var(--display); font-weight:700; font-size:14px; border-radius:999px; padding:2px 12px; color:#fff }
+.tag.pink{ background:var(--coral) } .tag.green{ background:var(--leaf) } .tag.yellow{ background:var(--sun); color:#2b2200 } .tag.violet{ background:var(--violet) } .tag.sky{ background:var(--sky) }
+.part{ display:flex; flex-direction:column; gap:8px; padding:10px 12px; background:var(--surface-2); border-radius:14px }
+.part b.l{ color:var(--sky) }
+.hint{ background:var(--sky-soft); border-radius:12px; padding:8px 12px; font-size:15px }
+.row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+.let{ flex:none; width:28px; height:28px; border-radius:50%; border:2px solid var(--sky); color:var(--sky); display:inline-grid; place-items:center; font-weight:700; font-size:14px; font-family:var(--display) }
+.grid2{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px 20px }
+.lab{ color:var(--muted) }
+
+.eq{ direction:ltr; unicode-bidi:bidi-override; display:inline-flex; align-items:center; gap:6px; font-size:21px; font-weight:500; white-space:nowrap }
+input.n{ width:3.6em; font:inherit; font-family:var(--display); font-size:20px; text-align:center; direction:ltr; border:2.5px solid var(--line); border-radius:10px; padding:2px 4px; background:var(--field); color:var(--ink) }
+input.n:focus{ outline:3px solid var(--sky-soft); border-color:var(--sky) }
+input.n.ok{ border-color:var(--ok); background:var(--ok-soft) }
+input.n.bad{ border-color:var(--bad); background:var(--bad-soft); animation:shake .35s }
+@keyframes shake{ 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+@keyframes pop{ 50%{transform:scale(1.12)} }
+@media (prefers-reduced-motion: reduce){ *{ animation:none!important; transition:none!important } }
+
+.fb{ min-height:28px; font-family:var(--display); font-weight:500; font-size:16px; border-radius:12px; padding:3px 12px; align-self:flex-start }
+.fb:empty{ padding:0; min-height:0 }
+.fb.good{ background:var(--ok-soft); color:var(--ok); animation:pop .35s } .fb.oops{ background:var(--bad-soft); color:var(--bad) } .fb.info{ background:var(--sky-soft); color:var(--sky) }
+
+.btn{ font-size:16px; font-weight:500; border:2px solid var(--line); background:var(--surface-2); color:var(--ink); border-radius:12px; padding:6px 14px; cursor:pointer }
+.btn:hover{ border-color:var(--sky) } .btn:focus-visible,.tab:focus-visible{ outline:3px solid var(--sky); outline-offset:2px }
+.btn.right{ border-color:var(--ok); background:var(--ok-soft); color:var(--ok) }
+.btn.wrong{ border-color:var(--bad); background:var(--bad-soft); color:var(--bad) }
+.choice{ display:flex; gap:10px; flex-wrap:wrap }
+.thumb .btn{ font-size:20px; padding:2px 12px }
+.next{ align-self:center; background:var(--leaf); border-color:var(--leaf); color:#fff; font-size:18px; padding:9px 24px }
+.op{ font:inherit; font-family:var(--display); font-size:22px; width:44px; height:40px; border-radius:10px; border:2.5px dashed var(--sky); background:var(--sky-soft); color:var(--ink); cursor:pointer }
+.build{ display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+.build.ok .op{ border-style:solid; border-color:var(--ok); background:var(--ok-soft) }
+.build.ok input.n{ border-color:var(--ok); background:var(--ok-soft) }
+.chk{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:6px 0; border-bottom:1.5px dashed var(--line) }
+
+/* tables */
+.tw{ overflow-x:auto; max-width:100% }
+table.dt{ border-collapse:separate; border-spacing:0; margin-inline:auto; border:2px solid var(--sky); border-radius:14px; overflow:hidden }
+table.dt th,table.dt td{ border-bottom:1.5px solid var(--line); border-left:1.5px solid var(--line); padding:6px 10px; text-align:center; font-family:var(--display); font-size:17px; font-variant-numeric:tabular-nums }
+table.dt th{ background:var(--sky-soft); font-weight:700 }
+table.dt tr:last-child td{ border-bottom:0 }
+table.dt td:first-child{ font-weight:700; background:var(--sky-soft) }
+table.dt td input.n{ width:3.4em; font-size:17px }
+
+/* help popup */
+.helpbtn{ flex:none; align-self:flex-start; font-size:15px; padding:4px 12px; background:var(--sun-soft); border-color:var(--sun); white-space:nowrap }
+dialog.dlg{ border:0; border-radius:20px; padding:0; width:min(580px, calc(100vw - 24px)); max-height:86vh; background:var(--surface); color:var(--ink); direction:rtl; box-shadow:0 20px 60px rgba(0,0,0,.3) }
+dialog.dlg::backdrop{ background:rgba(16,30,20,.5) }
+.dlg .dh{ display:flex; align-items:center; gap:8px; padding:12px 14px; border-bottom:1.5px solid var(--line); flex-wrap:wrap }
+.dlg .dh h2{ margin:0; font-family:var(--display); font-size:20px; flex:1; min-width:160px }
+.dlg .db{ padding:14px; display:flex; flex-direction:column; gap:10px; overflow:auto; max-height:calc(86vh - 70px) }
+.dlg .x{ font-size:18px; padding:2px 10px }
+.hsec{ display:flex; flex-direction:column; gap:8px; border-top:2px dashed var(--line); padding-top:8px }
+.vmsg + .hsec, .vmsg + .vmsg + .hsec{ border-top:0; padding-top:0 }
+.hsech{ display:flex; align-items:center; gap:8px }
+.hsech h3{ margin:0; font-family:var(--display); font-size:18px; flex:1; color:var(--leaf) }
+.hsech .btn{ font-size:14px; padding:2px 10px }
+.hstep{ background:var(--surface-2); border:2px solid var(--line); border-radius:14px; padding:8px 12px; transition:border-color .2s, background .2s }
+.hstep.reading{ border-color:var(--leaf); background:var(--leaf-soft) }
+.hstep .eq{ font-size:18px }
+.tip{ display:block; color:var(--muted); font-size:14px; margin-top:4px }
+.vmsg{ font-size:13px; color:var(--muted) }
+.hin{ display:inline-flex; align-items:center; gap:4px; vertical-align:middle; flex-wrap:wrap }
+.hin input.hn{ width:4em; font-size:17px; padding:1px 3px }
+.hin input.hn.peek{ border-color:var(--sun); background:var(--sun-soft) }
+.hin input.hn:disabled{ opacity:1; -webkit-text-fill-color:var(--ink) }
+.rv{ font-size:14px; padding:1px 9px; border-color:var(--violet); background:var(--violet-soft) }
+.hfb{ font-size:13px; color:var(--muted); font-family:var(--display) }
+
+.finale{ text-align:center; background:var(--sun-soft); border:2px solid var(--sun); border-radius:20px; padding:18px; font-family:var(--display); font-size:20px; font-weight:700 }
+.foot{ display:flex; justify-content:center; padding-top:24px }
+/* order of operations */
+.rule{ background:var(--sun-soft); border:2px solid var(--sun); border-radius:16px; padding:10px 14px; font-size:17px }
+.sym{ direction:ltr; unicode-bidi:isolate; font-weight:800; font-family:var(--display) }
+.steps{ display:flex; gap:10px; align-items:flex-start; padding:10px 12px; background:var(--surface-2); border-radius:14px; border:2px solid transparent }
+.steps.ok{ border-color:var(--ok); background:var(--ok-soft) }
+.sw{ display:flex; flex-direction:column; gap:6px; align-items:flex-start; min-width:0 }
+.sline{ padding-top:18px; font-size:22px }
+.sline.old{ color:var(--muted) }
+.sline.fin{ color:var(--ok); font-weight:800; padding-top:4px }
+.opb{ font:inherit; font-family:var(--display); font-size:22px; font-weight:700; width:40px; height:40px; border-radius:50%; border:2.5px solid var(--sky); background:var(--surface); color:var(--ink); cursor:pointer; box-shadow:0 2px 0 var(--sky-soft) }
+.opb:hover{ background:var(--sky-soft) }
+.opb.sel{ background:var(--sun-soft); border-color:var(--sun) }
+.tk.sel{ background:var(--sun-soft); border-radius:8px; padding:0 4px }
+.arc{ position:relative; display:inline-block; border-top:3px solid var(--coral); border-radius:50% 50% 0 0 / 12px 12px 0 0; padding:2px 4px 0 }
+.arc::before{ content:attr(data-r); position:absolute; top:-21px; left:50%; transform:translateX(-50%); color:var(--coral); font-size:16px; font-weight:800 }
+.shint{ font-size:14px; color:var(--muted) }
+.sask{ align-items:center }
+.bx{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:8px 12px; background:var(--surface-2); border-radius:14px; border:2px solid transparent }
+.bx.ok{ border-color:var(--ok); background:var(--ok-soft) }
+.bx.ok .op{ border-style:solid; border-color:var(--ok); background:var(--ok-soft) }
+.bx .eq input.n{ width:2.8em }
+.bx .bf{ font-size:26px; font-weight:800; min-width:18px; text-align:center }
+.story{ font-size:24px; letter-spacing:1px; line-height:1.3 }
+.trees{ display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px }
+.tcard{ background:var(--surface-2); border-radius:16px; padding:10px 12px; display:flex; flex-direction:column; gap:8px }
+.tree{ position:relative; width:100%; max-width:330px; margin-inline:auto; direction:ltr }
+.tree svg{ width:100%; height:auto; display:block }
+.tree svg rect{ fill:var(--surface); stroke:var(--sky); stroke-width:2.5 }
+.tree svg circle{ fill:var(--coral-soft); stroke:var(--coral); stroke-width:2 }
+.tree svg text{ font-family:Rubik,Arial; font-weight:700; fill:var(--ink); font-size:19px }
+.tree svg line{ stroke:var(--muted); stroke-width:2 }
+.tree input.n{ position:absolute; transform:translate(-50%,-50%); width:2.8em; font-size:18px; padding:0 2px }
+.vt input.n{ width:3em }
+/* parentheses, cards, multi-select */
+.pr{ font-weight:800; color:var(--violet); font-size:24px }
+.bx .bp{ font-size:28px; font-weight:800; color:var(--violet) }
+.card{ display:inline-grid; place-items:center; width:34px; height:40px; border:2.5px solid var(--sun); background:var(--sun-soft); border-radius:8px; font-family:var(--display); font-weight:800; font-size:20px; vertical-align:middle }
+.multi{ display:flex; gap:10px; flex-wrap:wrap; align-items:center }
+.multi .btn.sel{ border-color:var(--sky); background:var(--sky-soft) }
+.multi .btn.sel::before{ content:"✔ "; color:var(--sky); font-weight:800 }
+.multi .btn.wrong::before{ content:"✘ "; color:var(--bad) }
+.multi .btn.right::before{ color:var(--ok) }
+.multi .chkb{ background:var(--sun-soft); border-color:var(--sun) }
+/* clocks, clock setter, column subtraction, dot board */
+.hh{ color:var(--coral) } .mh{ color:var(--sky) }
+.clks{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px }
+.clks.big{ grid-template-columns:repeat(auto-fit,minmax(215px,1fr)) }
+.ckr,.cset,.geo{ background:var(--surface-2); border:2px solid transparent; border-radius:16px; padding:10px; display:flex; flex-direction:column; gap:8px; align-items:center; min-width:0 }
+.ckr{ position:relative } .ckr>.let{ align-self:flex-start; margin-bottom:-14px }
+.cset.ok,.geo.ok,.vsub.ok{ border-color:var(--ok); background:var(--ok-soft) }
+.ckh{ display:flex; gap:8px; align-items:center; align-self:stretch; min-height:32px }
+.ck{ width:100%; max-width:150px; height:auto; display:block }
+.cset .ck{ max-width:215px; touch-action:none; cursor:pointer; border-radius:50% }
+.cset .ck:focus-visible{ outline:3px solid var(--sky) }
+.ck .face{ fill:var(--surface); stroke:var(--ink); stroke-width:3 }
+.ck .tick{ stroke:var(--ink); stroke-width:1.2 } .ck .tick.big{ stroke-width:3 }
+.ck text{ font-family:Rubik,Arial; font-size:17px; font-weight:600; fill:var(--ink); text-anchor:middle; dominant-baseline:central; user-select:none }
+.ck .hand{ stroke-linecap:round } .ck .hh0{ stroke:var(--coral); stroke-width:9 } .ck .mh0{ stroke:var(--sky); stroke-width:4.5 }
+.ck.plain .hh0,.ck.plain .mh0{ stroke:var(--ink) } .ck .pin{ fill:var(--ink) }
+.ckr input.n{ width:2.6em }
+.dig{ direction:ltr; unicode-bidi:isolate; font-family:var(--display); font-weight:700; font-size:22px; letter-spacing:2px; background:var(--ink); color:var(--surface); border-radius:8px; padding:0 10px; align-self:flex-start }
+.ckh .dig{ align-self:center }
+.hsel{ display:flex; gap:6px; flex-wrap:wrap; justify-content:center }
+.hsel .btn{ font-size:14px; padding:4px 10px } .hsel .btn.on.h{ border-color:var(--coral); background:var(--coral-soft) } .hsel .btn.on.m{ border-color:var(--sky); background:var(--sky-soft) }
+.chkb2{ background:var(--sun-soft); border-color:var(--sun) }
+.cw{ display:flex; gap:14px; align-items:center; background:var(--surface-2); border-radius:14px; padding:10px 12px; flex-wrap:wrap }
+.cw .clk{ flex:none; width:130px } .cwc{ flex:1; min-width:190px; display:flex; flex-direction:column; gap:8px } .cwc .l{ color:var(--sky) }
+.vgrid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:14px }
+.vsub{ background:var(--surface-2); border:2px solid transparent; border-radius:16px; padding:10px; display:flex; flex-direction:column; gap:8px; align-items:center; position:relative }
+.vsub>.let{ position:absolute; top:8px; right:8px }
+.vt2{ direction:ltr; display:grid; gap:2px 4px; font-family:var(--display); font-size:26px; font-weight:600; text-align:center; align-items:center }
+.vt2 .ef{ height:24px; font-size:17px; font-weight:800; color:var(--coral) }
+.vt2 .dg{ font:inherit; color:inherit; background:none; border:2px dashed transparent; border-radius:8px; padding:0; height:38px; width:100% }
+.vt2 button.dg{ border-color:var(--sky); cursor:pointer } .vt2 .dg.x{ text-decoration:line-through; color:var(--muted) }
+.vt2 .ln{ grid-column:1/-1; height:3px; background:var(--ink); border-radius:2px }
+.vt2 input.n{ width:100%; padding:0; height:38px; font-size:24px }
+.vs{ flex:none } .vs .vt2{ background:var(--surface); border:1.5px solid var(--line); border-radius:12px; padding:6px 12px }
+.grp{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; border-radius:10px; padding:4px 6px } .grp.ok{ background:var(--ok-soft) }
+.shapes .btn{ padding:6px } .shapes svg{ width:104px; height:84px; display:block } .shapes polygon{ fill:var(--sky-soft); stroke:var(--ink); stroke-width:3; stroke-linejoin:round }
+.geo svg{ width:100%; max-width:215px; height:auto; background:var(--surface); border:2px solid var(--line); border-radius:16px; touch-action:manipulation }
+.geo .dt0{ fill:var(--ink) } .geo .dt0.on{ fill:var(--coral) } .geo .hit{ fill:transparent; cursor:pointer }
+.geo .poly{ fill:var(--sun-soft); stroke:var(--coral); stroke-width:3.5; stroke-linejoin:round; fill-opacity:.8 } .geo .seg{ stroke:var(--sky); stroke-width:6; stroke-linecap:round }
+.steps .sline{ gap:3px } .steps .opb{ width:38px; height:38px }
+@media (max-width:480px){ .cw .clk{ margin-inline:auto } .steps .sline{ font-size:20px } }
+.ex>.fb:not(:empty){ position:sticky; bottom:10px; z-index:4; box-shadow:0 4px 14px rgba(0,0,0,.14) }
+@media (max-width:760px){ .ex>.fb:not(:empty){ bottom:74px } }
+.ex>.fb:not(:empty){ pointer-events:none }
+@media (max-width:760px){ .tabs.tabs{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none } .tabs.tabs .tab{ flex:none; font-size:15px; padding:6px 12px } }
+/* sl-layout:start */
+/* ===== new layout: exercises (right) + work panel (left) ===== */
+body{ margin:0; background:linear-gradient(180deg,#ece9fb 0,#f4f2fb 220px) }
+.sl-app{ display:flex; flex-direction:column; min-height:100vh }
+.sl-appbar{ display:flex; align-items:center; gap:10px; padding:10px 18px; position:relative }
+.sl-appbar .sl-ttl{ position:absolute; left:50%; transform:translateX(-50%); margin:0; font-family:var(--display); font-weight:800; font-size:clamp(22px,3.4vw,34px); color:#2a2463; white-space:nowrap; pointer-events:none }
+.sl-appbar .sl-ttl::after{ content:""; display:block; height:7px; margin:-2px auto 0; width:70%; border-radius:99px; background:var(--sun); opacity:.75; transform:rotate(-1.5deg) }
+.sl-appbar .sl-sp{ flex:1 }
+.sl-abtn{ display:inline-flex; align-items:center; gap:8px; font-family:var(--display); font-size:15px; border:1.5px solid #cfc9f0; background:#fff; color:#2a2463; border-radius:999px; padding:7px 14px; cursor:pointer; min-height:40px }
+.sl-abtn.sl-ic{ width:42px; justify-content:center; padding:0 }
+.sl-abtn:hover{ border-color:var(--violet) }
+.sl-abtn[aria-pressed="true"]{ background:var(--violet-soft); border-color:var(--violet) }
+.sl-cols{ display:flex; gap:18px; padding:0 18px 18px; flex:1; min-height:0 }
+.sl-ws{ flex:1 1 60%; min-width:0; background:#fff; border:1.5px solid #e3dff6; border-radius:28px; box-shadow:0 6px 24px rgba(80,60,180,.07) }
+.sl-ws .wrap{ max-width:none; padding:0 22px 40px }
+.sl-side{ flex:0 0 40%; max-width:620px; min-width:300px; display:flex; flex-direction:column; gap:14px }
+.sl-app.sl-noside .sl-side{ display:none }
+.sl-app.sl-noside .sl-ws .wrap{ max-width:900px; margin:0 auto }
+
+/* desktop / tablet: the whole layout fits the screen, each side scrolls on its own */
+@media (min-width:761px){
+  .sl-app{ height:100vh; min-height:0 }
+  .sl-cols{ overflow:hidden }
+  .sl-ws{ overflow-y:auto; overscroll-behavior:contain }
+  .sl-side .sl-shut, .sl-fabside{ display:none !important }
+}
+
+/* top of the exercise column: name, stars, how-to, page tabs */
+.sl-ws .top{ padding-block:16px 0; gap:10px }
+.sl-ws .title h1{ display:none }
+.sl-ws .title .sub{ display:none }
+.sl-wshead{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; border-bottom:1.5px solid #eeebfa; padding-bottom:12px }
+.sl-who{ display:inline-flex; align-items:center; gap:8px; font-family:var(--display); font-weight:800; font-size:22px; color:#2a2463 }
+.sl-who .sl-av{ width:38px; height:38px; border-radius:50%; background:var(--violet-soft); display:grid; place-items:center; font-size:20px }
+.sl-ws .prog{ flex:1; border:0; padding:0; background:none; min-width:200px }
+.sl-pstars{ font-size:20px; letter-spacing:1px; white-space:nowrap }
+.sl-pstars b{ font-family:var(--display); font-size:17px; color:#2a2463; margin-inline-start:4px; letter-spacing:0 }
+details.sl-howto{ align-self:flex-start }
+details.sl-howto summary{ list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; font-family:var(--display); border:1.5px solid #cfc9f0; border-radius:999px; padding:5px 14px; color:#2a2463; background:#fff }
+details.sl-howto summary::-webkit-details-marker{ display:none }
+details.sl-howto summary b{ background:var(--violet); color:#fff; border-radius:50%; width:22px; height:22px; display:grid; place-items:center; font-size:14px }
+details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; color:var(--muted); max-width:640px }
+.sl-ws .tabs{ background:#fff; padding-block:12px }
+.sl-ws .tab{ border-radius:16px; padding:8px 18px; border-color:#dcd7f3 }
+
+/* exercise cards with a coloured title strip, like the design */
+.sl-ws .ex{ border-radius:24px; border:1.5px solid #ebe7f8 !important; box-shadow:0 3px 14px rgba(80,60,180,.06); padding:10px 18px 16px }
+.sl-ws .ex > .tag, .sl-ws .ex .q .num{ display:none }
+.sl-exh{ display:flex; align-items:center; gap:12px; margin:0 -8px 2px; padding:6px 8px 6px 10px; border-radius:999px; background:var(--violet-soft) }
+.sl-exh .sl-exn{ flex:none; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; color:#fff; font-family:var(--display); font-weight:800; font-size:21px; background:var(--violet) }
+.sl-exh .sl-ext{ flex:1; font-family:var(--display); font-weight:800; font-size:21px; color:#2a2463 }
+.sl-exh .helpbtn{ background:#fff; border-color:transparent; font-size:15px; padding:5px 12px }
+.sl-exh.sl-pink{ background:#fde4ea } .sl-exh.sl-pink .sl-exn{ background:#ef7f95 }
+.sl-exh.sl-yellow{ background:#fff1c9 } .sl-exh.sl-yellow .sl-exn{ background:#f0b323 }
+.sl-exh.sl-green{ background:#dcf1dc } .sl-exh.sl-green .sl-exn{ background:#4fa95f }
+.sl-exh.sl-sky{ background:#dfeefb } .sl-exh.sl-sky .sl-exn{ background:#3d8fd1 }
+.sl-exh.sl-violet{ background:#ebe7fb } .sl-exh.sl-violet .sl-exn{ background:#7a6bd0 }
+.sl-ws .q{ font-size:18px }
+
+/* ---------- work panel ---------- */
+.sl-card{ background:#fff; border:1.5px solid #e3dff6; border-radius:24px; box-shadow:0 6px 24px rgba(80,60,180,.07); display:flex; flex-direction:column; min-height:auto; overflow:hidden; overflow:clip; transition:flex-grow .25s }
+.sl-card.sl-sd-nb{ flex:1.25 1 0 } .sl-card.sl-sd-wb{ flex:1 1 0 }
+.sl-side[data-big="wb"] .sl-card.sl-sd-nb{ flex-grow:.8 } .sl-side[data-big="wb"] .sl-card.sl-sd-wb{ flex-grow:1.5 }
+.sl-stabs{ display:flex; gap:6px; padding:8px 8px 0; background:#f6f4fd }
+.sl-stab{ flex:1; display:flex; align-items:center; justify-content:center; gap:8px; font-family:var(--display); font-weight:700; font-size:17px; border:0; border-radius:16px 16px 0 0; padding:9px 10px; cursor:pointer; background:#fff; color:#3c3480; border:1.5px solid #e3dff6; border-bottom:0 }
+.sl-stab svg{ width:22px; height:22px; flex:none }
+.sl-stab[aria-selected="true"]{ background:#6f5fd0; color:#fff; border-color:#6f5fd0 }
+.sl-pad{ position:relative; flex:1; min-height:120px; margin:10px; border-radius:14px; overflow:hidden; touch-action:none; background:#fff; border:1.5px solid #e6e3f3 }
+.sl-pad.sl-grid{ background-color:#fbfdff; background-image:linear-gradient(#bfe0f4 1px,transparent 1px),linear-gradient(90deg,#bfe0f4 1px,transparent 1px); background-size:26px 26px; background-position:-1px -1px; border-color:#bfe0f4 }
+.sl-pad canvas{ position:absolute; inset:0; width:100%; height:100%; display:block }
+.sl-pad.sl-typing{ cursor:text }
+.sl-pad .sl-tx{ position:absolute; unicode-bidi:isolate; white-space:normal; max-width:calc(100% - 8px); flex-wrap:wrap; row-gap:4px; font-family:"Comic Sans MS","Segoe Print",var(--display); color:#2a3ea8; line-height:1.15; padding:0 3px; outline:none; border-radius:6px; min-width:12px; display:flex; align-items:center; gap:5px }
+.sl-pad .sl-tx.sl-editing{ background:rgba(111,95,208,.08); box-shadow:0 0 0 2px #b9b0f0; display:block }
+.sl-pad .sl-tx .sl-f{ display:inline-flex; flex-direction:column; align-items:center; line-height:1.05 }
+.sl-pad .sl-tx .sl-f > span:first-child{ border-bottom:2px solid currentColor; padding:0 2px }
+.sl-pad:not(.sl-typing) .sl-tx{ pointer-events:none }
+.sl-tools{ display:flex; align-items:center; gap:5px; padding:4px 10px 10px; flex-wrap:wrap }
+@media (max-width:1280px){ .sl-tb{ width:35px !important; height:35px !important; border-radius:10px } .sl-tb svg{ width:19px; height:19px } .sl-dot2{ width:22px !important; height:22px !important } .sl-tools .sl-sep{ margin:0 1px } }
+.sl-pad.sl-typing{ touch-action:auto; cursor:text; background-image:none }
+.sl-pad.sl-typing{ --cell:26px }
+.sl-doc{ position:absolute; inset:0; overflow-y:auto; overscroll-behavior:contain; padding:0 4px calc(var(--cell) * 2); direction:ltr; background-color:#fbfdff; background-image:linear-gradient(#bfe0f4 1px,transparent 1px),linear-gradient(90deg,#bfe0f4 1px,transparent 1px); background-size:var(--cell) var(--cell); background-position:-1px -1px; background-attachment:local }
+.sl-ln{ min-height:calc(var(--cell) * 2); line-height:calc(var(--cell) * 2); font-size:calc(var(--cell) * .85); padding:0 calc(var(--cell) * .3); outline:none; white-space:pre-wrap; overflow-wrap:anywhere; direction:ltr; text-align:left; font-family:"Comic Sans MS","Segoe Print",var(--display); color:#2a3ea8; border-radius:8px; letter-spacing:.02em }
+.sl-ln.sl-editing{ background:rgba(111,95,208,.07); box-shadow:inset 0 0 0 2px #b9b0f0; letter-spacing:.06em }
+.sl-f{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.08; font-size:.86em; margin:0 3px }
+.sl-f > span:first-child{ border-bottom:2px solid currentColor; padding:0 3px }
+.sl-ln sup, .sl-k sup{ font-size:.62em; line-height:0; vertical-align:.75em; margin-left:1px }
+.sl-rt{ display:inline-flex; align-items:flex-start; vertical-align:middle; line-height:1.2; white-space:nowrap }
+.sl-rs{ font-size:1.12em; line-height:1.05; margin-right:-1px }
+.sl-rad{ border-top:2px solid currentColor; padding:0 3px 0 2px; margin-top:.12em; line-height:1.15 }
+.sl-rad .sl-f{ font-size:.8em }
+.sl-kp{ display:grid; grid-template-columns:repeat(7,1fr); gap:5px; padding:0 10px 6px }
+.sl-kp[hidden]{ display:none }
+.sl-card > :not(.sl-pad){ flex:none }
+.sl-side:has(#nbKeys:not([hidden])) .sl-card.sl-sd-nb{ flex-grow:2.3 }
+.sl-side[data-big="wb"]:has(#nbKeys:not([hidden])) .sl-card.sl-sd-nb{ flex-grow:1.3 }
+.sl-k > span{ display:inline-block; white-space:nowrap; line-height:1 }
+.sl-k > span > sup{ vertical-align:.6em; font-size:.65em }
+.sl-k{ height:38px; min-width:0; border-radius:10px; border:1.5px solid #e3dff6; background:#fff; color:#2a2463; font-family:var(--display); font-weight:700; font-size:20px; padding:0; cursor:pointer; display:grid; place-items:center; touch-action:manipulation; -webkit-user-select:none; user-select:none }
+.sl-k:active{ background:#ebe7fb; transform:translateY(1px) }
+.sl-k.sl-dig{ background:#f3f1fd }
+.sl-k.sl-fn{ background:#e9e5fb; color:#5a4cc0 }
+.sl-k .sl-f{ font-size:13px; line-height:1.05 }
+.sl-k .sl-rt{ font-size:17px }
+.sl-kp.sl-small{ gap:3px; padding-bottom:4px }
+.sl-kp.sl-small .sl-k{ height:30px; font-size:15px; border-radius:8px }
+.sl-kp.sl-small .sl-k .sl-f{ font-size:10px }
+.sl-kp.sl-small .sl-k .sl-rt{ font-size:13px }
+@media (max-width:760px){ .sl-k{ height:38px }
+  .sl-side[data-big="nb"] .sl-card.sl-sd-wb{ display:none }
+  .sl-side[data-big="nb"] .sl-card.sl-sd-nb{ flex:1 1 0 !important }
+  .sl-side[data-big="wb"] .sl-card.sl-sd-nb{ flex:none !important }
+  .sl-side[data-big="wb"] .sl-card.sl-sd-nb > :not(.sl-stabs){ display:none }
+  .sl-side[data-big="wb"] .sl-card.sl-sd-wb{ flex:1 1 0 !important }
+}
+.sl-hint{ position:absolute; z-index:2; inset:auto 12px 12px auto; max-width:min(330px,80%); display:flex; gap:10px; align-items:flex-start; background:rgba(255,255,255,.92); border:1.5px dashed #b9b0f0; border-radius:14px; padding:10px 12px; font-size:15px; color:#4a4380; pointer-events:none; line-height:1.5 }
+.sl-hint svg{ width:26px; height:26px; flex:none; color:#6f5fd0 }
+.sl-hint[hidden]{ display:none }
+.sl-hint .sl-ex{ display:flex; flex-wrap:wrap; gap:2px 12px; margin:3px 0 }
+.sl-hint bdi{ font-weight:800; color:#2a3ea8 }
+@media (max-width:760px){ .sl-hint{ font-size:13px; padding:7px 9px; inset:auto 8px 8px 8px; max-width:none } .sl-hint svg{ display:none } }
+.sl-tb.sl-wide{ font-size:22px; font-weight:800; font-family:var(--display) }
+.sl-tb .sl-f{ display:inline-flex; flex-direction:column; align-items:center; font-size:12px; line-height:1.05 }
+.sl-tb .sl-f > span:first-child{ border-bottom:2px solid currentColor; padding:0 2px }
+.sl-tools .sl-sep{ width:1.5px; height:26px; background:#e3dff6; margin:0 4px }
+.sl-tb{ width:40px; height:40px; border-radius:12px; border:1.5px solid #e3dff6; background:#fff; display:grid; place-items:center; cursor:pointer; font-size:19px; padding:0; color:#2a2463 }
+.sl-tb[aria-pressed="true"]{ background:#ebe7fb; border-color:#7a6bd0 }
+.sl-tb svg{ width:22px; height:22px }
+.sl-dot2{ width:26px; height:26px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1.5px #d6d2ea; cursor:pointer; padding:0 }
+.sl-dot2[aria-pressed="true"]{ box-shadow:0 0 0 3px #2f6fe0 }
+.sl-tsize{ height:40px; border-radius:12px; border:1.5px solid #e3dff6; background:#fff; font:inherit; font-size:15px; padding:0 6px; color:#2a2463 }
+.sl-tb.sl-warn{ background:#fde3e0; border-color:#c9443b }
+.sl-side .sl-shut{ align-self:flex-end }
+
+/* ---------- phone: the work panel is a drawer that can be hidden ---------- */
+@media (max-width:760px){
+  .sl-appbar{ padding:8px 10px; flex-wrap:wrap }
+  .sl-appbar .sl-ttl{ position:static; transform:none; order:-1; width:100%; text-align:center; font-size:24px }
+  .sl-appbar .sl-hidephone{ display:none }
+  .sl-cols{ padding:0 8px 80px; display:block }
+  .sl-ws{ border-radius:20px }
+  .sl-ws .wrap{ padding:0 10px 30px }
+  .sl-side{ position:fixed; inset:auto 0 0 0; height:86vh; max-width:none; min-width:0; z-index:40; background:#f1eefc; padding:10px; border-radius:24px 24px 0 0; box-shadow:0 -10px 40px rgba(40,30,110,.28); transform:translateY(105%); transition:transform .28s ease; display:flex !important }
+  .sl-app.sl-sideopen .sl-side{ transform:none }
+  .sl-app.sl-noside .sl-side{ display:flex !important }
+  .sl-fabside{ position:fixed; left:14px; bottom:16px; z-index:30; background:#6f5fd0; color:#fff; border-color:#6f5fd0; box-shadow:0 6px 18px rgba(60,40,160,.35); font-size:17px; padding:10px 18px }
+  .sl-app.sl-sideopen .sl-fabside{ display:none }
+  .sl-exh .sl-ext{ font-size:18px } .sl-exh .sl-exn{ width:34px; height:34px; font-size:18px }
+  .sl-exh{ flex-wrap:wrap; border-radius:20px }
+}
+@media (prefers-color-scheme:dark){
+  body{ background:var(--bg) }
+  .sl-ws,.sl-card,.sl-stab,.sl-abtn,.sl-tb,.sl-tsize,.sl-ws .tabs,details.sl-howto summary{ background:var(--surface); color:var(--ink); border-color:var(--line) }
+  .sl-appbar .sl-ttl,.sl-who,.sl-exh .sl-ext,.sl-pstars b{ color:var(--ink) }
+  .sl-exh,.sl-exh.sl-pink,.sl-exh.sl-yellow,.sl-exh.sl-green,.sl-exh.sl-sky,.sl-exh.sl-violet{ background:var(--surface-2) }
+  .sl-stabs{ background:var(--surface-2) }
+}
+
+/* smaller windows: nothing is cut off; the work side scrolls, the keypad gets compact */
+@media (min-width:761px){
+  .sl-side{ overflow-y:auto; overscroll-behavior:contain; padding-bottom:2px; scrollbar-width:thin }
+  #nbPad{ min-height:110px } #wbPad{ min-height:90px }
+}
+@media (min-width:761px) and (max-height:860px){
+  .sl-kp{ gap:3px; padding-bottom:4px } .sl-k{ height:31px; font-size:16px; border-radius:8px }
+  .sl-k .sl-f{ font-size:10px } .sl-k .sl-rt{ font-size:13px } .sl-k.sl-unit{ font-size:12px }
+  .sl-stab{ padding:6px 10px; font-size:16px } .sl-tools{ padding:3px 10px 7px }
+}
+@media (min-width:761px) and (max-height:640px){ .sl-kp.sl-small .sl-k, .sl-k{ height:27px; font-size:14px } }
+.sl-k.sl-unit{ font-size:14px; font-weight:700 }
+@media (max-width:760px){ .sl-side{ overflow-y:auto; overscroll-behavior:contain } #nbPad{ min-height:120px } }
+.sl-pad.sl-wbgrid{ background-color:#fbfdff; background-image:linear-gradient(#cfe6f6 1px,transparent 1px),linear-gradient(90deg,#cfe6f6 1px,transparent 1px); background-size:26px 26px; background-position:-1px -1px }
+.sl-tools.sl-geo{ background:#f6f4fd; border-top:1.5px solid #ebe7f8; padding-top:6px }
+.sl-tools[hidden]{ display:none }
+.sl-geolbl{ font-family:var(--display); font-weight:700; color:#5a4cc0; font-size:15px; margin-inline-end:4px }
+/* sl-layout:end */
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="title">
+      <h1>מתחזקות לקראת המבחן 💪</h1>
+      <div class="sub">שלום מאיה! 👋 שישה עמודים קצרים. אפשר לעשות עמוד אחד בכל יום. על כל תשובה נכונה מקבלים כוכב ⭐. נתקעת? לחצי על ״💡 איך פותרים?״.</div>
+    </div>
+    <div class="prog" aria-live="polite"><span class="stars">⭐ <span id="sc">0</span> / <span id="tot">0</span></span><span class="bar"><i id="barfill"></i></span>
+      <button class="btn" type="button" id="snd" aria-pressed="true">🔊 צלילים</button>
+      <select class="vsel" id="vsel" aria-label="איזה קול מדבר" hidden></select>
+      <span class="vnote" id="vnote" hidden>🗣️ לא מצאתי במחשב קול של אישה בעברית, אז יש רק צלילים. כדי לשמוע עידוד והסברים בקול של אישה, פתחי את הדף בדפדפן Microsoft Edge.</span></div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="עמודים">
+    <button class="tab" role="tab" data-p="1" id="tab-1">1: מה השעה? <small></small></button>
+    <button class="tab" role="tab" data-p="2" id="tab-2">2: מזיזות מחוגים <small></small></button>
+    <button class="tab" role="tab" data-p="3" id="tab-3">3: סדר פעולות <small></small></button>
+    <button class="tab" role="tab" data-p="4" id="tab-4">4: חיסור במאונך <small></small></button>
+    <button class="tab" role="tab" data-p="5" id="tab-5">5: בעיות <small></small></button>
+    <button class="tab" role="tab" data-p="6" id="tab-6">6: מספרים ומשולשים <small></small></button>
+  </nav>
+
+  <main>
+  <!-- ================= 1 ================= -->
+  <section class="page" data-page="1">
+    <div class="rule">🕒 <b class="hh">המחוג הקצר</b> מראה את ה<b>שעה</b>. <b class="mh">המחוג הארוך</b> מראה את ה<b>דקות</b>. קוראים תמיד באותו סדר: קודם הקצר, אחר כך הארוך.</div>
+
+    <div class="ex special sky">
+      <span class="tag sky">🔵 המחוג הארוך: דקות</span>
+      <div class="q"><span class="num">1</span><p>מ־12 מתחילים לספור. כל מספר בשעון הוא עוד <b>5 דקות</b>. כמה דקות עברו, כשהמחוג הארוך מצביע על המספר?</p></div>
+      <div class="tw"><table class="dt">
+        <tr><th>המחוג הארוך על</th><th>1</th><th>2</th><th>3</th><th>5</th><th>6</th><th>8</th><th>11</th></tr>
+        <tr><td>דקות</td><td>5</td>
+          <td><input class="n" id="m2" data-a="10" data-trap="2" data-trapmsg="2 הוא המספר שכתוב בשעון. כל מספר הוא 5 דקות. כמה זה 2 קפיצות של 5?" data-hint="ספרי בחמישיות: 5, ועוד 5."></td>
+          <td><input class="n" id="m3" data-a="15" data-trap="3" data-trapmsg="3 הוא המספר שכתוב בשעון. כל מספר הוא 5 דקות. כמה זה 3 קפיצות של 5?" data-hint="ספרי 3 קפיצות של 5."></td>
+          <td><input class="n" id="m5" data-a="25" data-trap="5" data-trapmsg="5 הוא המספר שכתוב בשעון. כמה זה 5 קפיצות של 5 דקות?" data-hint="ספרי 5 קפיצות של 5."></td>
+          <td><input class="n" id="m6" data-a="30" data-trap="6" data-trapmsg="6 הוא המספר שכתוב בשעון. כמה זה 6 קפיצות של 5 דקות?" data-hint="ספרי 6 קפיצות של 5."></td>
+          <td><input class="n" id="m8" data-a="40" data-trap="8" data-trapmsg="8 הוא המספר שכתוב בשעון. כמה זה 8 קפיצות של 5 דקות?" data-hint="ספרי 8 קפיצות של 5."></td>
+          <td><input class="n" id="m11" data-a="55" data-trap="11" data-trapmsg="11 הוא המספר שכתוב בשעון. כמה זה 11 קפיצות של 5 דקות?" data-hint="ספרי 11 קפיצות של 5."></td></tr>
+      </table></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special pink">
+      <span class="tag pink">🔴 המחוג הקצר: שעה</span>
+      <div class="q"><span class="num">2</span><p>כאן יש רק מחוג קצר. כשהוא <b>בין</b> שני מספרים, השעה היא המספר שהוא <b>כבר עבר</b>. לאיזו שעה הגיע כל שעון?</p></div>
+      <div class="clks">
+        <div class="ckr" data-id="h1" data-t="2:30" data-only="h" data-l="א"></div>
+        <div class="ckr" data-id="h2" data-t="7:45" data-only="h" data-l="ב"></div>
+        <div class="ckr" data-id="h3" data-t="9:10" data-only="h" data-l="ג"></div>
+        <div class="ckr" data-id="h4" data-t="12:40" data-only="h" data-l="ד"></div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special violet">
+      <span class="tag violet">🕒 שני המחוגים יחד</span>
+      <div class="q"><span class="num">3</span><p>עכשיו בלי צבעים, כמו במבחן! כתבי משמאל את ה<b>שעה</b> ומימין את ה<b>דקות</b>.</p></div>
+      <div class="clks">
+        <div class="ckr" data-id="r1" data-t="8:00" data-l="א" data-plain></div>
+        <div class="ckr" data-id="r2" data-t="6:30" data-l="ב" data-plain></div>
+        <div class="ckr" data-id="r3" data-t="2:15" data-l="ג" data-plain></div>
+        <div class="ckr" data-id="r4" data-t="11:20" data-l="ד" data-plain></div>
+        <div class="ckr" data-id="r5" data-t="7:45" data-l="ה" data-plain></div>
+        <div class="ckr" data-id="r6" data-t="9:50" data-l="ו" data-plain></div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special yellow">
+      <span class="tag yellow">💬 השעה במילים</span>
+      <div class="q"><span class="num">4</span><p>איך אומרים את השעה שבשעון?</p></div>
+      <div class="cw"><span class="clk" data-t="5:45" data-plain></span><div class="cwc"><b class="l">א.</b>
+        <div class="choice" data-correct="b" data-strict data-msgs='{"a":"״רבע אחרי״ אומרים כשהמחוג הארוך על 3. איפה הוא כאן?","b":"נכון! עוד רבע שעה תגיע השעה שש, ולכן אומרים ״רבע לשש״.","c":"המחוג הקצר כבר עבר את 5. אל איזו שעה הוא מתקרב?"}'>
+          <button class="btn" type="button" data-v="a">רבע אחרי חמש</button><button class="btn" type="button" data-v="b">רבע לשש</button><button class="btn" type="button" data-v="c">רבע לחמש</button></div></div></div>
+      <div class="cw"><span class="clk" data-t="1:20" data-plain></span><div class="cwc"><b class="l">ב.</b>
+        <div class="choice" data-correct="c" data-strict data-msgs='{"a":"המחוג הארוך על 4, אבל זה לא 4 דקות. כל מספר הוא 5 דקות.","b":"התחלת מהמחוג הארוך. קודם קוראים את המחוג הקצר: איזה מספר הוא כבר עבר?","c":"נכון! המחוג הקצר עבר את 1, והמחוג הארוך מראה 20 דקות."}'>
+          <button class="btn" type="button" data-v="a">אחת וארבע דקות</button><button class="btn" type="button" data-v="b">ארבע וחמש דקות</button><button class="btn" type="button" data-v="c">אחת ועשרים</button></div></div></div>
+      <div class="cw"><span class="clk" data-t="10:30" data-plain></span><div class="cwc"><b class="l">ג.</b>
+        <div class="choice" data-correct="a" data-strict data-msgs='{"a":"נכון! המחוג הקצר בדיוק באמצע בין 10 ל־11, כי עברה חצי שעה.","b":"המחוג הקצר עוד לא הגיע ל־11. איזה מספר הוא כבר עבר?","c":"החלפת בין המחוגים. הקצר מראה את השעה, והארוך את הדקות."}'>
+          <button class="btn" type="button" data-v="b">אחת־עשרה וחצי</button><button class="btn" type="button" data-v="a">עשר וחצי</button><button class="btn" type="button" data-v="c">שש ועשר דקות</button></div></div></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <button class="btn next" type="button" data-go="2">לעמוד 2 ←</button>
+  </section>
+
+  <!-- ================= 2 ================= -->
+  <section class="page" data-page="2" hidden>
+    <div class="rule">🕰️ גם <b class="hh">המחוג הקצר</b> זז לאט־לאט: ברבע אחרי הוא <b>קצת אחרי</b> המספר, בחצי הוא <b>באמצע</b>, וברבע לפני הוא <b>כמעט</b> במספר הבא.</div>
+
+    <div class="ex special sky">
+      <span class="tag sky">✏️ מציירות מחוגים</span>
+      <div class="q"><span class="num">5</span><p>בחרי מחוג, ולחצי (או גררי) על השעון במקום שאליו הוא מצביע. כששני המחוגים במקום, לחצי ״בדיקה״.</p></div>
+      <div class="clks big">
+        <div class="cset" data-t="7:00" data-l="א"></div>
+        <div class="cset" data-t="3:30" data-l="ב"></div>
+        <div class="cset" data-t="8:15" data-l="ג"></div>
+        <div class="cset" data-t="1:45" data-l="ד"></div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special pink">
+      <span class="tag pink">🕵️ בודקות את נועם</span>
+      <div class="q"><span class="num">6</span><p>נועם צייר מחוגים לפי השעון הדיגיטלי. בדקי: צדק או טעה?</p></div>
+      <div class="cw"><span class="clk" data-hp="0" data-mp="20"></span><div class="cwc"><span class="dig">04:00</span>
+        <div class="choice" data-correct="b" data-strict data-msgs='{"a":"בדקי לאן מצביע המחוג הקצר. הוא צריך להראות את השעה 4.","b":"נכון! נועם החליף: הקצר צריך להצביע על 4, והארוך על 12.","c":"המחוג הארוך על 6 זה 30 דקות. כמה דקות כתובות בשעון הדיגיטלי?"}'>
+          <button class="btn" type="button" data-v="a">✔️ צדק</button><button class="btn" type="button" data-v="b">❌ החליף בין המחוגים</button><button class="btn" type="button" data-v="c">❌ הארוך צריך להיות על 6</button></div></div></div>
+      <div class="cw"><span class="clk" data-hp="9" data-mp="30"></span><div class="cwc"><span class="dig">09:30</span>
+        <div class="choice" data-correct="c" data-strict data-msgs='{"a":"הסתכלי על המחוג הקצר. עברה כבר חצי שעה. האם הוא עדיין בדיוק על 9?","b":"המחוג הארוך על 6 זה 30 דקות, בדיוק כמו בשעון הדיגיטלי. בדקי את הקצר.","c":"נכון! אחרי חצי שעה המחוג הקצר כבר באמצע הדרך בין 9 ל־10."}'>
+          <button class="btn" type="button" data-v="a">✔️ צדק</button><button class="btn" type="button" data-v="b">❌ המחוג הארוך לא במקום</button><button class="btn" type="button" data-v="c">❌ הקצר צריך להיות באמצע בין 9 ל־10</button></div></div></div>
+      <div class="cw"><span class="clk" data-t="11:15"></span><div class="cwc"><span class="dig">11:15</span>
+        <div class="choice" data-correct="a" data-strict data-msgs='{"a":"נכון! הקצר קצת אחרי 11, והארוך על 3.","b":"בדקי: הקצר קרוב ל־11, וכתוב 11 שעות. אז הוא לא התחלף.","c":"הארוך על 3. כמה זה 3 קפיצות של 5 דקות?"}'>
+          <button class="btn" type="button" data-v="b">❌ החליף בין המחוגים</button><button class="btn" type="button" data-v="c">❌ המחוג הארוך לא במקום</button><button class="btn" type="button" data-v="a">✔️ צדק</button></div></div></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special green">
+      <span class="tag green">🥋 היום של מאיה</span>
+      <div class="q"><span class="num">7</span><p>הפעם השעה כתובה במילים. ציירי את המחוגים.</p></div>
+      <div class="clks big">
+        <div class="cset" data-t="2:20" data-l="א">🧁 חוג הבישול מתחיל ב<b>שתיים ועשרים</b></div>
+        <div class="cset" data-t="4:30" data-l="ב">🥋 אימון הג׳ודו מתחיל ב<b>ארבע וחצי</b></div>
+        <div class="cset" data-t="5:45" data-l="ג">🏊 השחייה מתחילה ב<b>רבע לשש</b></div>
+      </div>
+      <div class="part"><div>🤔 אימון הג׳ודו נמשך <b>שעה שלמה</b>. לאן יצביע המחוג הארוך בסוף האימון?</div>
+        <div class="choice" data-correct="six" data-strict data-msgs='{"twelve":"בשעה שלמה המחוג הארוך עושה סיבוב שלם. מאיפה הוא התחיל?","six":"נכון! בשעה הוא עושה סיבוב שלם וחוזר לאותו מקום. רק הקצר התקדם.","seven":"קפיצה ממספר למספר היא רק 5 דקות. כאן עברו 60 דקות."}'>
+          <button class="btn" type="button" data-v="twelve">על 12</button><button class="btn" type="button" data-v="six">שוב על 6</button><button class="btn" type="button" data-v="seven">על 7</button></div></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special violet">
+      <span class="tag violet">🧠 המחוג הארוך נפל!</span>
+      <div class="q"><span class="num">8</span><p>אוי, נשאר רק המחוג הקצר! לפי המקום המדויק שלו, אפשר לגלות את השעה. מה השעה?</p></div>
+      <div class="cw"><span class="clk" data-t="3:30" data-only="h"></span><div class="cwc"><b class="l">א.</b>
+        <div class="choice" data-correct="b" data-strict data-msgs='{"a":"בשלוש בדיוק המחוג הקצר מצביע ישר על 3. האם הוא שם?","b":"נכון! הוא בדיוק באמצע בין 3 ל־4, אז עברה חצי שעה.","c":"הוא עוד לא הגיע ל־4. איזה מספר הוא כבר עבר?"}'>
+          <button class="btn" type="button" data-v="a"><span class="eq">3:00</span></button><button class="btn" type="button" data-v="b"><span class="eq">3:30</span></button><button class="btn" type="button" data-v="c"><span class="eq">4:30</span></button></div></div></div>
+      <div class="cw"><span class="clk" data-t="8:15" data-only="h"></span><div class="cwc"><b class="l">ב.</b>
+        <div class="choice" data-correct="a" data-strict data-msgs='{"a":"נכון! הוא רק קצת אחרי 8, אז עבר בערך רבע שעה.","b":"ברבע לתשע הוא היה כמעט על 9. האם הוא קרוב ל־9 או ל־8?","c":"הוא קצת אחרי 8, לא קצת לפני 8. אז השעה 8 כבר עברה."}'>
+          <button class="btn" type="button" data-v="c"><span class="eq">7:45</span></button><button class="btn" type="button" data-v="b"><span class="eq">8:45</span></button><button class="btn" type="button" data-v="a"><span class="eq">8:15</span></button></div></div></div>
+      <div class="cw"><span class="clk" data-t="12:45" data-only="h"></span><div class="cwc"><b class="l">ג.</b>
+        <div class="choice" data-correct="c" data-strict data-msgs='{"a":"הוא עוד לא הגיע ל־1. איזה מספר הוא כבר עבר?","b":"ב־12 ורבע הוא היה קרוב ל־12. האם הוא קרוב ל־12 או ל־1?","c":"נכון! הוא עבר את 12 וכמעט הגיע ל־1: רבע לאחת."}'>
+          <button class="btn" type="button" data-v="a"><span class="eq">1:45</span></button><button class="btn" type="button" data-v="c"><span class="eq">12:45</span></button><button class="btn" type="button" data-v="b"><span class="eq">12:15</span></button></div></div></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <button class="btn next" type="button" data-go="3">לעמוד 3 ←</button>
+  </section>
+
+  <!-- ================= 3 ================= -->
+  <section class="page" data-page="3" hidden>
+    <div class="rule">⭐ <b>סדר הפעולות:</b> 1️⃣ קודם <b>סוגריים</b>. 2️⃣ אחר כך <b>כפל וחילוק</b>. 3️⃣ בסוף <b>חיבור וחיסור</b>. פעולות מאותו סוג פותרים לפי הסדר, משמאל לימין.</div>
+
+    <div class="ex special sky">
+      <span class="tag sky">👆 מה פותרים קודם?</span>
+      <div class="q"><span class="num">9</span><p>לחצי על הפעולה שפותרים <b>קודם</b>, כתבי את התוצאה שלה ולחצי Enter. המשיכי עד שנשאר מספר אחד.</p></div>
+      <div class="grid2">
+        <div class="steps" data-ex="40-12/3" data-l="א"></div>
+        <div class="steps" data-ex="18+20/5" data-l="ב"></div>
+        <div class="steps" data-ex="50-6*7" data-l="ג"></div>
+        <div class="steps" data-ex="12+28/4-5" data-l="ד"></div>
+        <div class="steps" data-ex="27/3*2" data-l="ה"></div>
+        <div class="steps" data-ex="45-5*(2+6)" data-l="ו"></div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special pink">
+      <span class="tag pink">🕵️ צדק או טעה?</span>
+      <div class="q"><span class="num">10</span><p>בדקי את התרגילים של נועם. אם הוא טעה, כתבי את התשובה הנכונה.</p></div>
+      <div class="chk"><span class="let">א</span><span class="eq">24 − 12 : 4 = 3</span>
+        <div class="choice" data-correct="bad" data-reveal="fx1" data-strict data-msgs='{"ok":"בדקי: מה פותרים קודם, את החיסור או את החילוק?","bad":"נכון! נועם חיסר קודם, אבל החילוק בא לפני החיסור."}'>
+          <button class="btn" type="button" data-v="ok">✔️ צדק</button><button class="btn" type="button" data-v="bad">❌ טעה</button></div>
+        <span class="row" id="fx1" hidden>התשובה הנכונה: <span class="eq"><input class="n" id="n1" data-a="21" data-trap="3" data-trapmsg="3 זו התשובה של נועם. קודם מחלקים 12 ב־4, ואת מה שיצא מורידים מ־24." data-hint="קודם 12 : 4, ואז מורידים מ־24."></span></span></div>
+      <div class="chk"><span class="let">ב</span><span class="eq">35 − 5 × 3 = 20</span>
+        <div class="choice" data-correct="ok" data-strict data-msgs='{"ok":"נכון! קודם ⁦5 × 3⁩, ואז מורידים מ־35.","bad":"בדקי שוב: קודם הכפל ⁦5 × 3⁩. כמה נשאר מ־35?"}'>
+          <button class="btn" type="button" data-v="ok">✔️ צדק</button><button class="btn" type="button" data-v="bad">❌ טעה</button></div></div>
+      <div class="chk"><span class="let">ג</span><span class="eq">8 + 16 : 8 = 3</span>
+        <div class="choice" data-correct="bad" data-reveal="fx3" data-strict data-msgs='{"ok":"בדקי: מה פותרים קודם, את החיבור או את החילוק?","bad":"נכון! נועם חיבר קודם, אבל החילוק בא לפני החיבור."}'>
+          <button class="btn" type="button" data-v="ok">✔️ צדק</button><button class="btn" type="button" data-v="bad">❌ טעה</button></div>
+        <span class="row" id="fx3" hidden>התשובה הנכונה: <span class="eq"><input class="n" id="n3" data-a="10" data-trap="3" data-trapmsg="3 זו התשובה של נועם. קודם מחלקים 16 ב־8, ואז מחברים את 8." data-hint="קודם 16 : 8, ואז מוסיפים 8."></span></span></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special violet">
+      <span class="tag violet">🧩 אותם מספרים, תוצאה אחרת</span>
+      <div class="q"><span class="num">11</span><p>פתרי את שני התרגילים, ושימי לב מה הסוגריים משנים. אחר כך השלימי סימנים.</p></div>
+      <div class="grid2">
+        <div class="row"><span class="let">א</span><span class="eq">30 − 18 : 3 = <input class="n" id="s1" data-a="24" data-trap="4" data-trapmsg="פתרת כאילו יש סוגריים סביב החיסור. אבל אין, אז החילוק קודם." data-hint="קודם 18 : 3, ואז מורידים מ־30."></span></div>
+        <div class="row"><span class="let">ב</span><span class="eq">(30 − 18) : 3 = <input class="n" id="s2" data-a="4" data-trap="24" data-trapmsg="הפעם יש סוגריים! קודם פותרים את מה שבתוכם." data-hint="קודם 30 − 18, ואת מה שיצא מחלקים ב־3."></span></div>
+      </div>
+      <div class="hint">👇 לחצי על העיגולים, בחרי סימנים <span class="sym">+ − × :</span> ולחצי ״בדיקה״.</div>
+      <div class="bx" data-target="16" data-ops="+-*/"><span class="let">ג</span><span class="eq"><span class="bf">20</span><button class="op opk" type="button">?</button><span class="bf">8</span><button class="op opk" type="button">?</button><span class="bf">2</span> = 16</span></div>
+      <div class="bx" data-target="4" data-ops="+-*/"><span class="let">ד</span><span class="eq"><span class="bf">20</span><button class="op opk" type="button">?</button><span class="bf">8</span><button class="op opk" type="button">?</button><span class="bf">2</span> = 4</span></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <button class="btn next" type="button" data-go="4">לעמוד 4 ←</button>
+  </section>
+
+  <!-- ================= 4 ================= -->
+  <section class="page" data-page="4" hidden>
+    <div class="rule">➖ מתחילים מה<b>יחידות</b>. אם למעלה אין מספיק, <b>פורטים עשרת אחת</b> ל־10 יחידות. ואז בעשרות נשארת <b>עשרת אחת פחות</b>!</div>
+
+    <div class="ex special sky">
+      <span class="tag sky">✂️ פורטים ומחסרים</span>
+      <div class="q"><span class="num">12</span><p>צריך לפרוט? לחצי על <b>ספרת העשרות</b> העליונה, והיא תיתן 10 ליחידות. כתבי את התוצאה ולחצי ״בדיקה״. <b>זהירות:</b> לא בכל תרגיל צריך לפרוט!</p></div>
+      <div class="vgrid">
+        <div class="vsub" data-a="83" data-b="46" data-l="א"></div>
+        <div class="vsub" data-a="71" data-b="38" data-l="ב"></div>
+        <div class="vsub" data-a="78" data-b="35" data-l="ג"></div>
+        <div class="vsub" data-a="62" data-b="28" data-l="ד"></div>
+        <div class="vsub" data-a="95" data-b="47" data-l="ה"></div>
+        <div class="vsub" data-a="364" data-b="127" data-l="ו"></div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special pink">
+      <span class="tag pink">🔍 איפה הטעות?</span>
+      <div class="q"><span class="num">13</span><p>בשני התרגילים יש טעות. מצאי מה קרה, וכתבי את התשובה הנכונה.</p></div>
+      <div class="cw"><span class="vs" data-a="74" data-b="38" data-r="44"></span><div class="cwc"><b class="l">א.</b>
+        <div class="choice" data-correct="rev" data-strict data-msgs='{"rev":"נכון! ביחידות חישבו ⁦8 − 4⁩, מלמטה למעלה. אבל צריך ⁦4 − 8⁩, ואין מספיק, אז פורטים.","ten":"בדקי את היחידות: 4 פחות 8. האם אפשר בלי לפרוט?","add":"אם היו מחברים, היה יוצא יותר מ־74."}'>
+          <button class="btn" type="button" data-v="ten">שכחו שהעשרות קטנו ב־1</button><button class="btn" type="button" data-v="rev">חיסרו את היחידות הפוך</button><button class="btn" type="button" data-v="add">חיברו במקום לחסר</button></div>
+        <div class="row">התשובה הנכונה: <span class="eq"><input class="n" id="w1" data-a="36" data-trap="46" data-trapmsg="היחידות נכונות! אבל פרטת עשרת, אז כמה עשרות נשארו למעלה?" data-hint="אחרי הפריטה: 14 יחידות למעלה, ועשרת אחת פחות."></span></div></div></div>
+      <div class="cw"><span class="vs" data-a="90" data-b="36" data-r="64"></span><div class="cwc"><b class="l">ב.</b>
+        <div class="choice" data-correct="ten" data-strict data-msgs='{"rev":"ביחידות יצא 4, וזה נכון: ⁦10 − 6⁩. בדקי את העשרות.","ten":"נכון! פרטו עשרת אחת, אבל המשיכו לחשב עם 9 עשרות.","add":"אם היו מחברים, היה יוצא יותר מ־90."}'>
+          <button class="btn" type="button" data-v="rev">חיסרו את היחידות הפוך</button><button class="btn" type="button" data-v="add">חיברו במקום לחסר</button><button class="btn" type="button" data-v="ten">שכחו שהעשרות קטנו ב־1</button></div>
+        <div class="row">התשובה הנכונה: <span class="eq"><input class="n" id="w2" data-a="54" data-trap="64" data-trapmsg="זו אותה טעות. נתנו עשרת אחת ליחידות, אז כמה עשרות נשארו?" data-hint="נשארו 8 עשרות למעלה. עכשיו מורידים 3."></span></div></div></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special yellow">
+      <span class="tag yellow">🛡️ בודקות את עצמנו</span>
+      <div class="q"><span class="num">14</span><p>טריק של אלופות: אחרי חיסור, <b>מחברים</b> את התשובה למספר שהורדנו. אם חזרנו למספר הראשון, צדקנו!</p></div>
+      <div class="part"><div class="row"><b class="l">א.</b> נועה פתרה: <span class="eq">52 − 17 = 35</span></div>
+        <div class="row">בדיקה: <span class="eq">35 + 17 = <input class="n" id="t1" data-a="52" data-trap="42" data-trapmsg="5 ועוד 7 זה יותר מ־10. אל תשכחי את העשרת שנוספה." data-hint="5 + 7, ואז 30 + 10."></span></div>
+        <div class="choice" data-correct="y" data-strict data-msgs='{"y":"נכון! חזרנו ל־52, אז התשובה של נועה נכונה.","n":"השווי את תוצאת הבדיקה למספר הראשון בתרגיל."}'><button class="btn" type="button" data-v="y">✔️ נועה צדקה</button><button class="btn" type="button" data-v="n">❌ נועה טעתה</button></div></div>
+      <div class="part"><div class="row"><b class="l">ב.</b> נועם פתר: <span class="eq">61 − 24 = 47</span></div>
+        <div class="row">בדיקה: <span class="eq">47 + 24 = <input class="n" id="t2" data-a="71" data-trap="61" data-trapmsg="7 ועוד 4 זה יותר מ־10. אל תשכחי את העשרת שנוספה." data-hint="7 + 4, ואז 40 + 20."></span></div>
+        <div class="choice" data-correct="n" data-strict data-msgs='{"n":"נכון! לא חזרנו ל־61, אז יש טעות. נועם שכח שהעשרות קטנו ב־1.","y":"השווי את תוצאת הבדיקה למספר הראשון בתרגיל."}'><button class="btn" type="button" data-v="y">✔️ נועם צדק</button><button class="btn" type="button" data-v="n">❌ נועם טעה</button></div></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <button class="btn next" type="button" data-go="5">לעמוד 5 ←</button>
+  </section>
+
+  <!-- ================= 5 ================= -->
+  <section class="page" data-page="5" hidden>
+    <div class="rule">📖 לפני שמחשבים, שואלים: <b>מה יודעים? מה שואלים?</b> אחרי שמחשבים, חוזרים לסיפור ושואלים: <b>זה הגיוני?</b></div>
+
+    <div class="ex special green">
+      <span class="tag green">💭 איזה תרגיל מתאים?</span>
+      <div class="q"><span class="num">15</span><p>לא צריך לפתור! בחרי את התרגיל שמתאים לסיפור.</p></div>
+      <div class="part"><div><b class="l">א.</b> 🤸 24 ילדות באקרובטיקה התחלקו ל־4 קבוצות שוות. כמה ילדות בכל קבוצה?</div>
+        <div class="choice" data-correct="d" data-strict data-msgs='{"m":"בכפל יוצא הרבה יותר מ־24 ילדות. אבל יש רק 24!","s":"אף ילדה לא הלכה הביתה. הן רק התחלקו לקבוצות שוות.","d":"נכון! מחלקים לקבוצות שוות, אז מחלקים."}'>
+          <button class="btn" type="button" data-v="m"><span class="eq">24 × 4</span></button><button class="btn" type="button" data-v="s"><span class="eq">24 − 4</span></button><button class="btn" type="button" data-v="d"><span class="eq">24 : 4</span></button></div></div>
+      <div class="part"><div><b class="l">ב.</b> 💧 אמא קנתה 6 בקבוקי מים. כל בקבוק עולה 5 ₪. כמה שילמה?</div>
+        <div class="choice" data-correct="m" data-strict data-msgs='{"m":"נכון! 6 פעמים 5 שקלים.","p":"6 הם בקבוקים ו־5 הם שקלים. על כל בקבוק משלמים 5 ₪.","s":"כמה עולים כל הבקבוקים יחד? זה יותר מבקבוק אחד."}'>
+          <button class="btn" type="button" data-v="p"><span class="eq">6 + 5</span></button><button class="btn" type="button" data-v="m"><span class="eq">6 × 5</span></button><button class="btn" type="button" data-v="s"><span class="eq">6 − 5</span></button></div></div>
+      <div class="part"><div><b class="l">ג.</b> 🍪 יש 35 עוגיות. בכל צלחת שמים 5. כמה צלחות צריך?</div>
+        <div class="choice" data-correct="d" data-strict data-msgs='{"d":"נכון! בודקים כמה פעמים 5 נכנס ב־35.","s":"אם מורידים 5 רק פעם אחת, מילאנו רק צלחת אחת.","m":"בכפל יוצא מספר ענק של צלחות. זה הגיוני ל־35 עוגיות?"}'>
+          <button class="btn" type="button" data-v="d"><span class="eq">35 : 5</span></button><button class="btn" type="button" data-v="s"><span class="eq">35 − 5</span></button><button class="btn" type="button" data-v="m"><span class="eq">35 × 5</span></button></div></div>
+      <div class="part"><div><b class="l">ד.</b> 🏊 מאיה שחתה 18 בריכות. נועה שחתה 7 בריכות <b>פחות</b> ממנה. כמה בריכות שחתה נועה?</div>
+        <div class="choice" data-correct="s" data-strict data-msgs='{"p":"נועה שחתה פחות ממאיה. בחיבור יוצא יותר.","s":"נכון! פחות ממאיה, אז מורידים 7.","d":"לא חילקו את הבריכות לקבוצות שוות. נועה שחתה 7 פחות."}'>
+          <button class="btn" type="button" data-v="p"><span class="eq">18 + 7</span></button><button class="btn" type="button" data-v="d"><span class="eq">18 : 7</span></button><button class="btn" type="button" data-v="s"><span class="eq">18 − 7</span></button></div></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special pink">
+      <span class="tag pink">🧁 מחלקים את כולם</span>
+      <div class="q"><span class="num">16</span><p>בחוג הבישול אפו <b>30 מאפינס</b>. רוצים לסדר את <b>כולם</b> בקופסאות, ובכל קופסה <b>אותו מספר</b> של מאפינס.</p></div>
+      <div class="part"><div><b class="l">א.</b> האם אפשר לשים 4 מאפינס בכל קופסה?</div>
+        <div class="choice" data-correct="n" data-strict data-msgs='{"y":"ספרי בקפיצות של 4: האם מגיעים בדיוק ל־30?","n":"נכון! בקפיצות של 4 מגיעים ל־28 ואז ל־32. ל־30 לא מגיעים בדיוק."}'><button class="btn" type="button" data-v="y">כן</button><button class="btn" type="button" data-v="n">לא</button></div></div>
+      <div class="part"><div><b class="l">ב.</b> מצאי <b>שתי</b> דרכים שונות לסדר את כל 30 המאפינס.</div>
+        <div class="grp" data-total="30"></div><div class="grp" data-total="30"></div></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special violet">
+      <span class="tag violet">🛍️ בחנות של החוג</span>
+      <div class="q"><span class="num">17</span><p>הנה המחירון. קראי כל סעיף פעמיים לפני שאת מחשבת.</p></div>
+      <div class="tw"><table class="dt"><tr><th>מוצר</th><th>מחיר</th></tr><tr><td>⭐ חבילת מדבקות</td><td>6 ₪</td></tr><tr><td>📿 צמיד</td><td>9 ₪</td></tr><tr><td>✏️ קלמר</td><td>14 ₪</td></tr><tr><td>🏐 כדור</td><td>27 ₪</td></tr></table></div>
+      <div class="part"><div><b class="l">א.</b> למאיה יש 50 ₪. היא קונה 4 צמידים. כמה כסף יישאר לה?</div>
+        <div class="row">כמה עולים 4 צמידים? <span class="eq"><input class="n" id="p1" data-a="36" data-trap="13" data-trapmsg="חיברת 4 ו־9. אבל על כל אחד מ־4 הצמידים משלמים 9 ₪." data-hint="4 פעמים 9."></span> ₪</div>
+        <div class="row">כמה יישאר? <span class="eq"><input class="n" id="p2" data-a="14" data-trap="41" data-trapmsg="הורדת מחיר של צמיד אחד. אבל מאיה קנתה 4." data-hint="מ־50 מורידים את המחיר של כל הצמידים."></span> ₪</div></div>
+      <div class="part"><div><b class="l">ב.</b> לנועה יש 40 ₪. מה המספר <b>הגדול ביותר</b> של חבילות מדבקות שהיא יכולה לקנות?</div>
+        <div class="row"><span class="eq"><input class="n" id="p3" data-a="6" data-hint="ספרי בקפיצות של 6, ועצרי לפני שעוברים את 40."></span> חבילות</div>
+        <div class="row">כמה הן עולות? <span class="eq"><input class="n" id="p4" data-a="36" data-hint="מספר החבילות כפול 6."></span> ₪ &nbsp; כמה יישאר לה? <span class="eq"><input class="n" id="p5" data-a="4" data-hint="מ־40 מורידים את מה ששילמה."></span> ₪</div></div>
+      <div class="part"><div><b class="l">ג.</b> 🏔️ לאמא יש 45 ₪. היא קונה כדור אחד, ובכל הכסף שנשאר קונה חבילות מדבקות. כמה חבילות היא תקנה?</div>
+        <div class="row"><span class="eq"><input class="n" id="p6" data-a="3" data-trap="18" data-trapmsg="18 זה הכסף שנשאר אחרי הכדור. כמה חבילות של 6 ₪ קונים בו?" data-hint="קודם מורידים את מחיר הכדור. אחר כך בודקים כמה פעמים 6 נכנס במה שנשאר."></span> חבילות</div></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <button class="btn next" type="button" data-go="6">לעמוד 6 ←</button>
+  </section>
+
+  <!-- ================= 6 ================= -->
+  <section class="page" data-page="6" hidden>
+    <div class="ex special sky">
+      <span class="tag sky">❓ המספר החסר</span>
+      <div class="q"><span class="num">18</span><p>השלימי את המספר החסר. ואז <b>בדקי</b>: שימי אותו בחזרה בתרגיל. יוצא נכון?</p></div>
+      <div class="grid2">
+        <div class="row"><span class="let">א</span><span class="eq"><input class="n" id="q1" data-a="620" data-x="?-310=310"> − 310 = 310</span></div>
+        <div class="row"><span class="let">ב</span><span class="eq"><input class="n" id="q2" data-a="476" data-x="?-124=352"> − 124 = 352</span></div>
+        <div class="row"><span class="let">ג</span><span class="eq">587 − <input class="n" id="q3" data-a="344" data-x="587-?=243"> = 243</span></div>
+        <div class="row"><span class="let">ד</span><span class="eq">456 + <input class="n" id="q4" data-a="333" data-x="456+?=789"> = 789</span></div>
+        <div class="row"><span class="let">ה</span><span class="eq"><input class="n" id="q5" data-a="42" data-trap="13" data-trapmsg="חיברת 6 ו־7. אבל איזה מספר מחלקים ב־6 ומקבלים 7?" data-hint="יש 6 קבוצות, ובכל קבוצה 7. כמה יש בסך הכול?"> : 6 = 7</span></div>
+        <div class="row"><span class="let">ו</span><span class="eq">8 = <input class="n" id="q6" data-a="32" data-trap="2" data-trapmsg="חילקת 8 ב־4. אבל 8 הוא מה שיוצא אחרי החילוק." data-hint="יש 4 קבוצות, ובכל קבוצה 8. כמה יש בסך הכול?"> : 4</span></div>
+      </div>
+      <div class="part"><div>🤔 בתרגיל <span class="eq">⬜ − 200 = 200</span> נועם כתב בתיבה 0. מה דעתך?</div>
+        <div class="choice" data-correct="n" data-strict data-msgs='{"y":"שימי את 0 בתיבה: יש לי 0 מדבקות ואני נותנת 200. יישארו לי 200?","n":"נכון! אם נותנים 200 ונשארים 200, בהתחלה היה יותר, לא 0."}'><button class="btn" type="button" data-v="y">✔️ צדק, כי ⁦200 − 200 = 0⁩</button><button class="btn" type="button" data-v="n">❌ טעה, בהתחלה היה יותר מ־200</button></div></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special yellow">
+      <span class="tag yellow">🔢 ספרה או ערך?</span>
+      <div class="q"><span class="num">19</span><p><b>ספרה</b> היא סימן אחד: 0 עד 9. ה<b>ערך</b> של הספרה הוא כמה היא שווה במקום שלה. למשל, ב־52 ספרת העשרות היא 5, והערך שלה 50.</p></div>
+      <div class="tw"><table class="dt"><tr><th>המספר</th><th>ספרת העשרות</th><th>הערך שלה</th></tr>
+        <tr><td>483</td><td><input class="n" id="d1" data-a="8" data-trap="80" data-trapmsg="80 זה הערך. ספרה היא סימן אחד בלבד." data-hint="הסתכלי על הסימן האמצעי במספר."></td><td><input class="n" id="d2" data-a="80" data-trap="8" data-trapmsg="8 זו הספרה. כמה שוות 8 עשרות?" data-hint="כמה זה 8 עשרות?"></td></tr>
+        <tr><td>627</td><td><input class="n" id="d3" data-a="2" data-trap="20" data-trapmsg="20 זה הערך. ספרה היא סימן אחד בלבד." data-hint="הסתכלי על הסימן האמצעי במספר."></td><td><input class="n" id="d4" data-a="20" data-trap="2" data-trapmsg="2 זו הספרה. כמה שוות 2 עשרות?" data-hint="כמה זה 2 עשרות?"></td></tr></table></div>
+      <div class="part"><div class="row"><b class="l">ב.</b> ספרת המאות של 942 היא <span class="eq"><input class="n" id="d5" data-a="9" data-trap="900" data-trapmsg="900 זה הערך. שאלו על הספרה, וזה סימן אחד." data-hint="הסימן השמאלי ביותר."></span> והערך שלה <span class="eq"><input class="n" id="d6" data-a="900" data-trap="9" data-trapmsg="9 זו הספרה. כמה שוות 9 מאות?" data-hint="כמה זה 9 מאות?"></span></div></div>
+      <div class="part"><div class="row"><b class="l">ג.</b> 🕵️ מי אני? ספרת העשרות שלי 3. הערך של ספרת המאות שלי 500. ספרת היחידות שלי גדולה ב־4 מספרת העשרות. <span class="eq"><input class="n" id="d7" data-a="537" data-hint="כתבי משמאל לימין: ספרת המאות, ספרת העשרות, ספרת היחידות."></span></div></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special pink">
+      <span class="tag pink">🔺 מי קהה־זווית?</span>
+      <div class="q"><span class="num">20</span><p>ל<b>משולש</b> יש בדיוק 3 צלעות ו־3 קודקודים. במשולש <b>קהה־זווית</b> יש זווית אחת רחבה מפינה של דף. סמני את <b>כל</b> המשולשים קהי־הזווית ולחצי ״בדיקה״.</p></div>
+      <div class="multi shapes" data-correct="a,e" data-msgs='{"ok":"נכון! לשניהם 3 צלעות וזווית אחת רחבה.","miss":"יפה! אבל יש עוד משולש עם זווית רחבה. חפשי גם במשולש שעומד אחרת.","none":"סמני את המשולשים המתאימים ואז לחצי ״בדיקה״.","b":"בצורה הזאת יש זוויות קהות, אבל ספרי את הצלעות. זה משולש?","c":"יש כאן פינה בדיוק כמו פינה של דף. איך קוראים לזווית כזאת?","d":"בדקי את כל שלוש הזוויות: האם אחת מהן רחבה מפינה של דף?"}'>
+        <button class="btn" type="button" data-v="b" aria-label="צורה 1"><svg viewBox="0 0 100 80"><polygon points="28,10 72,10 94,40 72,70 28,70 6,40"/></svg></button>
+        <button class="btn" type="button" data-v="a" aria-label="צורה 2"><svg viewBox="0 0 100 80"><polygon points="5,20 60,62 95,62"/></svg></button>
+        <button class="btn" type="button" data-v="c" aria-label="צורה 3"><svg viewBox="0 0 100 80"><polygon points="20,10 20,70 85,70"/></svg></button>
+        <button class="btn" type="button" data-v="d" aria-label="צורה 4"><svg viewBox="0 0 100 80"><polygon points="50,8 14,70 86,70"/></svg></button>
+        <button class="btn" type="button" data-v="e" aria-label="צורה 5"><svg viewBox="0 0 100 80"><polygon points="30,6 46,40 30,74"/></svg></button>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special green">
+      <span class="tag green">📍 מציירות על לוח נקודות</span>
+      <div class="q"><span class="num">21</span><p>הצלע הכחולה כבר מצוירת. לחצי על נקודה אחת כדי להשלים <b>משולש</b> מהסוג המבוקש. בסעיף ד מתחילים מלוח ריק.</p></div>
+      <div class="clks big">
+        <div class="geo" data-seg="0,4,2,4" data-type="o" data-l="א">משולש <b>קהה־זווית</b></div>
+        <div class="geo" data-seg="1,1,1,3" data-type="r" data-l="ב">משולש <b>ישר־זווית</b></div>
+        <div class="geo" data-seg="0,4,4,4" data-type="a" data-l="ג">משולש <b>חד־זווית</b></div>
+        <div class="geo" data-type="o" data-l="ד">🏔️ משולש <b>קהה־זווית</b> משלך</div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="finale" id="finale" hidden>🏆 כל הכבוד מאיה! סיימת את כל ששת העמודים. עכשיו את מוכנה למבחן! 🏆</div>
+  </section>
+  </main>
+
+  <div class="foot"><button class="btn" type="button" id="reset">התחלה מחדש</button></div>
+</div>
+
+
+<dialog class="dlg" id="dlg" aria-labelledby="dlgt">
+  <div class="dh"><h2 id="dlgt"></h2><button class="btn" type="button" id="dlgread">🔊 הקשיבי להסבר</button><button class="btn x" type="button" id="dlgx" aria-label="סגירה">✕</button></div>
+  <div class="db" id="dlgb"></div>
+</dialog>
+
+<script>
+(function(){
+  var KEY = 'tirgul-maya-lifney-mivchan-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { saved = {}; }
+  saved.v = saved.v || {}; saved.s = saved.s || {};
+  function persist(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){} }
+
+  var GOOD = ['כל הכבוד!','מצוין!','בדיוק!','יופי של חשיבה!','נכון מאוד!','את אלופה!','וואו, נכון!','איזה יופי!','מושלם!'];
+  var BAD  = ['כמעט! בדקי שוב.','לא בדיוק. נסי שוב, את יכולה!','הממ... כדאי לבדוק עוד פעם.','עוד ניסיון קטן!'];
+  var SAY_GOOD = ['כל הכבוד!','מצוין!','יופי!','בדיוק!','נכון מאוד!','איזו חשיבה!','את אלופה!','וואו!','מושלם!','נהדר!'];
+  var SAY_BAD = ['אופס, נסי שוב','כמעט!','עוד ניסיון קטן','לא נורא, נסי שוב'];
+  var SAY_HINT = ['יש לי רמז בשבילך','בואי נבדוק יחד','קראי את הרמז שלי'];
+  var STREAK = {3:'שלוש תשובות נכונות ברצף!', 6:'שש ברצף! את מדהימה!', 10:'עשר ברצף! וואו!', 15:'חמש עשרה ברצף! איזו אלופה!', 20:'עשרים ברצף! אין עלייך!', 30:'שלושים ברצף! זה שיא!'};
+  function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function clean(v){ return String(v).replace(/[^\d]/g,''); }
+  /* one answer = one check: pressing Enter and the 'change' event that follows on blur must not check (and speak) twice */
+  function once(el, key){ var now = Date.now(); if(el._ck === key && now - (el._ct || 0) < 1500) return false; el._ck = key; el._ct = now; return true; }
+  function L(s){ return '⁦' + s + '⁩'; }
+
+  /* ---------- sounds ---------- */
+  var snd = { on:true, ctx:null };
+  try { snd.on = localStorage.getItem(KEY+'-snd') !== 'off'; } catch(e){}
+  function ac(){
+    try {
+      if(!snd.ctx){ var C = window.AudioContext || window.webkitAudioContext; if(!C) return null; snd.ctx = new C(); }
+      if(snd.ctx.state === 'suspended') snd.ctx.resume();
+      return snd.ctx;
+    } catch(e){ return null; }
+  }
+  function tone(f, t0, dur, type, vol, f2){
+    var c = ac(); if(!c) return;
+    var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + t0;
+    o.type = type || 'triangle'; o.frequency.setValueAtTime(f, t); if(f2) o.frequency.linearRampToValueAtTime(f2, t+dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.16, t+0.02); g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+0.05);
+  }
+  var GOODS = [
+    function(){ [523,659,784,1047].forEach(function(f,i){ tone(f, i*0.08, 0.25, 'triangle', 0.16); }); },
+    function(){ [1319,1568,1760,2093,2637].forEach(function(f,i){ tone(f, i*0.05, 0.2, 'sine', 0.09); }); },
+    function(){ [1047,1319,1568].forEach(function(f){ tone(f,0,0.9,'sine',0.08); tone(f*2,0,0.35,'sine',0.02); }); },
+    function(){ tone(988,0,0.09,'square',0.05); tone(1319,0.09,0.4,'square',0.05); },
+    function(){ [659,784,988,1319].forEach(function(f,i){ tone(f, i*0.09, 0.14, 'triangle', 0.15); }); tone(1319,0.38,0.45,'sine',0.06); },
+    function(){ tone(523,0,0.12,'triangle',0.14); tone(784,0.12,0.12,'triangle',0.14); tone(659,0.24,0.12,'triangle',0.14); tone(1047,0.36,0.4,'triangle',0.15); },
+    function(){ tone(600,0,0.25,'sine',0.12,1200); tone(1200,0.22,0.3,'triangle',0.08); }
+  ];
+  var BADS = [
+    function(){ tone(392,0,0.3,'sine',0.15,370); tone(330,0.32,0.55,'sine',0.15,277); },
+    function(){ tone(523,0,0.16,'triangle',0.13); tone(392,0.19,0.42,'triangle',0.13); },
+    function(){ tone(320,0,0.5,'sine',0.15,160); },
+    function(){ tone(440,0,0.16,'sine',0.11,415); tone(440,0.2,0.16,'sine',0.11,415); tone(349,0.42,0.5,'sine',0.13,330); },
+    function(){ tone(196,0,0.14,'square',0.035); tone(185,0.17,0.35,'square',0.035); }
+  ];
+  var FANFARES = [
+    function(){ [523,659,784,659,784,1047].forEach(function(f,i){ var d = i===5?0.7:0.16; tone(f, i*0.12, d, 'square', 0.06); tone(f/2, i*0.12, d, 'triangle', 0.09); }); },
+    function(){ tone(784,0,0.12,'square',0.06); tone(784,0.14,0.12,'square',0.06); [1047,1319,1568].forEach(function(f){ tone(f,0.3,0.9,'triangle',0.08); }); tone(523,0.3,0.9,'triangle',0.08); },
+    function(){ [392,523,659,784,1047,1319].forEach(function(f,i){ tone(f, i*0.07, 0.3, 'triangle', 0.12); }); [1047,1319,1568,2093].forEach(function(f){ tone(f,0.5,0.8,'sine',0.05); }); }
+  ];
+  var last = {};
+  function playFrom(list, k){ if(!snd.on) return; var i; do { i = Math.floor(Math.random()*list.length); } while(list.length>1 && i===last[k]); last[k]=i; list[i](); }
+  function playGood(){ playFrom(GOODS,'g'); }
+  function playBad(){ playFrom(BADS,'b'); }
+  function playFanfare(){ playFrom(FANFARES,'f'); }
+  function playStreak(){ if(!snd.on) return; [523,587,659,698,784,880,988,1047].forEach(function(f,i){ tone(f, i*0.06, 0.16, 'triangle', 0.12); }); [1047,1319,1568].forEach(function(f){ tone(f,0.5,0.8,'sine',0.07); }); }
+  function playKey(){ if(!snd.on) return; tone(900,0,0.04,'square',0.025); }
+  function playDead(){ if(!snd.on) return; tone(160,0,0.12,'square',0.04); }
+  function playMagic(){ if(!snd.on) return; [880,1175,1568,2093].forEach(function(f,i){ tone(f, i*0.06, 0.25, 'sine', 0.07); }); }
+
+  /* voice: ONLY a female Hebrew voice (Hila in Edge, Carmit on Apple). None -> sounds only. */
+  var FEM = /hila|הילה|carmit|כרמית|female|woman|נקבה|אישה/i;
+  var voices = [], voice = null, vPref = null;
+  try { vPref = localStorage.getItem(KEY+'-voice'); } catch(e){}
+  var vsel = document.getElementById('vsel'), vnote = document.getElementById('vnote');
+  function vName(v){ return /hila|הילה/i.test(v.name) ? '🗣️ הילה' : /carmit|כרמית/i.test(v.name) ? '🗣️ כרמית' : '🗣️ ' + v.name.replace(/Microsoft |Google | - .*|\(.*\)/g,'').trim(); }
+  function loadVoice(){
+    try { voices = speechSynthesis.getVoices().filter(function(v){ return /^(he|iw)/i.test(v.lang) && FEM.test(v.name); }); } catch(e){ voices = []; }
+    voice = voices.filter(function(v){ return v.name===vPref; })[0] || voices.filter(function(v){ return /natural|online/i.test(v.name); })[0] || voices[0] || null;
+    vsel.innerHTML = voices.map(function(v,i){ return '<option value="'+i+'"'+(v===voice?' selected':'')+'>'+vName(v)+'</option>'; }).join('');
+    vsel.hidden = voices.length < 2;
+    vnote.hidden = !!voice;
+  }
+  vsel.addEventListener('change', function(){ voice = voices[+vsel.value] || voice; try { localStorage.setItem(KEY+'-voice', voice.name); } catch(e){} speak('שלום! אני אעודד אותך'); });
+  try { if('speechSynthesis' in window){ loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; setTimeout(loadVoice, 1500); } else { vnote.hidden = false; } } catch(e){}
+  function speak(text){
+    if(!snd.on || !voice) return;
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.voice = voice; u.lang = voice.lang; u.pitch = 1.05; u.rate = 1;
+      setTimeout(function(){ try { speechSynthesis.speak(u); } catch(e){} }, 250);
+    } catch(e){}
+  }
+  var sb = document.getElementById('snd');
+  function sndLabel(){ sb.textContent = snd.on ? '🔊 צלילים' : '🔇 בלי צלילים'; sb.setAttribute('aria-pressed', snd.on?'true':'false'); }
+  sb.addEventListener('click', function(){ snd.on = !snd.on; try { localStorage.setItem(KEY+'-snd', snd.on?'on':'off'); } catch(e){} sndLabel(); if(snd.on){ playGood(); speak('הצלילים פועלים'); } else { try { speechSynthesis.cancel(); } catch(e){} } });
+  sndLabel();
+
+  /* ---------- mistake diagnosis: says what she did, never the answer ---------- */
+  var SYM = {'+':'+','-':'−','*':'×','/':':'};
+  var DO = {'+':'להוסיף','-':'להוריד'};
+  var PLACE = ['מאות','עשרות','יחידות'];
+  var PAT = { 'add-not-sub':'את מחברת במקום לחסר', 'sub-not-add':'את מחסרת במקום לחבר', 'reverse':'הספרות נכתבות בסדר הפוך',
+    'place-add-in-sub':'את מחברת ספרה בתרגיל חיסור', 'place-sub-in-add':'את מחסרת ספרה בתרגיל חיבור', 'forgot':'ספרה אחת נשארת בלי חישוב',
+    'chain-stop':'את עוצרת לפני סוף התרגיל', 'add-missing':'את מחברת כשצריך למצוא מספר חסר', 'paren':'את פותרת משמאל לימין בלי לשים לב לסוגריים',
+    'forward':'את מפעילה את הכלל קדימה כשצריך ללכת אחורה', 'add-not-mul':'את מחברת במקום לכפול' };
+  function ev(a,op,b){ return op==='+'?a+b : op==='-'?a-b : op==='*'?a*b : a/b; }
+  function digits(n){ var s = String(n); while(s.length<3) s = '0'+s; return s.split('').map(Number); }
+  function digitCheck(v, ans, a, b, op){
+    if(v >= 1000 || ans < 10) return null;
+    var sv = String(v), sa = String(ans), i;
+    if(sv.length > 1 && sv !== sa && sv.split('').reverse().join('') === sa) return {t:'reverse', m:'כתבת את הספרות הנכונות, אבל בסדר הפוך. משמאל כותבים את המאות, אחריהן את העשרות, ובסוף את היחידות.'};
+    var dv = digits(v), da = digits(ans), wrong = [];
+    for(i=0;i<3;i++) if(dv[i]!==da[i]) wrong.push(i);
+    if(!wrong.length) return null;
+    if(wrong.length===1){
+      i = wrong[0]; var name = PLACE[i];
+      if(op==='+' || op==='-'){
+        var pa = digits(a)[i], pb = digits(b)[i];
+        if(op==='-' && dv[i]===(pa+pb)%10 && pb) return {t:'place-add-in-sub', m:'בספרת ה' + name + ' חיברת במקום לחסר. בשאר הספרות חיסרת נכון.'};
+        if(op==='+' && dv[i]===Math.abs(pa-pb) && pb) return {t:'place-sub-in-add', m:'בספרת ה' + name + ' חיסרת במקום לחבר. בשאר הספרות חיברת נכון.'};
+        if(dv[i]===pa && pb) return {t:'forgot', m:'בספרת ה' + name + ' השארת את הספרה של ' + a + ', ולא ' + (op==='-'?'הורדת':'הוספת') + ' את ה' + name + ' של ' + b + '.'};
+      }
+      var others = [0,1,2].filter(function(j){ return j!==i && (j>0 || ans>=100); }).map(function(j){ return PLACE[j]; });
+      return {t:'place', m:(others.length ? 'ה' + others.join(' וה') + ' נכונות, אבל ' : '') + 'ספרת ה' + name + ' לא נכונה. בדקי שוב רק את ה' + name + '.'};
+    }
+    return {t:'multi', m:'יש טעות ביותר מספרה אחת. נסי לפרק: קודם המאות, אחר כך העשרות ובסוף היחידות.'};
+  }
+  function diagnose(x, v, ans){
+    if(!x) return null;
+    var m, a, b, c, op;
+    m = x.match(/^(\d+)([-+])\?=(\d+)$/);
+    if(m){
+      a = +m[1]; op = m[2]; c = +m[3];
+      if(op==='+' && v===a+c) return {t:'add-missing', m:'חיברת את שני המספרים שבתרגיל. אבל כאן צריך לגלות כמה חסר ל־' + a + ' כדי להגיע ל־' + c + '.'};
+      if(op==='-' && v===a+c) return {t:'add-not-sub', m:'חיברת את ' + a + ' ו־' + c + '. אבל צריך לגלות כמה להוריד מ־' + a + ' כדי שיישאר ' + c + '.'};
+      if(v===c || v===a) return {t:'copy', m:'כתבת מספר שכבר מופיע בתרגיל. ' + (op==='+' ? 'כמה צריך להוסיף ל־' + a + ' כדי להגיע ל־' + c + '?' : 'כמה צריך להוריד מ־' + a + ' כדי שיישאר ' + c + '?')};
+      var chk = ev(a,op,v);
+      return {t:'check', m:'בדקי את עצמך: ' + L(a + ' ' + SYM[op] + ' ' + v + ' = ' + chk) + ', ולא ' + c + '.'};
+    }
+    m = x.match(/^\?([-+*])(\d+)=(\d+)$/);
+    if(m){
+      op = m[1]; b = +m[2]; c = +m[3];
+      if(v===ev(c,op,b)) return {t:'forward', m:'הפעלת את הכלל קדימה על ' + c + '. אבל כאן ' + c + ' הוא מה ש<b>יוצא</b>, וצריך ללכת אחורה. מה ההפך מ־״' + (op==='+'?'ועוד ':op==='-'?'פחות ':'כפול ') + b + '״?'};
+      if(op==='+' && v===b+c) return {t:'add-missing', m:'חיברת את שני המספרים. אבל צריך לגלות איזה מספר, יחד עם ' + b + ', נותן ' + c + '.'};
+      if(v===c || v===b) return {t:'copy', m:'כתבת מספר שכבר מופיע. איזה מספר צריך להכניס כדי שייצא ' + c + '?'};
+      var chk2 = ev(v,op,b);
+      return {t:'check', m:'בדקי את עצמך: ' + L(v + ' ' + SYM[op] + ' ' + b + ' = ' + chk2) + ', ולא ' + c + '. המספר שכתבת ' + (chk2 > c ? 'גדול מדי.' : 'קטן מדי.')};
+    }
+    m = x.match(/^(\d+)([-+])\((\d+)([-+])(\d+)\)$/);
+    if(m){
+      a = +m[1]; var o1 = m[2]; b = +m[3]; var o2 = m[4]; c = +m[5];
+      var inner = ev(b,o2,c), lr = ev(ev(a,o1,b),o2,c);
+      if(v===lr && lr!==ans) return {t:'paren', m:'פתרת משמאל לימין, בלי לשים לב לסוגריים. קודם פותרים את מה שבתוך הסוגריים ' + L('(' + b + ' ' + SYM[o2] + ' ' + c + ')') + ', ורק אחר כך את השאר.'};
+      if(v===inner) return {t:'chain-stop', m:'פתרת רק את מה שבתוך הסוגריים. עכשיו צריך ' + DO[o1] + ' את התוצאה ' + (o1==='-' ? 'מ־' : 'ל־') + a + '.'};
+      return digitCheck(v, ans);
+    }
+    var nums = x.split(/[-+*\/]/).map(Number), ops = x.replace(/\d+/g,'').split('');
+    a = nums[0]; b = nums[1]; op = ops[0];
+    if(ops.length===2){
+      if(v===ev(a,op,b)) return {t:'chain-stop', m:'עשית רק את החלק הראשון (' + L(a + ' ' + SYM[op] + ' ' + b) + '). אל תשכחי ' + DO[ops[1]] + ' גם את ' + nums[2] + '.'};
+      if(op==='-' && ops[1]==='+' && v===a-(b+nums[2])) return {t:'paren', m:'אין כאן סוגריים, אז פותרים לפי הסדר משמאל לימין: קודם ' + L(a + ' − ' + b) + ', ואחר כך מוסיפים ' + nums[2] + '.'};
+      return digitCheck(v, ans);
+    }
+    if(op==='-' && v===a+b) return {t:'add-not-sub', m:'חיברת את המספרים, אבל בתרגיל יש סימן מינוס (−). צריך לחסר.'};
+    if(op==='+' && v===Math.abs(a-b) && b) return {t:'sub-not-add', m:'חיסרת את המספרים, אבל בתרגיל יש סימן פלוס (+). צריך לחבר.'};
+    if(op==='*' && v===a+b) return {t:'add-not-mul', m:'חיברת את ' + a + ' ו־' + b + ', אבל צריך לכפול: ' + b + ' פעמים ' + a + '.'};
+    if(op==='*') return null;
+    return digitCheck(v, ans, a, b, op);
+  }
+  var patSeen = {}, patCount = {};
+  function patternNote(id, t){
+    if(!PAT[t]) return '';
+    if(!patSeen[id+t]){ patSeen[id+t] = 1; patCount[t] = (patCount[t]||0) + 1; }
+    return patCount[t] >= 2 ? 'שמתי לב שכבר ' + (patCount[t]===2 ? 'פעמיים' : patCount[t] + ' פעמים') + ' ' + PAT[t] + '. ' : '';
+  }
+  var CUSTOM = {};   /* id -> function(v) returning a specific message, or null */
+  function wrongMsg(el, id, x, v, ans, tries, hint){
+    if(el.dataset.trap && v===+el.dataset.trap) return el.dataset.trapmsg;
+    if(CUSTOM[id]){ var cm = CUSTOM[id](v); if(cm) return cm; }
+    var d = diagnose(x, v, ans), repeat = el.dataset.last === String(v);
+    el.dataset.last = String(v);
+    var note = d ? patternNote(id, d.t) : '';
+    if(tries < 2 && !note && !repeat) return pick(BAD);
+    var pre = repeat ? 'כתבת שוב ' + v + '. ' : '';
+    if(d) return pre + note + d.m.replace(/<\/?b>/g,'');
+    if(hint) return pre + 'רמז: ' + hint;
+    return pre + 'אפשר ללחוץ על ״💡 איך פותרים?״ ולקבל הסבר בשלבים.';
+  }
+  /* ---------- registry & feedback ---------- */
+  var all = {}, done = {}, exOf = {}, ready = false, exDone = new Map(), pageFull = {};
+  function reg(k, el){ var p = el.closest('.page'); all[k] = p ? p.dataset.page : '0'; exOf[k] = el.closest('.ex'); }
+  function solve(k){ if(!done[k]){ done[k]=1; update(); } }
+  function unsolve(k){ if(done[k]){ delete done[k]; update(); } }
+  var streak = 0;
+  function say(el, kind, msg){
+    var ex = el.closest('.ex'); if(!ex) return;
+    var fb = ex.querySelector(':scope > .fb'); if(!fb) return;
+    fb.className = 'fb'; void fb.offsetWidth;
+    fb.className = 'fb ' + kind; fb.textContent = (kind==='good'?'⭐ ':kind==='oops'?'🤔 ':'💡 ') + msg;
+    if(kind==='good'){
+      streak++;
+      if(STREAK[streak]){ playStreak(); speak(STREAK[streak]); fb.textContent += '  🔥 ' + STREAK[streak]; }
+      else { playGood(); if(Math.random() < 0.7) speak(pick(SAY_GOOD)); }
+    } else if(kind==='oops'){
+      streak = 0; playBad();
+      if(BAD.indexOf(msg) < 0) speak(pick(SAY_HINT)); else if(Math.random() < 0.5) speak(pick(SAY_BAD));
+    }
+  }
+  function nextField(el){ var list = Array.prototype.slice.call(el.closest('.page').querySelectorAll('input.n')).filter(function(i){ return i.offsetParent && !i.disabled; }); var i = list.indexOf(el); if(list[i+1]) list[i+1].focus(); }
+  /* ---------- clocks: drawn before the number boxes are wired ---------- */
+  var FIN = 'כל הכבוד מאיה! סיימת את כל ששת העמודים! עכשיו את מוכנה למבחן!';
+  var PW = ['','אחד','שתיים','שלוש','ארבע','חמש','שש'];
+  function two(n){ return (n < 10 ? '0' : '') + n; }
+  function parseT(s){ var a = s.split(':'); return {h:+a[0], m:+a[1]}; }
+  function hand(cls, deg, len){ var r = deg*Math.PI/180; return '<line class="hand ' + cls + '" x1="0" y1="0" x2="' + (Math.sin(r)*len).toFixed(2) + '" y2="' + (-Math.cos(r)*len).toFixed(2) + '"/>'; }
+  /* hp = short hand in hours (0-12, may be 3.5), mp = long hand in minutes; null = not drawn */
+  function clockSvg(hp, mp, plain){
+    var s = '<svg class="ck' + (plain ? ' plain' : '') + '" viewBox="-104 -104 208 208" role="img" aria-label="שעון מחוגים"><circle class="face" r="100"/>', i, a;
+    for(i=0;i<60;i++){ a = i*6*Math.PI/180; var r1 = i%5 ? 94 : 89; s += '<line class="tick' + (i%5 ? '' : ' big') + '" x1="' + (Math.sin(a)*r1).toFixed(2) + '" y1="' + (-Math.cos(a)*r1).toFixed(2) + '" x2="' + (Math.sin(a)*98).toFixed(2) + '" y2="' + (-Math.cos(a)*98).toFixed(2) + '"/>'; }
+    for(i=1;i<=12;i++){ a = i*30*Math.PI/180; s += '<text x="' + (Math.sin(a)*76).toFixed(2) + '" y="' + (-Math.cos(a)*76).toFixed(2) + '">' + i + '</text>'; }
+    s += '<g class="hands">' + handsSvg(hp, mp) + '</g>';
+    return s + '<circle class="pin" r="6"/></svg>';
+  }
+  function handsSvg(hp, mp){ return (hp === null ? '' : hand('hh0', hp*30, 42)) + (mp === null ? '' : hand('mh0', mp*6, 64)); }
+  document.querySelectorAll('.clk').forEach(function(c){
+    var hp, mp;
+    if(c.dataset.t){ var t = parseT(c.dataset.t); hp = t.h%12 + t.m/60; mp = t.m; } else { hp = +c.dataset.hp; mp = +c.dataset.mp; }
+    c.innerHTML = clockSvg(hp, c.dataset.only === 'h' ? null : mp, c.hasAttribute('data-plain'));
+  });
+  function hourMsg(h, m){ return function(v){
+    var nx = h%12 + 1, on = m === 0 ? 12 : m/5;
+    if(m && v === nx) return 'המחוג הקצר מתקרב ל־' + nx + ', אבל עוד לא הגיע אליו. השעה היא המספר שהוא כבר עבר.';
+    if(v === on && v !== h) return 'קראת את המחוג הארוך. את השעה מראה המחוג הקצר והעבה.';
+    return v > 12 ? 'בשעון הזה יש רק מספרים מ־1 עד 12. לאן מצביע המחוג הקצר?' : 'הסתכלי על המחוג הקצר. בין אילו שני מספרים הוא נמצא?';
+  }; }
+  function minMsg(h, m){ return function(v){
+    if(m === 0) return 'המחוג הארוך מצביע על 12, ושם מתחילים לספור. כמה דקות עברו מאז שהתחילה השעה?';
+    if(v === m/5) return 'כתבת את המספר שהמחוג הארוך מצביע עליו. אבל כל מספר הוא 5 דקות. ספרי בחמישיות.';
+    if(v === h) return 'קראת את המחוג הקצר. את הדקות מראה המחוג הארוך.';
+    if(v % 5) return 'המחוג הארוך בדיוק על מספר, אז הדקות הן בקפיצות של 5.';
+    return 'ספרי שוב בחמישיות מ־12 ועד המחוג הארוך. ' + (v > m ? 'ספרת יותר מדי.' : 'ספרת פחות מדי.');
+  }; }
+  document.querySelectorAll('.ckr').forEach(function(c){
+    var t = parseT(c.dataset.t), id = c.dataset.id, only = c.dataset.only === 'h';
+    c.innerHTML = '<span class="let">' + c.dataset.l + '</span>' + clockSvg(t.h%12 + t.m/60, only ? null : t.m, c.hasAttribute('data-plain')) +
+      (only ? '<div class="row">השעה: <span class="eq"><input class="n" id="' + id + '" data-a="' + t.h + '" aria-label="שעה"></span></div>'
+            : '<span class="eq"><input class="n" id="' + id + 'h" data-a="' + t.h + '" aria-label="שעות">:<input class="n" id="' + id + 'm" data-a="' + t.m + '" aria-label="דקות"></span>');
+    CUSTOM[only ? id : id + 'h'] = hourMsg(t.h, t.m);
+    if(!only) CUSTOM[id + 'm'] = minMsg(t.h, t.m);
+  });
+  CUSTOM.p3 = function(v){ return v > 6 ? 'בדקי: ' + v + ' חבילות עולות ' + (v*6) + ' ₪. לנועה יש רק 40 ₪.' : v > 0 ? v + ' חבילות עולות ' + (v*6) + ' ₪. האם נשאר לה מספיק לעוד חבילה?' : null; };
+  CUSTOM.q1 = function(v){ return v === 0 ? 'שימי את 0 בחזרה בתרגיל: אם יש לך 0 ונתת 310, יישארו לך 310? המספר החסר הוא מה שהיה בהתחלה.' : null; };
+  CUSTOM.p5 =function(v){ return v === 34 ? 'הורדת מחיר של חבילה אחת. אבל נועה קנתה יותר.' : null; };
+  /* column exercise: digits per column, left to right */
+  function vRows(a, b, resHtml, effHtml, topHtml){
+    var A = String(a).split(''), B = String(b).split(''), n = A.length;
+    while(B.length < n) B.unshift('');
+    var h = '<div class="vt2" style="grid-template-columns:22px repeat(' + n + ',42px)">';
+    if(effHtml) h += '<span></span>' + A.map(effHtml).join('');
+    h += '<span></span>' + A.map(topHtml || function(d){ return '<span class="dg">' + d + '</span>'; }).join('');
+    h += '<span>−</span>' + B.map(function(d){ return '<span class="dg">' + d + '</span>'; }).join('') + '<span class="ln"></span>';
+    return h + '<span></span>' + A.map(resHtml).join('') + '</div>';
+  }
+  document.querySelectorAll('.vs').forEach(function(v){
+    var R0 = v.dataset.r.split(''); v.innerHTML = vRows(v.dataset.a, v.dataset.b, function(_, i){ return '<span class="dg">' + R0[i] + '</span>'; });
+  });
+  /* ---------- simple number inputs ---------- */
+  var inputs = Array.prototype.slice.call(document.querySelectorAll('input.n[data-a]'));
+  function checkInput(el, quiet){
+    var v = clean(el.value); if(!quiet && !once(el, v)) return; if(v===''){ el.classList.remove('ok','bad'); unsolve(el.id); return; }
+    var ok = el.dataset.a.split('|').indexOf(String(Number(v))) >= 0;
+    el.classList.toggle('ok', ok); el.classList.toggle('bad', !ok);
+    if(ok){ solve(el.id); } else { unsolve(el.id); el.dataset.tries = (+el.dataset.tries||0)+1; }
+    if(!quiet){
+      if(ok) say(el,'good',pick(GOOD));
+      else say(el,'oops', wrongMsg(el, el.id, el.dataset.x, Number(v), Number(el.dataset.a.split('|')[0]), +el.dataset.tries, el.dataset.hint));
+    }
+  }
+  inputs.forEach(function(el){
+    reg(el.id, el); el.setAttribute('inputmode','numeric'); el.setAttribute('autocomplete','off');
+    el.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); checkInput(el); nextField(el); } });
+    el.addEventListener('change', function(){ checkInput(el); });
+    el.addEventListener('input', function(){ el.classList.remove('ok','bad'); saved.v[el.id]=el.value; persist(); });
+    if(saved.v[el.id]){ el.value = saved.v[el.id]; checkInput(el, true); }
+  });
+  /* ---------- multiple choice ---------- */
+  document.querySelectorAll('.choice[data-correct]').forEach(function(ch, ci){
+    var k = 'choice'+ci; reg(k, ch); var msgs = JSON.parse(ch.dataset.msgs), strict = ch.hasAttribute('data-strict');
+    function pickV(v, quiet){
+      ch.querySelectorAll('.btn').forEach(function(x){ x.classList.remove('right','wrong'); });
+      var btn = ch.querySelector('[data-v="'+v+'"]'), ok = v===ch.dataset.correct;
+      btn.classList.add(ok?'right':'wrong');
+      if(ok) solve(k); else unsolve(k);
+      if(ch.dataset.reveal){ var rv = document.getElementById(ch.dataset.reveal); if(rv) rv.hidden = !ok; }
+      saved.s[k] = v; persist();
+      if(!quiet) say(ch, ok?'good':(strict?'oops':'info'), msgs[v]);
+    }
+    ch.querySelectorAll('.btn').forEach(function(btn){ btn.addEventListener('click', function(){ pickV(btn.dataset.v); }); });
+    if(saved.s[k]) pickV(saved.s[k], true);
+  });
+
+  /* ---------- expressions: numbers, + − × :, and parentheses ---------- */
+  var OPN = {'+':'+','-':'−','*':'×','/':':'}, OPNAME = {'+':'חיבור','-':'חיסור','*':'כפל','/':'חילוק'};
+  function prec(o){ return (o==='*' || o==='/') ? 2 : 1; }
+  function isOp(t){ return t==='+' || t==='-' || t==='*' || t==='/'; }
+  function ev2(a,o,b){ if(o==='/') return (b && a % b === 0) ? a/b : NaN; return o==='*' ? a*b : o==='+' ? a+b : a-b; }
+  /* mode: 'std' = real order; 'np' = ignore parentheses; 'lr' = ignore everything, left to right. NaN = fraction, /0 or below zero */
+  function evalT(toks, mode){
+    var t = toks.slice();
+    if(mode === 'np' || mode === 'lr') t = t.filter(function(x){ return x !== '(' && x !== ')'; });
+    if(mode === 'lr'){ var v0 = t[0]; for(var j=1;j<t.length;j+=2){ v0 = ev2(v0, t[j], t[j+1]); if(isNaN(v0) || v0 < 0) return NaN; } return v0; }
+    var p = 0, bad = false;
+    function factor(){ var x = t[p]; if(x === '('){ p++; var v = expr(); p++; return v; } p++; return x; }
+    function term(){ var v = factor(); while(t[p] === '*' || t[p] === '/'){ var o = t[p++]; v = ev2(v, o, factor()); } return v; }
+    function expr(){ var v = term(); while(t[p] === '+' || t[p] === '-'){ var o = t[p++]; v = ev2(v, o, term()); if(v < 0) bad = true; } return v; }
+    var r = expr(); return (bad || isNaN(r)) ? NaN : r;
+  }
+  function parseE(s){ return s.match(/\d+|[-+*\/()]/g).map(function(x){ return /\d/.test(x) ? +x : x; }); }
+
+  /* step solver: she taps the operation that comes first (parentheses first), types its result, the exercise shrinks */
+  document.querySelectorAll('.steps').forEach(function(sw, si){
+    var k = 'steps'+si; reg(k, sw);
+    var orig = parseE(sw.dataset.ex), cur, hist, pending, tries;
+    function reset(){ cur = orig.slice(); hist = []; pending = -1; tries = 0; }
+    function group(i){
+      var d = 0, lo = -1, hi = cur.length, j;
+      for(j=i-1;j>=0;j--){ if(cur[j]===')') d++; else if(cur[j]==='('){ if(d===0){ lo = j; break; } d--; } }
+      d = 0; for(j=i+1;j<cur.length;j++){ if(cur[j]==='(') d++; else if(cur[j]===')'){ if(d===0){ hi = j; break; } d--; } }
+      return [lo, hi];
+    }
+    function whyNot(i){
+      var g = group(i), seg = cur.slice(g[0]+1, g[1]);
+      if(seg.indexOf('(') >= 0) return g[0] < 0 ? 'רגע! יש בתרגיל סוגריים. את מה שבתוך הסוגריים פותרים קודם.' : 'קודם פותרים את מה שבתוך הסוגריים הפנימיים!';
+      var o = cur[i], md = seg.filter(function(x){ return x==='*' || x==='/'; });
+      if(md.length && prec(o)===1){
+        var names = []; if(md.indexOf('*')>=0) names.push('כפל'); if(md.indexOf('/')>=0) names.push('חילוק');
+        return 'רגע! ' + (g[0] >= 0 ? 'בתוך הסוגריים' : 'בתרגיל') + ' יש ' + names.join(' וגם ') + '. את הכפל והחילוק פותרים קודם, לפני חיבור וחיסור.';
+      }
+      var inSeg = i-2 > g[0], prevOp = cur[i-2];
+      if(prec(o)===2 && inSeg && isOp(prevOp) && prec(prevOp)===2) return 'יש כאן כפל וחילוק אחד ליד השני. אותם פותרים לפי הסדר, משמאל לימין. איזה מהם בא קודם?';
+      if(!md.length && inSeg && isOp(prevOp)) return 'נשארו ' + (g[0] >= 0 ? 'בסוגריים ' : '') + 'רק חיבור וחיסור. אותם פותרים לפי הסדר, משמאל לימין. מה בא קודם?';
+      return '';
+    }
+    function tokHtml(x, sel){ return typeof x === 'number' ? '<span class="tk' + (sel ? ' sel' : '') + '">' + x + '</span>' : x==='(' || x===')' ? '<span class="pr">' + x + '</span>' : ' ' + OPN[x] + ' '; }
+    function lineHtml(mark, res){
+      var h = '';
+      for(var i=0;i<cur.length;i++){
+        if(i === mark-1){ h += '<span class="arc" data-r="' + res + '">' + cur[i] + ' ' + OPN[cur[i+1]] + ' ' + cur[i+2] + '</span>'; i += 2; }
+        else h += tokHtml(cur[i], false);
+      }
+      return h + ' =';
+    }
+    function render(focus){
+      var h = '<span class="let">' + sw.dataset.l + '</span><div class="sw">';
+      hist.forEach(function(line){ h += '<div class="eq sline old">' + line + '</div>'; });
+      if(cur.length > 1){
+        h += '<div class="eq sline act">';
+        for(var i=0;i<cur.length;i++){
+          var x = cur[i];
+          if(isOp(x)) h += '<button type="button" class="opb' + (pending===i ? ' sel' : '') + '" data-i="' + i + '" aria-label="' + OPNAME[x] + '">' + OPN[x] + '</button>';
+          else h += tokHtml(x, pending >= 0 && (i===pending-1 || i===pending+1));
+        }
+        h += ' =</div>';
+        if(pending >= 0) h += '<div class="row sask"><span class="eq">' + cur[pending-1] + ' ' + OPN[cur[pending]] + ' ' + cur[pending+1] + ' = <input class="n sin" aria-label="התוצאה של הפעולה"></span></div>';
+        else h += '<div class="shint">👆 לחצי על הפעולה שפותרים עכשיו</div>';
+      } else h += '<div class="eq sline fin">= ' + cur[0] + ' ✓</div>';
+      sw.innerHTML = h + '</div>';
+      sw.classList.toggle('ok', cur.length === 1);
+      var inp = sw.querySelector('.sin');
+      if(inp){
+        inp.setAttribute('inputmode','numeric'); inp.setAttribute('autocomplete','off');
+        inp.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); answer(inp); } });
+        inp.addEventListener('change', function(){ answer(inp); });
+        if(focus) setTimeout(function(){ inp.focus(); }, 30);
+      }
+    }
+    function apply(i, r){
+      hist.push(lineHtml(i, r));
+      cur.splice(i-1, 3, r);
+      var j = i-1;
+      if(cur[j-1]==='(' && cur[j+1]===')'){ cur.splice(j+1, 1); cur.splice(j-1, 1); }
+    }
+    sw.addEventListener('click', function(e){
+      var b = e.target.closest && e.target.closest('.opb'); if(!b) return;
+      var i = +b.dataset.i, why = whyNot(i);
+      if(why){ say(sw, 'oops', why); return; }
+      pending = i; tries = 0; playKey(); render(true);
+    });
+    function answer(inp){
+      if(pending < 0 || !inp.isConnected) return;
+      var v = clean(inp.value); if(v==='' || !once(inp, v)) return; v = +v;
+      var a = cur[pending-1], o = cur[pending], b = cur[pending+1], r = ev2(a, o, b);
+      if(v === r){
+        apply(pending, r); pending = -1;
+        if(cur.length === 1){ saved.s[k] = 1; persist(); render(false); solve(k); say(sw, 'good', 'פתרת את כל התרגיל! ' + pick(GOOD)); }
+        else { playGood(); render(false); var nb = sw.querySelector('.opb'); if(nb) nb.focus(); }
+        return;
+      }
+      tries++; inp.classList.remove('bad'); void inp.offsetWidth; inp.classList.add('bad');
+      var msg;
+      if(o==='*' && v===a+b) msg = 'חיברת ' + a + ' ועוד ' + b + '. אבל כאן כופלים: ' + a + ' פעמים ' + b + '.';
+      else if(o==='/' && v===a*b) msg = 'כפלת, אבל כאן מחלקים: ' + b + ' כפול כמה שווה ' + a + '?';
+      else if(o==='/' && v===a-b) msg = 'חיסרת, אבל כאן מחלקים: ' + b + ' כפול כמה שווה ' + a + '?';
+      else if(o==='+' && v===a*b) msg = 'כפלת, אבל כאן מחברים.';
+      else if(o==='-' && v===a+b) msg = 'חיברת, אבל כאן מחסרים.';
+      else if(tries < 2) msg = pick(BAD);
+      else msg = 'רמז: ' + (o==='*' ? a + ' פעמים ' + b + '. היעזרי בלוח הכפל.' : o==='/' ? b + ' כפול כמה שווה ' + a + '?' : o==='+' ? 'כמה זה ' + a + ' ועוד ' + b + '?' : 'כמה זה ' + a + ' פחות ' + b + '?');
+      say(sw, 'oops', msg);
+    }
+    reset();
+    if(saved.s[k]){ var guard = 0; while(cur.length > 1 && guard++ < 20){ var i = 0; while(!isOp(cur[i]) || whyNot(i)) i++; apply(i, ev2(cur[i-1], cur[i], cur[i+1])); } solve(k); }
+    render(false);
+  });
+
+  /* multi-select: mark ALL fitting expressions, judged on "בדיקה" */
+  document.querySelectorAll('.multi').forEach(function(mu, mi){
+    var k = 'multi'+mi; reg(k, mu);
+    var corr = mu.dataset.correct.split(','), msgs = JSON.parse(mu.dataset.msgs || '{}'), st = saved.s[k] || {sel:[], c:0};
+    var btns = Array.prototype.slice.call(mu.querySelectorAll('.btn[data-v]'));
+    btns.forEach(function(b){
+      if(st.sel.indexOf(b.dataset.v) >= 0) b.classList.add('sel');
+      b.setAttribute('aria-pressed', b.classList.contains('sel') ? 'true' : 'false');
+      b.addEventListener('click', function(){ b.classList.toggle('sel'); b.setAttribute('aria-pressed', b.classList.contains('sel') ? 'true' : 'false');
+        btns.forEach(function(x){ x.classList.remove('right','wrong'); }); mu.classList.remove('ok'); unsolve(k); playKey(); save(0); });
+    });
+    var cb = document.createElement('button'); cb.type = 'button'; cb.className = 'btn chkb'; cb.textContent = 'בדיקה'; mu.appendChild(cb);
+    function sel(){ return btns.filter(function(b){ return b.classList.contains('sel'); }).map(function(b){ return b.dataset.v; }); }
+    function save(c){ saved.s[k] = {sel: sel(), c: c}; persist(); }
+    function chk(quiet){
+      var s = sel(), wrong = s.filter(function(v){ return corr.indexOf(v) < 0; }), miss = corr.filter(function(v){ return s.indexOf(v) < 0; });
+      var ok = !wrong.length && !miss.length;
+      btns.forEach(function(b){ b.classList.remove('right','wrong'); if(b.classList.contains('sel')) b.classList.add(corr.indexOf(b.dataset.v) >= 0 ? 'right' : 'wrong'); });
+      mu.classList.toggle('ok', ok); save(ok ? 1 : 0);
+      if(ok){ solve(k); if(!quiet) say(mu, 'good', msgs.ok || pick(GOOD)); return; }
+      unsolve(k); if(quiet) return;
+      say(mu, 'oops', wrong.length ? msgs[wrong[0]] : s.length ? msgs.miss : msgs.none);
+    }
+    cb.addEventListener('click', function(){ chk(false); });
+    if(st.c) chk(true);
+  });
+
+  /* build-an-exercise: number boxes, fixed signs, sign pickers and parentheses */
+  document.querySelectorAll('.bx').forEach(function(bx, bi){
+    var k = 'bx'+bi; reg(k, bx);
+    /* signs typed as plain text (+ − × :) become fixed-sign tokens */
+    var SIGN = {'+':'+','−':'-','×':'*',':':'/'};
+    Array.prototype.slice.call(bx.querySelectorAll('.eq')).forEach(function(eq){
+      Array.prototype.slice.call(eq.childNodes).forEach(function(nd){
+        if(nd.nodeType !== 3 || !/[+−×:]/.test(nd.nodeValue)) return;
+        var frag = document.createDocumentFragment();
+        nd.nodeValue.split(/([+−×:])/).forEach(function(piece){
+          if(SIGN[piece]){ var sp = document.createElement('span'); sp.className = 'bo'; sp.dataset.o = SIGN[piece]; sp.textContent = ' ' + piece + ' '; frag.appendChild(sp); }
+          else if(piece) frag.appendChild(document.createTextNode(piece));
+        });
+        eq.replaceChild(frag, nd);
+      });
+    });
+    var parts =Array.prototype.slice.call(bx.querySelectorAll('.bn,.bf,.bo,.opk,.bp')), res = bx.querySelector('.br');
+    var allowed = (bx.dataset.ops || '+-*/').split(''), st = saved.s[k] || {};
+    var ins = Array.prototype.slice.call(bx.querySelectorAll('input'));
+    ins.forEach(function(i, j){ i.id = k + '-' + j; i.setAttribute('inputmode','numeric'); i.setAttribute('autocomplete','off'); if(saved.v[i.id]) i.value = saved.v[i.id];
+      i.addEventListener('input', function(){ saved.v[i.id] = i.value; persist(); bx.classList.remove('ok'); });
+      i.addEventListener('change', function(){ if(!bx.dataset.target) chk(false); });
+      i.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); if(!bx.dataset.target) chk(false); nextField(i); } }); });
+    var pickers = Array.prototype.slice.call(bx.querySelectorAll('.opk'));
+    pickers.forEach(function(p, j){
+      if(st.o && st.o[j]){ p.dataset.o = st.o[j]; p.textContent = OPN[st.o[j]]; }
+      p.setAttribute('aria-label', 'בחירת סימן');
+      p.addEventListener('click', function(){ var c = p.dataset.o ? allowed.indexOf(p.dataset.o) : -1, nx = allowed[(c+1) % allowed.length]; p.dataset.o = nx; p.textContent = OPN[nx]; playKey(); bx.classList.remove('ok'); unsolve(k); saveOps(); });
+    });
+    function saveOps(){ saved.s[k] = {o: pickers.map(function(p){ return p.dataset.o || ''; })}; persist(); }
+    if(bx.dataset.target){ var cb = document.createElement('button'); cb.type = 'button'; cb.className = 'btn'; cb.textContent = 'בדיקה'; cb.addEventListener('click', function(){ chk(false, true); }); bx.appendChild(cb); }
+    function read(){
+      var toks = [], nums = [], ops = [], full = true;
+      parts.forEach(function(p){
+        if(p.classList.contains('bn')){ var v = clean(p.value); if(v==='') full = false; toks.push(+v); nums.push(+v); }
+        else if(p.classList.contains('bf')){ toks.push(+p.textContent); nums.push(+p.textContent); }
+        else if(p.classList.contains('bo')){ toks.push(p.dataset.o); ops.push(p.dataset.o); }
+        else if(p.classList.contains('bp')) toks.push(p.textContent.trim());
+        else { if(!p.dataset.o) full = false; toks.push(p.dataset.o); ops.push(p.dataset.o); }
+      });
+      var r = res ? clean(res.value) : null; if(res && r==='') full = false;
+      return {toks:toks, nums:nums, ops:ops, full:full, r: r===null ? null : +r};
+    }
+    function sameSet(a, b){ return a.slice().sort().join(',') === b.slice().sort().join(','); }
+    var PAREN = 'שימי לב לסוגריים! את מה שבתוך הסוגריים פותרים קודם.';
+    function chk(quiet, explicit){
+      var s = read();
+      if(!quiet && !explicit && !once(bx, JSON.stringify(s))) return;
+      if(!s.full){ bx.classList.remove('ok'); unsolve(k); if(explicit) say(bx, 'info', 'השלימי קודם את כל התיבות' + (pickers.length ? ' והסימנים.' : '.')); return; }
+      var hasP = s.toks.indexOf('(') >= 0, val = evalT(s.toks), lr = evalT(s.toks, 'lr'), np = evalT(s.toks, 'np'), msg = '', ok = false;
+      if(bx.dataset.valid){
+        var valid = bx.dataset.valid.split('|'), key = s.nums.concat(res ? [s.r] : []).join(',');
+        var vn = valid[0].split(',').map(Number).slice(0, s.nums.length);
+        if(valid.indexOf(key) >= 0) ok = true;
+        else if(!sameSet(s.nums, vn)) msg = 'בדקי שוב אילו מספרים יש בסיפור. ' + (bx.dataset.hint || '');
+        else if(valid.map(function(t){ return t.split(',').slice(0, s.nums.length).join(','); }).indexOf(s.nums.join(',')) < 0) msg = 'המספרים נכונים, אבל לא במקום הנכון. ' + (bx.dataset.hint || '');
+        else if(hasP && s.r === np && np !== val) msg = 'התרגיל נכון! אבל בחישוב ' + PAREN;
+        else if(s.r === lr && lr !== val) msg = 'התרגיל נכון! אבל פתרת אותו משמאל לימין. כפל וחילוק פותרים לפני חיבור וחיסור.';
+        else msg = 'התרגיל נכון! עכשיו בדקי את החישוב לפי סדר הפעולות.';
+      } else if(bx.dataset.cond === 'even'){
+        if(isNaN(val)) msg = 'עם המספר הזה החילוק לא יוצא מספר שלם, או שיוצא מספר קטן מאפס. נסי מספר אחר בתיבה.';
+        else if(s.r !== val) msg = (hasP && s.r === np) ? 'בדקי את החישוב. ' + PAREN : (s.r === lr ? 'בדקי את החישוב: פתרת משמאל לימין. כפל וחילוק קודם!' : 'בדקי את החישוב לפי סדר הפעולות: יוצא מספר אחר.');
+        else if(val % 2) msg = 'החישוב נכון! אבל ' + val + ' הוא מספר אי־זוגי. נסי מספר אחר בתיבה.';
+        else ok = true;
+      } else {
+        var T = +bx.dataset.target, need = (bx.dataset.need || '').split('').filter(Boolean), max = +bx.dataset.max || 0;
+        var miss = need.filter(function(o){ return s.ops.indexOf(o) < 0; });
+        var cards = bx.dataset.cards ? bx.dataset.cards.split(',').map(Number) : null;
+        if(cards && !sameSet(s.nums, cards)) msg = 'משתמשים בכל אחד מהכרטיסים ' + L(cards.join(', ')) + ' בדיוק פעם אחת.';
+        else if(max && s.nums.some(function(n){ return n < 1 || n > max; })) msg = 'משתמשים רק במספרים מ־1 עד ' + max + '.';
+        else if(miss.length) msg = 'צריך להשתמש גם ב' + miss.map(function(o){ return OPNAME[o]; }).join(' וגם ב') + '.';
+        else if(isNaN(val)) msg = 'את התרגיל הזה אי אפשר לחשב בלי לקבל מספר שבור, מספר קטן מאפס או חילוק באפס. נסי אחרת.';
+        else if(val === T) ok = true;
+        else if(hasP && np === T) msg = 'בלי הסוגריים היה יוצא ' + T + '. אבל ' + PAREN + ' לפי הסדר הנכון יוצא ' + val + '.';
+        else if(lr === T) msg = 'אם פותרים משמאל לימין יוצא ' + T + '. אבל לפי סדר הפעולות יוצא ' + val + '.';
+        else msg = 'לפי סדר הפעולות יוצא ' + val + ', ולא ' + T + '. ' + (val > T ? 'זה יותר מדי.' : 'זה פחות מדי.') + ' נסי ' + (pickers.length ? 'סימנים אחרים.' : 'לסדר את המספרים אחרת.');
+      }
+      bx.classList.toggle('ok', ok);
+      if(ok){ solve(k); if(!quiet) say(bx, 'good', pick(GOOD)); return; }
+      unsolve(k); if(!quiet) say(bx, 'oops', msg);
+    }
+    chk(true);
+  });
+
+  /* ---------- clock setter: choose a hand, tap or drag it into place ---------- */
+  document.querySelectorAll('.cset').forEach(function(c, ci){
+    var k = 'cset'+ci, T = parseT(c.dataset.t), cap = c.innerHTML.trim(), st = saved.s[k] || {h:null, m:null, c:0}, act = 'h', down = false;
+    reg(k, c);
+    c.innerHTML = '<div class="ckh"><span class="let">' + c.dataset.l + '</span>' + (cap ? '<span>' + cap + '</span>' : '<span class="dig">' + two(T.h) + ':' + two(T.m) + '</span>') + '</div>' + clockSvg(null, null) +
+      '<div class="hsel"><button class="btn h" type="button">🔴 מחוג קצר</button><button class="btn m" type="button">🔵 מחוג ארוך</button><button class="btn chkb2" type="button">בדיקה</button></div>';
+    var svg = c.querySelector('svg'), g = svg.querySelector('.hands'), bh = c.querySelector('.btn.h'), bm = c.querySelector('.btn.m');
+    svg.setAttribute('tabindex','0'); svg.setAttribute('aria-label','שעון. בוחרים מחוג ומזיזים אותו בלחיצה או בחיצים');
+    function draw(){ g.innerHTML = handsSvg(st.h, st.m); bh.classList.toggle('on', act==='h'); bm.classList.toggle('on', act==='m'); }
+    function save(ok){ saved.s[k] = {h:st.h, m:st.m, c:ok}; persist(); }
+    function changed(){ c.classList.remove('ok'); unsolve(k); save(0); draw(); }
+    function place(e){
+      var r = svg.getBoundingClientRect(), x = e.clientX - r.left - r.width/2, y = e.clientY - r.top - r.height/2;
+      if(Math.abs(x) + Math.abs(y) < 8) return;
+      var d = (Math.atan2(x, -y)*180/Math.PI + 360) % 360;
+      if(act==='h') st.h = (Math.round(d/7.5) % 48) / 4; else st.m = (Math.round(d/30) % 12) * 5;
+      changed();
+    }
+    svg.addEventListener('pointerdown', function(e){ down = true; try { svg.setPointerCapture(e.pointerId); } catch(x){} place(e); playKey(); });
+    svg.addEventListener('pointermove', function(e){ if(down) place(e); });
+    svg.addEventListener('pointerup', function(){ if(down && act==='h' && st.m===null){ act = 'm'; draw(); } down = false; });
+    svg.addEventListener('pointercancel', function(){ down = false; });
+    svg.addEventListener('keydown', function(e){
+      var s = (e.key==='ArrowRight' || e.key==='ArrowUp') ? 1 : (e.key==='ArrowLeft' || e.key==='ArrowDown') ? -1 : 0;
+      if(e.key==='Enter'){ chk(false); return; } if(!s) return; e.preventDefault();
+      if(act==='h') st.h = ((st.h||0) + s/4 + 12) % 12; else st.m = ((st.m||0) + s*5 + 60) % 60; changed();
+    });
+    bh.addEventListener('click', function(){ act = 'h'; draw(); }); bm.addEventListener('click', function(){ act = 'm'; draw(); });
+    function chk(quiet){
+      if(st.h===null || st.m===null){ if(!quiet) say(c, 'info', 'חסר ' + (st.h===null ? 'המחוג הקצר' : 'המחוג הארוך') + '. בחרי אותו ולחצי על השעון.'); return; }
+      var h0 = T.h % 12, ex = h0 + T.m/60, df = Math.abs(st.h - ex); df = Math.min(df, 12 - df);
+      var past = (st.h - h0 + 12) % 12, inside = T.m ? (past > 0 && past < 1) : past === 0, nx = h0 + 1, msg = '';
+      var sw = st.m/5 === h0 && Math.abs(st.h - T.m/5) < 0.6;
+      if(st.m === T.m && inside && df <= 0.26){ c.classList.add('ok'); save(1); solve(k); if(!quiet) say(c, 'good', pick(GOOD)); return; }
+      c.classList.remove('ok'); unsolve(k); if(quiet) return;
+      if(sw && st.m !== T.m) msg = 'נראה שהחלפת בין המחוגים. הקצר מראה את השעה, והארוך את הדקות.';
+      else if(st.m !== T.m) msg = T.m ? 'המחוג הארוך לא במקום. צריך ' + T.m + ' דקות: ספרי מ־12 בקפיצות של 5.' : 'המחוג הארוך לא במקום. יש 00 דקות, אז הוא נמצא איפה שמתחילים לספור.';
+      else if(T.m && past === 0) msg = 'הארוך מצוין! אבל הקצר בדיוק על המספר, כמו בשעה שלמה. עברו כבר ' + T.m + ' דקות, אז גם הוא זז.';
+      else if(!T.m && past !== 0) msg = 'הארוך מצוין! בשעה שלמה הקצר מצביע בדיוק על המספר של השעה.';
+      else if(!inside) msg = 'הארוך מצוין! בדקי את הקצר: הוא צריך להיות אחרי ' + T.h + ' ולפני ' + nx + '.';
+      else msg = 'הארוך מצוין, והקצר בין המספרים הנכונים! אבל עברו ' + T.m + ' דקות. הוא צריך להיות ' + (T.m < 25 ? 'קרוב יותר ל־' + T.h : T.m > 35 ? 'קרוב יותר ל־' + nx : 'בדיוק באמצע') + '.';
+      say(c, 'oops', msg);
+    }
+    c.querySelector('.chkb2').addEventListener('click', function(){ chk(false); });
+    draw(); if(st.c) chk(true);
+  });
+
+  /* ---------- column subtraction: tap the upper digit to break one ten ---------- */
+  document.querySelectorAll('.vsub').forEach(function(v, vi){
+    var k = 'vsub'+vi, a = +v.dataset.a, b = +v.dataset.b, A = String(a).split('').map(Number), n = A.length, B = String(b).split('').map(Number), ANS = String(a-b).split('').map(Number);
+    while(B.length < n) B.unshift(0); while(ANS.length < n) ANS.unshift(0);
+    var NAME = n === 3 ? ['המאות','העשרות','היחידות'] : ['העשרות','היחידות'], st = saved.s[k] || {b:[], r:[], c:0};
+    reg(k, v);
+    /* st.b[i] = column i received ten from column i-1 */
+    v.innerHTML = '<span class="let">' + v.dataset.l + '</span>' + vRows(a, b,
+      function(_, i){ return '<input class="n vd" maxlength="1" inputmode="numeric" autocomplete="off" aria-label="ספרת ' + NAME[i] + '">'; },
+      function(){ return '<span class="ef"></span>'; },
+      function(d, i){ return i < n-1 ? '<button type="button" class="dg" aria-label="פריטה מספרת ' + NAME[i] + '">' + d + '</button>' : '<span class="dg">' + d + '</span>'; }) +
+      '<button class="btn chkb2" type="button">בדיקה</button>';
+    var ef = v.querySelectorAll('.ef'), tops = Array.prototype.slice.call(v.querySelectorAll('.dg')).slice(0, n), ins = Array.prototype.slice.call(v.querySelectorAll('.vd'));
+    function eff(i){ return A[i] + (st.b[i] ? 10 : 0) - (st.b[i+1] ? 1 : 0); }
+    function draw(){ for(var i=0;i<n;i++){ var ch = st.b[i] || st.b[i+1]; ef[i].textContent = ch ? eff(i) : ''; tops[i].classList.toggle('x', !!ch); } }
+    function save(ok){ saved.s[k] = {b:st.b, r:ins.map(function(x){ return x.value; }), c:ok}; persist(); }
+    function clear(){ v.classList.remove('ok'); ins.forEach(function(x){ x.classList.remove('ok','bad'); }); unsolve(k); save(0); }
+    tops.forEach(function(t, i){ if(i === n-1) return; t.addEventListener('click', function(){
+      if(!st.b[i+1] && A[i+1] >= B[i+1]){ say(v, 'info', 'ב' + NAME[i+1].slice(1) + ' יש למעלה ' + A[i+1] + ' וצריך להוריד ' + B[i+1] + '. יש מספיק, אז לא צריך לפרוט כאן.'); return; }
+      st.b[i+1] = st.b[i+1] ? 0 : 1; playKey(); clear(); draw();
+    }); });
+    ins.forEach(function(x, i){
+      x.value = (st.r && st.r[i]) || '';
+      x.addEventListener('input', function(){ x.value = clean(x.value).slice(-1); clear(); if(x.value !== '' && i > 0) ins[i-1].focus(); });
+      x.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); chk(false); } });
+    });
+    function chk(quiet){
+      var r = ins.map(function(x){ return x.value; });
+      if(r.some(function(x){ return x === ''; })){ if(!quiet) say(v, 'info', 'כתבי ספרה בכל תיבה, מתחילים מהיחידות.'); return; }
+      var ok = true, msg = '';
+      for(var i=n-1;i>=0;i--){
+        var d = +r[i], good = d === ANS[i]; ins[i].classList.toggle('ok', good); ins[i].classList.toggle('bad', !good);
+        if(good) continue; ok = false; if(msg) continue;
+        var need = A[i] < B[i], gave = i < n-1 && A[i+1] < B[i+1];
+        if(need && d === B[i] - A[i]) msg = 'ב' + NAME[i].slice(1) + ' חיסרת הפוך: ' + L(B[i] + ' − ' + A[i]) + '. אבל למעלה יש ' + A[i] + ', וזה לא מספיק. צריך לפרוט.';
+        else if(gave && d === A[i] - B[i]) msg = NAME[i+1] + ' נכונות! אבל ' + NAME[i] + ' נתנו 1, ושכחת להוריד אותה מ־' + A[i] + '.';
+        else if(d === (A[i] + B[i]) % 10) msg = 'ב' + NAME[i].slice(1) + ' חיברת. כאן מחסרים.';
+        else msg = 'בדקי את ספרת ' + NAME[i] + (need ? ': אחרי הפריטה יש למעלה ' + (A[i]+10) + ', ומורידים ' + B[i] + '.' : gave ? '. זכרי שאחת מהן נפרטה.' : ': מ־' + A[i] + ' מורידים ' + B[i] + '.');
+      }
+      v.classList.toggle('ok', ok); save(ok ? 1 : 0);
+      if(ok){ solve(k); if(!quiet) say(v, 'good', pick(GOOD)); return; }
+      unsolve(k); if(!quiet) say(v, 'oops', msg);
+    }
+    v.querySelector('.chkb2').addEventListener('click', function(){ chk(false); });
+    draw(); if(st.c) chk(true);
+  });
+
+  /* ---------- equal groups: every pair that uses all the items ---------- */
+  var grps = Array.prototype.slice.call(document.querySelectorAll('.grp'));
+  grps.forEach(function(g, gi){
+    var k = 'grp'+gi, tot = +g.dataset.total; reg(k, g);
+    g.innerHTML = '<input class="n" id="' + k + 'a" inputmode="numeric" autocomplete="off" aria-label="מספר הקופסאות"> קופסאות, ובכל קופסה <input class="n" id="' + k + 'b" inputmode="numeric" autocomplete="off" aria-label="מאפינס בכל קופסה"> מאפינס';
+    var x = g.querySelectorAll('input');
+    function chk(quiet){
+      var a = clean(x[0].value), b = clean(x[1].value); if(a==='' || b==='') return; a = +a; b = +b;
+      if(!quiet && !once(g, a + '-' + b)) return;
+      var msg = '', p = a*b;
+      if(p !== tot) msg = 'ב־' + a + ' קופסאות של ' + b + ' יש ' + p + ' מאפינס. ' + (p < tot ? 'נשארו מאפינס בחוץ! צריך להשתמש בכולם.' : 'אבל אפו רק ' + tot + '.');
+      else if(a < 2 || b < 2) msg = 'נכון, אבל קל מדי! מצאי דרך עם יותר מקופסה אחת, ויותר ממאפינס אחד בכל קופסה.';
+      else if(grps.some(function(o){ var y = o.querySelectorAll('input'); return o !== g && o.classList.contains('ok') && +clean(y[0].value) === a; })) msg = 'את הדרך הזאת כבר מצאת. חפשי דרך אחרת.';
+      g.classList.toggle('ok', !msg);
+      if(!msg){ solve(k); if(!quiet) say(g, 'good', pick(GOOD)); } else { unsolve(k); if(!quiet) say(g, 'oops', msg); }
+    }
+    x.forEach = Array.prototype.forEach;
+    x.forEach(function(i){
+      if(saved.v[i.id]) i.value = saved.v[i.id];
+      i.addEventListener('input', function(){ saved.v[i.id] = i.value; persist(); g.classList.remove('ok'); g._ck = null; unsolve(k); });
+      i.addEventListener('change', function(){ chk(false); });
+      i.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); chk(false); if(!g.classList.contains('ok') && i === x[0]) x[1].focus(); } });
+    });
+    chk(true);
+  });
+
+  /* ---------- dot board: complete (or build) a triangle of the asked type ---------- */
+  document.querySelectorAll('.geo').forEach(function(g, gi){
+    var k = 'geo'+gi, cap = g.innerHTML, seg = g.dataset.seg ? g.dataset.seg.split(',').map(Number) : null, st = saved.s[k] || {p:[], c:0}, S = 44, O = 26;
+    reg(k, g);
+    g.innerHTML = '<div class="ckh"><span class="let">' + g.dataset.l + '</span><span>' + cap + '</span></div><svg viewBox="0 0 228 228" role="img" aria-label="לוח נקודות"></svg><div class="hsel"><button class="btn clr" type="button">🧽 ניקוי</button><button class="btn chkb2" type="button">בדיקה</button></div>';
+    var svg = g.querySelector('svg');
+    function pts(){ return (seg ? [[seg[0],seg[1]],[seg[2],seg[3]]] : []).concat(st.p); }
+    function draw(){
+      var P = pts(), h = '';
+      if(P.length > 1) h += '<polygon class="poly" points="' + P.map(function(p){ return (O+p[0]*S) + ',' + (O+p[1]*S); }).join(' ') + '"/>';
+      if(seg) h += '<line class="seg" x1="' + (O+seg[0]*S) + '" y1="' + (O+seg[1]*S) + '" x2="' + (O+seg[2]*S) + '" y2="' + (O+seg[3]*S) + '"/>';
+      for(var y=0;y<5;y++) for(var x=0;x<5;x++){ var on = P.some(function(p){ return p[0]===x && p[1]===y; });
+        h += '<circle class="dt0' + (on ? ' on' : '') + '" cx="' + (O+x*S) + '" cy="' + (O+y*S) + '" r="' + (on ? 7 : 5) + '"/><circle class="hit" data-x="' + x + '" data-y="' + y + '" cx="' + (O+x*S) + '" cy="' + (O+y*S) + '" r="21"/>'; }
+      svg.innerHTML = h;
+    }
+    function changed(){ g.classList.remove('ok'); unsolve(k); saved.s[k] = {p:st.p, c:0}; persist(); draw(); }
+    svg.addEventListener('click', function(e){
+      var d = e.target.dataset; if(!d || d.x === undefined) return; var x = +d.x, y = +d.y;
+      if(seg && ((x===seg[0] && y===seg[1]) || (x===seg[2] && y===seg[3]))) return;
+      if(seg) st.p = [[x,y]];
+      else { var n = st.p.filter(function(p){ return p[0]!==x || p[1]!==y; }); st.p = n.length < st.p.length ? n : n.concat([[x,y]]); }
+      playKey(); changed();
+    });
+    g.querySelector('.clr').addEventListener('click', function(){ st.p = []; changed(); });
+    function chk(quiet){
+      var P = pts(), msg = '';
+      if(P.length < 3){ if(!quiet) say(g, 'info', seg ? 'לחצי על נקודה אחת, כדי להשלים משולש.' : 'למשולש צריך 3 קודקודים. לחצי על עוד נקודות.'); return; }
+      if(P.length > 3) msg = 'ציירת צורה עם ' + P.length + ' קודקודים. למשולש יש בדיוק 3. לחצי על נקודה כדי להוריד אותה.';
+      else {
+        var d2 = function(a,b){ return (a[0]-b[0])*(a[0]-b[0]) + (a[1]-b[1])*(a[1]-b[1]); };
+        var s = [d2(P[0],P[1]), d2(P[1],P[2]), d2(P[0],P[2])].sort(function(a,b){ return a-b; }), df = s[2]-s[0]-s[1];
+        var area = (P[1][0]-P[0][0])*(P[2][1]-P[0][1]) - (P[2][0]-P[0][0])*(P[1][1]-P[0][1]);
+        var ty = df === 0 ? 'r' : df > 0 ? 'o' : 'a', want = g.dataset.type;
+        if(!area) msg = 'שלוש הנקודות על קו ישר אחד, ולא יצא משולש. בחרי נקודה מחוץ לקו.';
+        else if(ty !== want) msg = {r:'יצא משולש ישר־זווית: יש בו פינה כמו של דף. ', o:'יצא משולש קהה־זווית: יש בו זווית רחבה מפינה של דף. ', a:'יצא משולש חד־זווית: כל הזוויות בו צרות מפינה של דף. '}[ty] +
+          {o:'צריך זווית אחת רחבה יותר. נסי נקודה שרחוקה הצידה.', r:'צריך פינה בדיוק כמו של דף.', a:'צריך שכל הזוויות יהיו צרות. נסי נקודה מעל אמצע הצלע, רחוק ממנה.'}[want];
+      }
+      g.classList.toggle('ok', !msg); saved.s[k] = {p:st.p, c:msg ? 0 : 1}; persist();
+      if(!msg){ solve(k); if(!quiet) say(g, 'good', pick(GOOD)); } else { unsolve(k); if(!quiet) say(g, 'oops', msg); }
+    }
+    g.querySelector('.chkb2').addEventListener('click', function(){ chk(false); });
+    draw(); if(st.c) chk(true);
+  });
+
+  /* a floating mistake message goes away as soon as she touches the drawing again; the open tab stays in view on phones */
+  document.addEventListener('pointerdown', function(e){
+    var t = e.target.closest && e.target.closest('.cset svg, .geo svg, .vsub'); if(!t) return;
+    var f = t.closest('.ex').querySelector(':scope > .fb'); if(f && !f.classList.contains('good')){ f.className = 'fb'; f.textContent = ''; }
+  });
+  function tabInView(){ var t = document.querySelector('.tab[aria-selected="true"]'), n = t && t.parentNode; if(n && n.scrollWidth > n.clientWidth) n.scrollLeft += t.getBoundingClientRect().left + t.offsetWidth/2 - n.getBoundingClientRect().left - n.clientWidth/2; }
+  document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('.tab,[data-go]')) setTimeout(tabInView, 0); });
+  setTimeout(tabInView, 200);
+  /* ---------- help ---------- */
+  function E(s){ return '<span class="eq">' + s + '</span>'; }
+  function T(s){ return '<span class="tip">💡 ' + s + '</span>'; }
+  function R(v, alt){
+    var acc = [String(v)].concat(alt ? alt.split('|') : []).join('|'), num = /^[\d,]+$/.test(String(v));
+    return '<span class="hin"><input class="n hn" data-r="' + v + '" data-acc="' + acc + '"' + (num ? ' inputmode="numeric"' : '') + ' autocomplete="off" aria-label="התוצאה שלך">' +
+      '<button class="btn rv" type="button" hidden>👁️ הצצה</button><span class="hfb"></span></span>';
+  }
+  /* help never prints a result that she is asked to find: a later step says "מה שיצא" instead */
+  function ckHelp(l, h, m){
+    var nx = h%12 + 1, on = m/5;
+    return {h:'שעון ' + l, s: m === 0 ?
+      ['<b>קצר:</b> הוא מצביע בדיוק על מספר אחד. על איזה? ' + R(h), '<b>ארוך:</b> הוא על 12, איפה שמתחילים לספור. כמה דקות עברו? ' + R(0) + T('בדקות כותבים שתי ספרות: 00.')] :
+      ['<b>קצר:</b> הוא בין ' + h + ' ל־' + nx + '. איזה מהם הוא כבר עבר? ' + R(h), '<b>ארוך:</b> הוא על ' + on + '. כל מספר הוא 5 דקות: ' + E(on + ' × 5 =') + ' ' + R(m)]};
+  }
+  function setHelp(l, h, m){
+    var nx = h%12 + 1;
+    return {h:'סעיף ' + l, s: m === 0 ?
+      ['<b>קצר:</b> זו שעה שלמה, אז הוא מצביע בדיוק על המספר של השעה.', '<b>ארוך:</b> עברו 0 דקות. מאיזה מספר מתחילים לספור? ' + R(12)] :
+      ['<b>ארוך:</b> כמה קפיצות של 5 יש ב־' + m + ' דקות? ' + E(m + ' : 5 =') + ' ' + R(m/5) + '. לשם הוא מצביע.',
+       '<b>קצר:</b> הוא כבר עבר את ' + h + '. לאיזה מספר הוא מתקרב? ' + R(nx),
+       m === 30 ? 'חצי שעה: הקצר נמצא <b>באמצע</b> בין שני המספרים.' : m > 30 ? 'עבר הרבה זמן: הקצר <b>כמעט</b> במספר הבא.' : 'עבר קצת זמן: הקצר <b>קצת אחרי</b> המספר של השעה.']};
+  }
+  function vHelp(l, a, b){
+    var o = a%10, u = b%10, t = Math.floor(a/10)%10, w = Math.floor(b/10)%10;
+    var s = o < u ? ['<b>יחידות:</b> למעלה ' + o + ', ולמטה ' + u + '. אין מספיק, אז פורטים עשרת אחת: ' + E(o + ' + 10 =') + ' ' + R(o+10),
+        'מהיחידות שיש עכשיו למעלה מורידים ' + u + ': ' + R(o+10-u),
+        '<b>עשרות:</b> היו ' + t + ' ונתנו אחת. כמה נשארו? ' + R(t-1),
+        'ומהן מורידים ' + w + ': ' + R(t-1-w)]
+      : ['<b>יחידות:</b> למעלה ' + o + ', ולמטה ' + u + '. יש מספיק! ' + E(o + ' − ' + u + ' =') + ' ' + R(o-u), '<b>עשרות:</b> ' + E(t + ' − ' + w + ' =') + ' ' + R(t-w)];
+    if(a > 99) s.push('<b>מאות:</b> ' + E(Math.floor(a/100) + ' − ' + Math.floor(b/100) + ' =') + ' ' + R(Math.floor(a/100)-Math.floor(b/100)));
+    return {h:l + '. ' + E(a + ' − ' + b), s:s};
+  }
+  var HX = {
+    1: [ {h:'סופרים בחמישיות', s:['מתחילים מ־12: שם עברו 0 דקות. כל מספר הוא עוד 5 דקות.', 'על 2: ' + E('2 × 5 =') + ' ' + R(10), 'על 3: ' + E('3 × 5 =') + ' ' + R(15), 'על 5: ' + E('5 × 5 =') + ' ' + R(25), 'על 6: ' + E('6 × 5 =') + ' ' + R(30) + T('זו חצי שעה: חצי סיבוב!'), 'על 8: ' + E('8 × 5 =') + ' ' + R(40), 'על 11: ' + E('11 × 5 =') + ' ' + R(55)]} ],
+    2: [ {h:'איזה מספר הוא כבר עבר?', s:['המחוגים זזים בכיוון הזה: 1, 2, 3 ועד 12. אחרי 12 בא שוב 1.', '<b>א.</b> המחוג בין 2 ל־3. איזה מהם הוא כבר עבר? ' + R(2), '<b>ב.</b> המחוג בין 7 ל־8. איזה מהם הוא כבר עבר? ' + R(7) + T('גם אם הוא קרוב מאוד ל־8, הוא עוד לא הגיע אליו.'), '<b>ג.</b> המחוג בין 9 ל־10. איזה מהם הוא כבר עבר? ' + R(9), '<b>ד.</b> המחוג בין 12 ל־1. איזה מהם הוא כבר עבר? ' + R(12)]} ],
+    3: [ ckHelp('א',8,0), ckHelp('ב',6,30), ckHelp('ג',2,15), ckHelp('ד',11,20), ckHelp('ה',7,45), ckHelp('ו',9,50) ],
+    4: [ {h:'מילים של שעון', s:['ארוך על 3: <b>רבע אחרי</b>. ארוך על 6: <b>וחצי</b>. ארוך על 9: <b>רבע ל...</b> השעה הבאה.']},
+         {h:'שעון א', s:['הארוך על 9: ' + E('9 × 5 =') + ' ' + R(45) + ' דקות.', 'בשעה יש 60 דקות. כמה דקות חסרות עד השעה הבאה? ' + R(15) + '. זה רבע שעה.', 'הקצר עבר את 5. מה השעה הבאה? ' + R(6)]},
+         {h:'שעון ב', s:['הקצר בין 1 ל־2. איזה מהם הוא כבר עבר? ' + R(1), 'הארוך על 4: ' + E('4 × 5 =') + ' ' + R(20) + ' דקות.']},
+         {h:'שעון ג', s:['הקצר בין 10 ל־11. איזה מהם הוא כבר עבר? ' + R(10), 'הארוך על 6: ' + E('6 × 5 =') + ' ' + R(30) + ' דקות. איך קוראים לזה במילה אחת?']} ],
+    5: [ {h:'איך מתחילים?', s:['בשעון הדיגיטלי, מה שמשמאל לנקודתיים הוא השעה, ומה שמימין הוא הדקות.', 'הכי קל להתחיל מהמחוג הארוך, ואז לחשוב כמה זז הקצר.']}, setHelp('א',7,0), setHelp('ב',3,30), setHelp('ג',8,15), setHelp('ד',1,45) ],
+    6: [ {h:'בודקים כל מחוג לבד', s:['<b>שעון ראשון:</b> 4 בדיוק. על איזה מספר צריך להיות הקצר? ' + R(4) + ' והארוך? ' + R(12), '<b>שעון שני:</b> 9 וחצי. לאן מצביע הארוך ב־30 דקות? ' + R(6) + '. ואיפה הקצר אחרי חצי שעה: על המספר, או באמצע הדרך?', '<b>שעון שלישי:</b> 11 ורבע. 15 דקות: ' + E('15 : 5 =') + ' ' + R(3) + '. והקצר, האם הוא קצת אחרי 11?']} ],
+    7: [ {h:'ממילים למספרים', s:['<b>ועשרים</b> זה 20 דקות אחרי השעה. <b>וחצי</b> זה 30 דקות. <b>רבע ל...</b> זה 15 דקות <b>לפני</b> השעה.', 'רבע לשש: השעה 6 עוד לא הגיעה. איזו שעה כבר עברה? ' + R(5), 'וכמה דקות עברו? ' + E('60 − 15 =') + ' ' + R(45)]},
+         setHelp('א',2,20), setHelp('ב',4,30), setHelp('ג',5,45),
+         {h:'שעה שלמה', s:['כמה דקות יש בשעה? ' + R(60), 'כמה מספרים עובר המחוג הארוך ב־60 דקות? ' + E('60 : 5 =') + ' ' + R(12) + '. לאן הוא מגיע בסוף?']} ],
+    8: [ {h:'המחוג הקצר מספר הכול', s:['קצת אחרי המספר: עבר בערך רבע שעה. באמצע: חצי שעה. כמעט במספר הבא: שלושה רבעים.', '<b>א.</b> הקצר בין 3 ל־4. איזה מהם הוא עבר? ' + R(3) + '. האם הוא באמצע?', '<b>ב.</b> הקצר בין 8 ל־9. איזה מהם הוא עבר? ' + R(8) + '. לאיזה מהם הוא קרוב יותר? ' + R(8), '<b>ג.</b> הקצר בין 12 ל־1. איזה מהם הוא עבר? ' + R(12) + '. לאיזה מהם הוא קרוב יותר? ' + R(1)]} ],
+    9: [ {h:'א. ' + E('40 − 12 : 3'), s:['יש חיסור וחילוק. החילוק קודם: ' + E('12 : 3 =') + ' ' + R(4), 'את מה שיצא מורידים מ־40: ' + R(36)]},
+         {h:'ב. ' + E('18 + 20 : 5'), s:['קודם החילוק: ' + E('20 : 5 =') + ' ' + R(4), 'את מה שיצא מוסיפים ל־18: ' + R(22)]},
+         {h:'ג. ' + E('50 − 6 × 7'), s:['קודם הכפל: ' + E('6 × 7 =') + ' ' + R(42), 'את מה שיצא מורידים מ־50: ' + R(8)]},
+         {h:'ד. ' + E('12 + 28 : 4 − 5'), s:['קודם החילוק: ' + E('28 : 4 =') + ' ' + R(7), 'עכשיו משמאל לימין. ל־12 מוסיפים את מה שיצא: ' + R(19), 'ובסוף מורידים 5: ' + R(14)]},
+         {h:'ה. ' + E('27 : 3 × 2'), s:['חילוק וכפל הם מאותו סוג, אז משמאל לימין: ' + E('27 : 3 =') + ' ' + R(9), 'את מה שיצא כופלים ב־2: ' + R(18)]},
+         {h:'ו. ' + E('45 − 5 × (2 + 6)'), s:['קודם הסוגריים: ' + E('2 + 6 =') + ' ' + R(8), 'אחר כך הכפל: 5 פעמים מה שיצא: ' + R(40), 'ובסוף מורידים מ־45: ' + R(5)]} ],
+    10: [ {h:'פותרים לבד ומשווים', s:['<b>א.</b> קודם החילוק: ' + E('12 : 4 =') + ' ' + R(3) + '. את מה שיצא מורידים מ־24: ' + R(21), '<b>ב.</b> קודם הכפל: ' + E('5 × 3 =') + ' ' + R(15) + '. את מה שיצא מורידים מ־35: ' + R(20), '<b>ג.</b> קודם החילוק: ' + E('16 : 8 =') + ' ' + R(2) + '. את מה שיצא מוסיפים ל־8: ' + R(10)]} ],
+    11: [ {h:'א. בלי סוגריים', s:['קודם החילוק: ' + E('18 : 3 =') + ' ' + R(6), 'את מה שיצא מורידים מ־30: ' + R(24)]},
+          {h:'ב. עם סוגריים', s:['קודם מה שבסוגריים: ' + E('30 − 18 =') + ' ' + R(12), 'את מה שיצא מחלקים ב־3: ' + R(4)]},
+          {h:'ג, ד. אילו סימנים?', s:['התוצאות קטנות מ־20, אז כנראה מורידים משהו מ־20.', 'כמה צריך להוריד מ־20 כדי שיישאר 16? ' + R(4) + '. איך מקבלים את זה מ־8 ו־2?', 'כמה צריך להוריד מ־20 כדי שיישאר 4? ' + R(16) + '. ואיך מקבלים את זה מ־8 ו־2?']} ],
+    12: [ vHelp('א',83,46), vHelp('ב',71,38), vHelp('ג',78,35), vHelp('ד',62,28), vHelp('ה',95,47), vHelp('ו',364,127) ],
+    13: [ vHelp('א',74,38), vHelp('ב',90,36) ],
+    14: [ {h:'למה זה עובד?', s:['אם היו לי 52 מדבקות ונתתי 17, אז כשאקבל אותן בחזרה שוב יהיו לי 52.']},
+          {h:'א. ' + E('35 + 17'), s:['יחידות: ' + E('5 + 7 =') + ' ' + R(12), 'עשרות: ' + E('30 + 10 =') + ' ' + R(40), 'מחברים את שתי התוצאות: ' + R(52)]},
+          {h:'ב. ' + E('47 + 24'), s:['יחידות: ' + E('7 + 4 =') + ' ' + R(11), 'עשרות: ' + E('40 + 20 =') + ' ' + R(60), 'מחברים את שתי התוצאות: ' + R(71) + '. האם חזרנו למספר הראשון של נועם?']} ],
+    15: [ {h:'איך בוחרים פעולה?', s:['<b>כפל:</b> כמה קבוצות שוות, ושואלים כמה יש ביחד.', '<b>חילוק:</b> יודעים כמה יש ביחד, ומחלקים לקבוצות שוות.', '<b>חיבור:</b> מוסיפים. <b>חיסור:</b> מורידים, או ״פחות מ...״.']},
+          {h:'שואלים על כל סיפור', s:['<b>א.</b> 24 זה כל הילדות. האם יודעים כמה יש ביחד?', '<b>ב.</b> 6 בקבוקים, וכל אחד 5 ₪. האם שואלים כמה יש ביחד?', '<b>ג.</b> 35 זה כל העוגיות. מחלקים אותן לצלחות שוות?', '<b>ד.</b> מי שחתה יותר, מאיה או נועה?']} ],
+    16: [ {h:'א. קפיצות של 4', s:['ספרי: 4, 8, 12, 16, 20, 24... מה המספר הבא? ' + R(28), 'ומה המספר שאחריו? ' + R(32) + '. האם עברנו בדיוק ב־30?']},
+          {h:'ב. מחפשים שני מספרים', s:['מספר הקופסאות כפול מספר המאפינס בכל קופסה צריך לתת 30.', 'למשל, אם יש 2 קופסאות: ' + E('30 : 2 =') + ' ' + R(15) + ' בכל קופסה.', 'ועכשיו נסי 3 קופסאות, 5 קופסאות או 6 קופסאות.' + T('בסוף בודקים: האם השתמשנו בכל 30 המאפינס?')]} ],
+    17: [ {h:'א. הצמידים', s:['כל צמיד 9 ₪, ויש 4: ' + E('4 × 9 =') + ' ' + R(36), 'את מה שיצא מורידים מ־50: ' + R(14)]},
+          {h:'ב. כמה חבילות?', s:['סופרים בקפיצות של 6: 6, 12, 18, 24, 30... מה המספר הבא? ' + R(36), 'ומה המספר שאחריו? ' + R(42) + '. מספיקים לזה 40 ₪?', 'כמה קפיצות עשינו בלי לעבור את 40? ' + R(6), 'כמה שקלים נשארו מ־40? ' + R(4)]},
+          {h:'ג. שני שלבים', s:['קודם הכדור: ' + E('45 − 27 =') + ' ' + R(18), 'כמה פעמים 6 נכנס במה שנשאר? ' + R(3)]} ],
+    18: [ {h:'חושבים על מדבקות', s:['בתרגיל חיסור: <b>היה</b> פחות <b>נתתי</b> שווה <b>נשאר</b>. אם חסר ה״היה״, מחברים בחזרה את מה שנתתי ואת מה שנשאר.']},
+          {h:'א. ' + E('⬜ − 310 = 310'), s:['נתתי 310, ונשארו 310. כמה היה בהתחלה? ' + E('310 + 310 =') + ' ' + R(620)]},
+          {h:'ב. ' + E('⬜ − 124 = 352'), s:['נתתי 124, ונשארו 352. כמה היה בהתחלה? ' + E('352 + 124 =') + ' ' + R(476)]},
+          {h:'ג. ' + E('587 − ⬜ = 243'), s:['היו 587, ונשארו 243. כמה נתתי? ' + E('587 − 243 =') + ' ' + R(344)]},
+          {h:'ד. ' + E('456 + ⬜ = 789'), s:['יש 456, וצריך להגיע ל־789. כמה חסר? ' + E('789 − 456 =') + ' ' + R(333)]},
+          {h:'ה, ו. חילוק', s:['<b>ה.</b> חילקתי ל־6 קבוצות, ובכל קבוצה 7. כמה היה? ' + E('6 × 7 =') + ' ' + R(42), '<b>ו.</b> חילקתי ל־4 קבוצות, ובכל קבוצה 8. כמה היה? ' + E('4 × 8 =') + ' ' + R(32)]} ],
+    19: [ {h:'ספרה: סימן אחד', s:['במספר 483 יש שלושה סימנים: מאות, עשרות, יחידות. מה הסימן של העשרות? ' + R(8), 'כמה שוות 8 עשרות? ' + E('8 × 10 =') + ' ' + R(80), 'ב־627, מה הסימן של העשרות? ' + R(2) + '. וכמה הוא שווה? ' + R(20), 'ב־942, מה הסימן של המאות? ' + R(9) + '. וכמה הוא שווה? ' + R(900)]},
+          {h:'ג. מי אני?', s:['ערך של 500: כמה מאות אלה? ' + R(5), 'ספרת העשרות היא 3. היחידות גדולות ממנה ב־4: ' + E('3 + 4 =') + ' ' + R(7), 'כתבי את שלוש הספרות לפי הסדר: מאות, עשרות, יחידות.']} ],
+    20: [ {h:'שני דברים בודקים', s:['<b>1.</b> כמה צלעות? למשולש יש בדיוק ' + R(3), '<b>2.</b> מחפשים את הזווית הכי גדולה, ושמים עליה פינה של דף. אם הזווית רחבה יותר מהפינה, היא קהה.', 'כמה זוויות קהות יכולות להיות במשולש אחד? ' + R(1) + T('שתי האחרות תמיד חדות.')]} ],
+    21: [ {h:'איזו נקודה לבחור?', s:['כמה קודקודים יש למשולש? ' + R(3) + '. בצלע הכחולה יש כבר 2. כמה חסרים? ' + R(1),
+          '<b>קהה־זווית:</b> דמייני פינה של דף בקצה של הצלע. נקודה שנוטה <b>החוצה</b> ממנה פותחת זווית רחבה.',
+          '<b>ישר־זווית:</b> הצלע השנייה יוצאת מהקצה בדיוק כמו פינה של דף.',
+          '<b>חד־זווית:</b> נקודה <b>מעל אמצע</b> הצלע, ומספיק רחוקה ממנה.',
+          '<b>ד.</b> קודם שתי נקודות לצלע אחת, ואז נקודה שלישית שנוטה החוצה.']} ]
+  };
+
+  var dlg = document.getElementById('dlg'), dlgt = document.getElementById('dlgt'), dlgb = document.getElementById('dlgb'), dlgread = document.getElementById('dlgread');
+  var reading = null;
+  function stopReading(){
+    if(reading){ reading.on = false; reading.els.forEach(function(e){ e.classList.remove('reading'); }); reading = null; }
+    dlgread.textContent = '🔊 הקשיבי להסבר';
+    try { speechSynthesis.cancel(); } catch(e){}
+  }
+  function readSteps(els){
+    if(reading){ stopReading(); return; }
+    if(!voice) return;
+    var i = 0, me = {els:els, on:true}; reading = me; dlgread.textContent = '⏹ עצירה';
+    function next(){
+      if(!me.on) return;
+      els.forEach(function(e){ e.classList.remove('reading'); });
+      if(i >= els.length){ stopReading(); return; }
+      var el = els[i++]; el.classList.add('reading'); try { el.scrollIntoView({block:'nearest', behavior:'smooth'}); } catch(e){}
+      var u = new SpeechSynthesisUtterance(el.dataset.say); u.voice = voice; u.lang = voice.lang; u.rate = 0.92; u.pitch = 1.05;
+      u.onend = function(){ setTimeout(next, 300); }; u.onerror = function(){ if(me.on) stopReading(); };
+      try { speechSynthesis.speak(u); } catch(e){ stopReading(); }
+    }
+    try { speechSynthesis.cancel(); } catch(e){}
+    setTimeout(next, 200);
+  }
+  function toSay(html){
+    var s = html.replace(/<span class="hin">[\s\S]*?<span class="hfb"><\/span><\/span>/g, ' כמה? ')
+      .replace(/<span class="tip">/g, '. ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ')
+      .replace(/▢/g, ' הריבוע ').replace(/(\d)\s*:\s*(\d)/g, '$1 לחלק ל$2').replace(/(\d)\s*:\s*\(/g, '$1 לחלק ל(').replace(/\(/g, ' פותחים סוגריים ').replace(/\)/g, ' סוגרים סוגריים ').replace(/−/g, ' פחות ').replace(/\+/g, ' ועוד ').replace(/×/g, ' כפול ').replace(/=/g, ' שווה ')
+      .replace(/₪/g, ' שקלים ').replace(/[״"💡✓]/g, '').replace(/\s+/g, ' ').trim();
+    if(html.indexOf('class="hin"') >= 0) s += '. חשבי בעצמך, וכתבי את התוצאה בתיבה.';
+    return s;
+  }
+  function normA(s){ return String(s).replace(/[\s,״"'׳]/g, '').toLowerCase(); }
+  function checkHelpBox(inp){
+    var v = normA(inp.value), box = inp.closest('.hin'), fb = box.querySelector('.hfb'), peek = box.querySelector('.rv');
+    if(v === '' || inp.disabled) return;
+    if(inp.dataset.acc.split('|').map(normA).indexOf(v) >= 0){
+      inp.classList.remove('bad'); inp.classList.add('ok'); inp.disabled = true; peek.hidden = true; fb.textContent = '✓'; playGood();
+    } else {
+      var t = (+inp.dataset.t || 0) + 1; inp.dataset.t = t;
+      inp.classList.remove('bad'); void inp.offsetWidth; inp.classList.add('bad'); playBad();
+      fb.textContent = t < 2 ? 'נסי שוב' : 'אפשר להציץ';
+      if(t >= 2) peek.hidden = false;
+    }
+  }
+  dlgb.addEventListener('keydown', function(e){ if(e.key==='Enter' && e.target.classList.contains('hn')){ e.preventDefault(); checkHelpBox(e.target); } });
+  dlgb.addEventListener('change', function(e){ if(e.target.classList.contains('hn')) checkHelpBox(e.target); });
+  dlgb.addEventListener('input', function(e){ if(e.target.classList.contains('hn')) e.target.classList.remove('bad'); });
+  dlgb.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.rv'); if(!b) return;
+    var box = b.closest('.hin'), inp = box.querySelector('.hn');
+    inp.value = inp.dataset.r; inp.classList.remove('bad'); inp.classList.add('peek'); inp.disabled = true;
+    b.hidden = true; box.querySelector('.hfb').textContent = '👁️';
+  });
+  dlgread.addEventListener('click', function(){ readSteps(Array.prototype.slice.call(dlgb.querySelectorAll('[data-say]'))); });
+  document.getElementById('dlgx').addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('close', stopReading);
+  dlg.addEventListener('click', function(e){ if(e.target===dlg) dlg.close(); });
+  function openHelp(num){
+    stopReading();
+    var html = voice ? '' : '<div class="vmsg">🔇 כדי לשמוע את ההסבר בקול של אישה, פתחי את הדף בדפדפן Microsoft Edge.</div>';
+    html += '<div class="vmsg">ההסבר מראה <b>איך</b> לפתור. בכל תיבה כתבי את מה שחישבת ולחצי Enter. אם לא הצלחת פעמיים, אפשר להציץ 👁️. 💪</div>';
+    HX[num].forEach(function(sec){
+      html += '<div class="hsec"><div class="hsech"><h3 data-say="' + toSay(sec.h) + '">' + sec.h + '</h3>' + (voice ? '<button class="btn" type="button" data-readsec>🔊 הקשיבי</button>' : '') + '</div>' +
+        sec.s.map(function(st){ return '<div class="hstep" data-say="' + toSay(st).replace(/"/g,'') + '">' + st + '</div>'; }).join('') + '</div>';
+    });
+    html += '<button class="btn next" type="button" data-close>הבנתי, בואי ננסה! ✏️</button>';
+    dlgt.textContent = '💡 איך פותרים את תרגיל ' + num + '?'; dlgb.innerHTML = html; dlgread.hidden = !voice;
+    if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+    dlgb.scrollTop = 0;
+    dlgb.querySelector('[data-close]').addEventListener('click', function(){ dlg.close(); });
+    dlgb.querySelectorAll('[data-readsec]').forEach(function(b){ b.addEventListener('click', function(){ readSteps(Array.prototype.slice.call(b.closest('.hsec').querySelectorAll('[data-say]'))); }); });
+  }
+  document.querySelectorAll('.ex').forEach(function(ex){
+    var num = ex.querySelector('.q .num'); if(!num) return;
+    var n = num.textContent.trim(); if(!HX[n]) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn helpbtn'; b.textContent = '💡 איך פותרים?';
+    b.addEventListener('click', function(){ openHelp(n); });
+    ex.querySelector('.q').appendChild(b);
+  });
+
+  /* ---------- progress & tabs ---------- */
+  function update(){
+    var keys = Object.keys(all), got = keys.filter(function(k){ return done[k]; }).length;
+    document.getElementById('sc').textContent = got; document.getElementById('tot').textContent = keys.length;
+    document.getElementById('barfill').style.width = (keys.length ? got/keys.length*100 : 0) + '%';
+    var newPage = null;
+    ['1','2','3','4','5','6'].forEach(function(p){
+      var ks = keys.filter(function(k){ return all[k]===p; }), g = ks.filter(function(k){ return done[k]; }).length;
+      var t = document.getElementById('tab-'+p); if(!t) return;
+      var full = ks.length>0 && g===ks.length;
+      t.querySelector('small').textContent = g+'/'+ks.length; t.classList.toggle('full', full);
+      if(full && !pageFull[p] && ready) newPage = p;
+      pageFull[p] = full;
+    });
+    var exNew = false;
+    document.querySelectorAll('.ex').forEach(function(ex){
+      var ks = keys.filter(function(k){ return exOf[k]===ex; }); if(!ks.length) return;
+      var ok = ks.every(function(k){ return done[k]; });
+      if(ok && !exDone.get(ex) && ready) exNew = true;
+      exDone.set(ex, ok); ex.classList.toggle('done', ok);
+    });
+    var fin = document.getElementById('finale'), allDone = keys.length && got===keys.length;
+    var wasHidden = fin.hidden; fin.hidden = !allDone;
+    if(wasHidden && allDone && ready){ setTimeout(playFanfare, 700); setTimeout(playStreak, 2000); speak(FIN); return; }
+    if(newPage){ setTimeout(playFanfare, 600); speak('סיימת את עמוד ' + PW[+newPage] + '! כל הכבוד!'); }
+    else if(exNew){ setTimeout(playFanfare, 500); }
+  }
+  var tabs = document.querySelectorAll('.tab');
+  function show(p){
+    document.querySelectorAll('.page').forEach(function(s){ s.hidden = s.dataset.page!==p; });
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.p===p ? 'true':'false'); });
+    try { localStorage.setItem(KEY+'-tab', p); } catch(e){}
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.dataset.p); }); });
+  document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.go); window.scrollTo({top:0, behavior:'smooth'}); }); });
+  var startTab = '1'; try { startTab = localStorage.getItem(KEY+'-tab') || '1'; } catch(e){}
+  show(startTab);
+
+  var rs = document.getElementById('reset'), armed = false;
+  rs.addEventListener('click', function(){
+    if(!armed){ armed = true; rs.textContent = 'בטוח? כל התשובות יימחקו. לחצי שוב'; setTimeout(function(){ armed=false; rs.textContent='התחלה מחדש'; }, 4000); return; }
+    try { localStorage.removeItem(KEY); localStorage.removeItem(KEY+'-tab'); } catch(e){}
+    location.reload();
+  });
+  update();
+  ready = true;
+})();
+</script>
+<!-- sl-layout:start -->
+<script>window.__SIDEKEY='tirgul-maya-lifney-mivchan-v1';window.__KIDNAME='מאיה';
+(function(){
+  /* layout add-on: runs after the worksheet engine, only rearranges and adds the work panel */
+  var KEYS = window.__SIDEKEY || 'tirgul-side';
+  var NAME = window.__KIDNAME || '';
+  var wrap = document.querySelector('.wrap'); if(!wrap) return;
+  var H = function(h){ var d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; };
+  var ICON = {
+    pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>',
+    marker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l-3 5h6l1-2"/><path d="M9 15l7-11 4 3-7 11z"/></svg>',
+    eraser:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h12"/><path d="M4 15l9-9 6 6-7 7H8z"/><path d="M9 10l6 6"/></svg>',
+    trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+    undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>',
+    redo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg>',
+    kb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h0M10 10h0M14 10h0M18 10h0M7 14h10"/></svg>',
+    grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>',
+    geo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21V4l17 17z"/><path d="M7 17v-4l4 4z"/><path d="M3 9h2M3 13h2"/></svg>',
+    ruler:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20L20 4"/><circle cx="4" cy="20" r="1.6" fill="currentColor"/><circle cx="20" cy="4" r="1.6" fill="currentColor"/></svg>',
+    rect:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="6" width="17" height="12" rx="1"/></svg>',
+    tri:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 4L21 20H3z"/></svg>',
+    circle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>',
+    angle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h17M4 20L15 5"/><path d="M10 20a6 6 0 00-2.4-4.8"/></svg>',    zin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg>',
+    zout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/></svg>',
+    wave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 15c3-8 5-8 6 0s4 4 6-3 4-5 6 0"/></svg>'
+  };
+
+  /* ---------- 0. sound on Safari (Mac, iPhone, iPad) and Chrome ----------
+     Browsers start sound only after a tap. Every Web Audio context the page makes is resumed on each tap, the iPhone
+     silent switch is told this is "playback", and speech is unlocked with one silent word on the first tap. */
+  (function(){
+    var ctxs = [], AC = window.AudioContext || window.webkitAudioContext;
+    if(AC && !AC.__sl){
+      var Wrapped = function(o){ var c = o ? new AC(o) : new AC(); ctxs.push(c); return c; };
+      Wrapped.prototype = AC.prototype; Wrapped.__sl = true;
+      try { window.AudioContext = Wrapped; window.webkitAudioContext = Wrapped; } catch(e){}
+    }
+    try { if(navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}
+    var first = true, silent = null;
+    function wav(){ /* 0.1 s of silence */
+      var n = 800, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = function(o, s){ for(var i=0;i<s.length;i++) v.setUint8(o + i, s.charCodeAt(i)); };
+      w(0,'RIFF'); v.setUint32(4, 36 + n*2, true); w(8,'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36,'data'); v.setUint32(40, n*2, true);
+      return URL.createObjectURL(new Blob([b], {type:'audio/wav'}));
+    }
+    function wake(){
+      ctxs.forEach(function(c){ if(c.state !== 'running' && c.state !== 'closed'){ try { c.resume(); } catch(e){} } });
+      if(!first) return; first = false;
+      try { silent = new Audio(wav()); silent.setAttribute('playsinline', ''); var pr = silent.play(); if(pr && pr.catch) pr.catch(function(){}); } catch(e){}
+      try { if(window.speechSynthesis && !speechSynthesis.speaking){ var u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'he-IL'; speechSynthesis.speak(u); } } catch(e){}
+    }
+    ['pointerdown','touchend','keydown','click'].forEach(function(t){ document.addEventListener(t, wake, true); });
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) ctxs.forEach(function(c){ if(c.state !== 'running' && c.state !== 'closed'){ try { c.resume(); } catch(e){} } }); });
+  })();
+  /* ---------- 1. frame: top bar, two columns ---------- */
+  var app = H('<div class="sl-app"></div>');
+  var bar = H('<header class="sl-appbar">' +
+    '<h1 class="sl-ttl"></h1><span class="sl-sp"></span>' +
+    '<button class="sl-abtn" type="button" id="sideToggle" aria-pressed="true"><span>▥</span><span class="sl-lbl">הסתרת צד העבודה</span></button>' +
+    '<button class="sl-abtn sl-ic sl-hidephone" type="button" id="fullBtn" aria-label="מסך מלא" title="מסך מלא">⛶</button></header>');
+  var cols = H('<div class="sl-cols"></div>');
+  var ws = H('<section class="sl-ws" aria-label="התרגילים"></section>');
+  var side = H('<aside class="sl-side" id="side" aria-label="צד העבודה" data-big="nb"></aside>');
+  wrap.parentNode.insertBefore(app, wrap);
+  app.appendChild(bar); app.appendChild(cols); cols.appendChild(ws); cols.appendChild(side); ws.appendChild(wrap);
+  var h1 = wrap.querySelector('.title h1');
+  bar.querySelector('.sl-ttl').textContent = h1 ? h1.textContent.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}‍️]/gu, '').replace(/\s+/g, ' ').trim() : document.title;
+  var snd = document.getElementById('snd'); if(snd){ snd.classList.add('sl-abtn'); bar.insertBefore(snd, bar.querySelector('.sl-sp').nextSibling); }
+  var vsel = document.getElementById('vsel'); if(vsel) bar.insertBefore(vsel, snd ? snd.nextSibling : null);
+
+  /* header of the exercise column: name, stars, how-to */
+  var top = wrap.querySelector('.top'), prog = top && top.querySelector('.prog'), sub = top && top.querySelector('.sub');
+  if(top){
+    var head = H('<div class="sl-wshead"></div>');
+    if(NAME) head.appendChild(H('<span class="sl-who"><span class="sl-av">👧</span>' + NAME + '</span>'));
+    head.appendChild(H('<span class="sl-pstars" aria-label="עמודים שהושלמו"></span>'));
+    if(prog) head.appendChild(prog);
+    if(sub){ var det = H('<details class="sl-howto"><summary><b>?</b>איך עובדים בדף?</summary></details>'); det.appendChild(sub); head.appendChild(det); }
+    top.appendChild(head);
+  }
+  var tabsEls = document.querySelectorAll('.tabs .tab');
+  function pageStars(){
+    var n = tabsEls.length, f = 0; tabsEls.forEach(function(t){ if(t.classList.contains('full')) f++; });
+    var ps = document.querySelector('.sl-pstars'); if(!ps) return;
+    var s = ''; if(n > 8) s = '⭐'; else for(var i=0;i<n;i++) s += i < f ? '⭐' : '☆'; ps.innerHTML = s + '<b>' + f + '/' + n + '</b>'; ps.title = 'עמודים שהושלמו: ' + f + ' מתוך ' + n;
+  }
+  var tabsBox = document.querySelector('.tabs'); if(tabsBox) new MutationObserver(pageStars).observe(tabsBox, {subtree:true, attributes:true, attributeFilter:['class']});
+  pageStars();
+
+  /* exercise cards: coloured title strip with the number, the title and the help button */
+  var COLORS = ['pink','yellow','green','sky','violet'];
+  document.querySelectorAll('.ex').forEach(function(ex){
+    var num = ex.querySelector('.q .num'), tag = ex.querySelector(':scope > .tag');
+    var col = COLORS.filter(function(c){ return ex.classList.contains(c); })[0] || 'violet';
+    var strip = H('<div class="sl-exh sl-' + col + '"><span class="sl-exn"></span><span class="sl-ext"></span></div>');
+    strip.querySelector('.sl-exn').textContent = num ? num.textContent : '';
+    strip.querySelector('.sl-ext').textContent = tag ? tag.textContent : '';
+    if(!num) strip.querySelector('.sl-exn').remove();
+    var hb = ex.querySelector('.helpbtn'); if(hb) strip.appendChild(hb);
+    ex.insertBefore(strip, ex.firstChild);
+  });
+
+  /* "next page" buttons and tabs scroll the exercise column, not the window */
+  document.addEventListener('click', function(e){
+    var t = e.target.closest && e.target.closest('[data-go],.tab');
+    if(!t) return;
+    setTimeout(function(){ ws.scrollTo({top:0, behavior:'smooth'}); switchPage(); }, 30);
+  });
+
+  /* ---------- 2. work panel ---------- */
+  var COLS = ['#1d1b2e','#2f6fe0','#e0403a','#2f9e55','#8a63d2'];
+  function colorDots(id, n){ return COLS.slice(0, n).map(function(c, i){ return '<button class="sl-dot2" type="button" data-color="' + c + '" style="background:' + c + '" aria-label="צבע" aria-pressed="' + (i===1) + '"></button>'; }).join(''); }
+  side.innerHTML =
+    '<button class="sl-abtn sl-shut" type="button" id="sideClose">✕ סגירה</button>' +
+    '<section class="sl-card sl-sd-nb">' +
+      '<div class="sl-stabs" role="tablist"><button class="sl-stab" role="tab" type="button" data-big="wb" aria-selected="false">' + ICON.wave + ' לוח מחיק</button>' +
+      '<button class="sl-stab" role="tab" type="button" data-big="nb" aria-selected="true">' + ICON.grid + ' מחברת משבצות</button></div>' +
+      '<div class="sl-pad sl-grid sl-typing" id="nbPad"><div class="sl-hint">' + ICON.kb + '<div><div>לוחצים על משבצת וכותבים, במקלדת או בכפתורים.</div><div class="sl-ex"><span><bdi dir="ltr">3/5</bdi> שבר</span><span><bdi dir="ltr">2 3/5</bdi> מעורב</span><span><bdi dir="ltr">2^3</bdi> חזקה</span><span><bdi dir="ltr">√9</bdi> שורש</span><span>📐 מקשי גאומטריה</span></div><div>Enter עובר לשורה הבאה.</div></div></div></div>' +
+      '<div class="sl-kp" id="nbKeys" dir="ltr"></div>' +
+      '<div class="sl-tools" id="nbTools">' +
+        '<button class="sl-tb" type="button" data-act="clear" aria-label="מחיקת הכול" title="מחיקת הכול">' + ICON.trash + '</button>' +
+        '<button class="sl-tb" type="button" data-act="undo" aria-label="ביטול" title="ביטול">' + ICON.undo + '</button>' +
+        '<span class="sl-sep"></span>' + colorDots('nb', 4) + '<span class="sl-sep"></span>' +
+        '<button class="sl-tb sl-wide" type="button" data-act="zout" aria-label="משבצות קטנות" title="משבצות קטנות">' + ICON.zout + '</button>' +
+        '<button class="sl-tb sl-wide" type="button" data-act="zin" aria-label="משבצות גדולות" title="משבצות גדולות">' + ICON.zin + '</button>' +
+        '<span class="sl-sep"></span>' +
+        '<button class="sl-tb" type="button" data-act="keys" aria-pressed="true" aria-label="מקלדת חשבון" title="מקלדת חשבון: להציג או להסתיר">' + ICON.kb + '</button>' +
+      '</div>' +    '</section>' +
+    '<section class="sl-card sl-sd-wb">' +
+      '<div class="sl-pad" id="wbPad"><canvas></canvas></div>' +
+      '<div id="wbTools">' +
+      '<div class="sl-tools">' +
+        '<button class="sl-tb" type="button" data-act="clear" aria-label="מחיקת הכול" title="מחיקת הכול">' + ICON.trash + '</button>' +
+        '<button class="sl-tb" type="button" data-act="redo" aria-label="שחזור" title="שחזור">' + ICON.redo + '</button>' +
+        '<button class="sl-tb" type="button" data-act="undo" aria-label="ביטול" title="ביטול">' + ICON.undo + '</button>' +
+        '<span class="sl-sep"></span>' + colorDots('wb', 4) + '<span class="sl-sep"></span>' +
+        '<button class="sl-tb" type="button" data-act="geo" aria-pressed="false" aria-label="גאומטריה" title="גאומטריה: סרגל, צורות ורשת">' + ICON.geo + '</button>' +
+        '<button class="sl-tb" type="button" data-tool="eraser" aria-label="מחק" title="מחק">' + ICON.eraser + '</button>' +
+        '<button class="sl-tb" type="button" data-tool="marker" data-mcolor="#f472b6" aria-label="מרקר ורוד" title="מרקר ורוד" style="color:#e0559a">' + ICON.marker + '</button>' +
+        '<button class="sl-tb" type="button" data-tool="marker" data-mcolor="#facc15" aria-label="מרקר צהוב" title="מרקר צהוב" style="color:#d4a106">' + ICON.marker + '</button>' +
+        '<button class="sl-tb" type="button" data-tool="pen" aria-pressed="true" aria-label="עט" title="עט">' + ICON.pen + '</button>' +
+      '</div>' +
+      '<div class="sl-tools sl-geo" hidden>' +
+        '<span class="sl-geolbl">גאומטריה:</span>' +
+        '<button class="sl-tb" type="button" data-act="grid" aria-pressed="false" aria-label="רשת משבצות" title="רשת משבצות: הצורות נצמדות למשבצות ומקבלות מידות">' + ICON.grid + '</button>' +
+        '<span class="sl-sep"></span>' +
+        '<button class="sl-tb" type="button" data-tool="line" aria-label="סרגל: קו ישר" title="סרגל: קו ישר">' + ICON.ruler + '</button>' +
+        '<button class="sl-tb" type="button" data-tool="rect" aria-label="מלבן" title="מלבן">' + ICON.rect + '</button>' +
+        '<button class="sl-tb" type="button" data-tool="tri" aria-label="משולש: 3 נקודות" title="משולש: לוחצים על 3 נקודות">' + ICON.tri + '</button>' +
+        '<button class="sl-tb" type="button" data-tool="circle" aria-label="עיגול" title="עיגול: מהמרכז החוצה">' + ICON.circle + '</button>' +
+        '<button class="sl-tb" type="button" data-tool="angle" aria-label="זווית: 3 נקודות" title="זווית: לוחצים על נקודה, קודקוד ונקודה, ומקבלים את גודל הזווית">' + ICON.angle + '</button>' +
+      '</div>' +
+      '</div>' +
+    '</section>';
+  var fab = H('<button class="sl-abtn sl-fabside" type="button" id="sideOpen">✏️ מחברת ולוח</button>');
+  app.appendChild(fab);
+
+  /* ---------- 3. drawing pads (pen, marker, eraser, undo/redo, geometry shapes), saved per worksheet page ---------- */
+  var penSeen = false, U = 26;
+  function fmt(n){ return String(Math.round(n * 10) / 10); }
+  function dist(a, b){ return Math.hypot(b[0] - a[0], b[1] - a[1]); }
+  function angleAt(a, v, b){ var d = Math.abs(Math.atan2(a[1]-v[1], a[0]-v[0]) - Math.atan2(b[1]-v[1], b[0]-v[0])) * 180 / Math.PI; return d > 180 ? 360 - d : d; }
+  var POINTS = {tri:3, angle:3};
+  function Pad(el, toolsEl, onChange){
+    var cv = el.querySelector('canvas'), ctx = cv.getContext('2d'), off = document.createElement('canvas'), octx = off.getContext('2d');
+    var self = {strokes:[], redo:[], tool:'pen', color:COLS[1], mcolor:'#facc15', el:el, grid:false}, cur = null, multi = null, dpr = 1, W = 0, Hh = 0;
+    function size(){
+      var r = el.getBoundingClientRect(); if(!r.width || !r.height) return;
+      dpr = window.devicePixelRatio || 1; W = r.width; Hh = r.height;
+      [cv, off].forEach(function(c){ c.width = Math.round(W*dpr); c.height = Math.round(Hh*dpr); });
+      redraw();
+    }
+    function label(c, txt, x, y, col){
+      c.save(); c.font = 'bold 15px "Segoe UI", Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,.95)'; c.strokeText(txt, x, y); c.fillStyle = col; c.fillText(txt, x, y); c.restore();
+    }
+    function shape(c, s){
+      var p = s.p, a = p[0], b = p[1] || a, k = s.k, g = s.g;
+      c.strokeStyle = s.c; c.fillStyle = s.c; c.lineWidth = 3; c.beginPath();
+      if(k === 'line'){ c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); }
+      if(k === 'rect'){ c.rect(Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(b[0]-a[0]), Math.abs(b[1]-a[1])); }
+      if(k === 'circle'){ c.arc(a[0], a[1], dist(a, b), 0, Math.PI * 2); }
+      if(k === 'tri' || k === 'angle'){ c.moveTo(a[0], a[1]); for(var i=1;i<p.length;i++) c.lineTo(p[i][0], p[i][1]); if(k === 'tri' && p.length === 3) c.closePath(); }
+      c.stroke();
+      if(k === 'circle'){ c.beginPath(); c.setLineDash([5, 5]); c.lineWidth = 1.5; c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); c.setLineDash([]); c.beginPath(); c.arc(a[0], a[1], 3, 0, Math.PI*2); c.fill(); }
+      if(k === 'tri' || k === 'angle' || k === 'line') p.forEach(function(q){ c.beginPath(); c.arc(q[0], q[1], 3.5, 0, Math.PI*2); c.fill(); });
+      /* measurements: lengths in squares when the grid is on, angles always */
+      if(k === 'line' && g && dist(a, b) > 4) label(c, fmt(dist(a, b) / U), (a[0]+b[0])/2, (a[1]+b[1])/2 - 13, s.c);
+      if(k === 'rect' && g){ var x0 = Math.min(a[0], b[0]), y0 = Math.min(a[1], b[1]), w = Math.abs(b[0]-a[0]), h = Math.abs(b[1]-a[1]);
+        if(w > 4) label(c, fmt(w / U), x0 + w/2, y0 - 13, s.c); if(h > 4) label(c, fmt(h / U), x0 - 16, y0 + h/2, s.c); }
+      if(k === 'circle' && g && dist(a, b) > 4) label(c, 'r=' + fmt(dist(a, b) / U), (a[0]+b[0])/2, (a[1]+b[1])/2 - 13, s.c);
+      if(k === 'tri'){ var cx = 0, cy = 0; p.forEach(function(q){ cx += q[0] / p.length; cy += q[1] / p.length; });
+        p.forEach(function(q, i){ var dx = q[0] - cx, dy = q[1] - cy, d = Math.hypot(dx, dy) || 1; label(c, 'ABC'[i], q[0] + dx/d*16, q[1] + dy/d*16, '#1d1b2e'); });
+        if(p.length === 3 && g) p.forEach(function(q, i){ var r2 = p[(i+1) % 3], mx = (q[0]+r2[0])/2, my = (q[1]+r2[1])/2, dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy) || 1; label(c, fmt(dist(q, r2) / U), mx + dx/d*14, my + dy/d*14, s.c); });
+        if(p.length === 3) p.forEach(function(q, i){ var A = p[(i+2) % 3], B = p[(i+1) % 3], dx = (A[0]+B[0])/2 - q[0], dy = (A[1]+B[1])/2 - q[1], d = Math.hypot(dx, dy) || 1; label(c, Math.round(angleAt(A, q, B)) + '°', q[0] + dx/d*26, q[1] + dy/d*26, '#7a3fb0'); });
+      }
+      if(k === 'angle' && p.length === 3){ var v = p[1], deg = angleAt(p[0], v, p[2]), a1 = Math.atan2(p[0][1]-v[1], p[0][0]-v[0]), a2 = Math.atan2(p[2][1]-v[1], p[2][0]-v[0]);
+        var diff = a2 - a1; while(diff > Math.PI) diff -= 2*Math.PI; while(diff < -Math.PI) diff += 2*Math.PI;
+        c.beginPath(); c.lineWidth = 2; c.arc(v[0], v[1], 22, a1, a1 + diff, diff < 0); c.stroke();
+        var mid = a1 + diff/2; label(c, Math.round(deg) + '°', v[0] + Math.cos(mid)*42, v[1] + Math.sin(mid)*42, '#7a3fb0'); }
+    }
+    function line(c, s){
+      var p = s.p; if(!p.length) return;
+      c.save(); c.setTransform(dpr,0,0,dpr,0,0); c.lineCap = 'round'; c.lineJoin = 'round';
+      if(s.t === 'shape'){ shape(c, s); c.restore(); return; }
+      if(s.t === 'eraser'){ c.globalCompositeOperation = 'destination-out'; c.strokeStyle = '#000'; c.lineWidth = 26; }
+      else if(s.t === 'marker'){ c.globalAlpha = .38; c.strokeStyle = s.c; c.lineWidth = 18; }
+      else { c.strokeStyle = s.c; c.lineWidth = 3; }
+      c.beginPath(); c.moveTo(p[0][0], p[0][1]);
+      if(p.length === 1) c.lineTo(p[0][0]+.1, p[0][1]+.1);
+      for(var i=1;i<p.length;i++){ var mx = (p[i-1][0]+p[i][0])/2, my = (p[i-1][1]+p[i][1])/2; c.quadraticCurveTo(p[i-1][0], p[i-1][1], mx, my); }
+      c.lineTo(p[p.length-1][0], p[p.length-1][1]); c.stroke(); c.restore();
+    }
+    function redraw(){
+      octx.setTransform(1,0,0,1,0,0); octx.clearRect(0,0,off.width,off.height);
+      self.strokes.forEach(function(s){ line(octx, s); });
+      paint();
+    }
+    function paint(){ ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(off,0,0); if(multi) line(ctx, multi); if(cur) line(ctx, cur); }
+    function pt(e){ var r = el.getBoundingClientRect(); return [Math.round((e.clientX-r.left)*10)/10, Math.round((e.clientY-r.top)*10)/10]; }
+    function snap(q){ return self.grid ? [Math.round(q[0] / U) * U, Math.round(q[1] / U) * U] : q; }
+    function isShape(t){ return t === 'line' || t === 'rect' || t === 'circle' || t === 'tri' || t === 'angle'; }
+    function commit(s){ s.at = Date.now(); self.strokes.push(s); self.redo = []; redraw(); onChange(); }
+    el.addEventListener('pointerdown', function(e){
+      if(self.tool === 'type') return;
+      if(e.pointerType === 'pen') penSeen = true;
+      if(e.pointerType === 'touch' && penSeen) return;          /* palm rejection once a stylus was used */
+      if(e.button > 0) return;
+      e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch(err){}
+      if(POINTS[self.tool]){                                    /* triangle / angle: tap the points one by one */
+        if(!multi || multi.k !== self.tool) multi = {t:'shape', k:self.tool, p:[], c:self.color, g:self.grid};
+        multi.p.push(snap(pt(e)));
+        if(multi.p.length === POINTS[self.tool]){ var m = multi; multi = null; commit(m); } else paint();
+        return;
+      }
+      if(isShape(self.tool)){ var s0 = snap(pt(e)); cur = {t:'shape', k:self.tool, p:[s0, s0], c:self.color, g:self.grid, id:e.pointerId}; paint(); return; }
+      cur = {t:self.tool, c:self.tool === 'marker' ? self.mcolor : self.color, p:[pt(e)], id:e.pointerId}; paint();
+    });
+    el.addEventListener('pointermove', function(e){
+      if(!cur || e.pointerId !== cur.id) return;
+      if(cur.t === 'shape'){ cur.p[1] = snap(pt(e)); paint(); return; }
+      var list = e.getCoalescedEvents ? e.getCoalescedEvents() : []; if(!list.length) list = [e]; list.forEach(function(ev){ cur.p.push(pt(ev)); }); paint();
+    });
+    function end(e){ if(!cur || e.pointerId !== cur.id) return; delete cur.id; var s = cur; cur = null;
+      if(s.t === 'shape' && dist(s.p[0], s.p[1]) < 4){ paint(); return; } commit(s); }
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    toolsEl.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      if(b.dataset.tool){ self.tool = b.dataset.tool; if(b.dataset.mcolor) self.mcolor = b.dataset.mcolor; multi = null; paint();
+        toolsEl.querySelectorAll('[data-tool]').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+        if(self.onTool) self.onTool(self.tool); }
+      if(b.dataset.color){ self.color = b.dataset.color; toolsEl.querySelectorAll('[data-color]').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+        if(self.tool === 'eraser' || self.tool === 'marker'){ var pb = toolsEl.querySelector('[data-tool="pen"]'); pb.click(); } if(self.onColor) self.onColor(self.color); }
+      if(b.dataset.act === 'undo'){ if(multi){ multi = null; paint(); return; } if(self.strokes.length){ self.redo.push(self.strokes.pop()); redraw(); onChange(); } }
+      if(b.dataset.act === 'redo' && self.redo.length){ self.strokes.push(self.redo.pop()); redraw(); onChange(); }
+      if(b.dataset.act === 'grid') self.setGrid(!self.grid, true);
+      if(b.dataset.act === 'geo'){ var row = toolsEl.querySelector('.sl-geo'); row.hidden = !row.hidden; b.setAttribute('aria-pressed', !row.hidden);
+        if(row.hidden && isShape(self.tool)) toolsEl.querySelector('[data-tool="pen"]').click(); }
+      if(b.dataset.act === 'clear'){
+        if(!b.classList.contains('sl-warn')){ b.classList.add('sl-warn'); b.title = 'לחצי שוב כדי למחוק הכול'; setTimeout(function(){ b.classList.remove('sl-warn'); b.title = 'מחיקת הכול'; }, 2500); return; }
+        b.classList.remove('sl-warn'); self.strokes = []; self.redo = []; multi = null; redraw(); onChange();
+      }
+    });
+    self.setGrid = function(on, user){ self.grid = !!on; el.classList.toggle('sl-wbgrid', self.grid); var gb = toolsEl.querySelector('[data-act="grid"]'); if(gb) gb.setAttribute('aria-pressed', self.grid); if(user) onChange(); };
+    self.size = size; self.redraw = redraw;
+    self.load = function(d){ self.strokes = (d && d.s) || []; self.redo = []; multi = null; self.setGrid(d && d.g); redraw(); };
+    self.dump = function(){ return {s:self.strokes, g:self.grid}; };
+    if(window.ResizeObserver) new ResizeObserver(size).observe(el); else window.addEventListener('resize', size);
+    setTimeout(size, 0);
+    return self;
+  }
+
+  var page = '1';
+  function store(){ try { return JSON.parse(localStorage.getItem(KEYS + '-side')) || {}; } catch(e){ return {}; } }
+  var saveT = null;
+  function save(){ clearTimeout(saveT); saveT = setTimeout(function(){ var all = store(); all[page] = {nb:nb.dump(), wb:wb.dump()}; try { localStorage.setItem(KEYS + '-side', JSON.stringify(all)); } catch(e){} }, 300); }
+  var wb = Pad(document.getElementById('wbPad'), document.getElementById('wbTools'), save);
+
+  /* ---------- 4. grid notebook: typing only, left to right, notes line by line, no calculating ----------
+     3/5 fraction · 2 3/5 mixed · (2+3)/5 fraction of a group · 2^3 or 2^(n+1) power · √9 or √(16+9) root · * × · - −  */
+  var nbPad = document.getElementById('nbPad'), nbTools = document.getElementById('nbTools'), nbKeys = document.getElementById('nbKeys');
+  var lines = [], hist = [], lastState = '[]';
+  var nb = {el:nbPad, color:COLS[1]};
+  var doc = document.createElement('div'); doc.className = 'sl-doc'; nbPad.appendChild(doc);
+  var hint = nbPad.querySelector('.sl-hint');
+  function pref(k, v){ try { if(v === undefined) return localStorage.getItem(KEYS + '-' + k); localStorage.setItem(KEYS + '-' + k, v); } catch(e){} }
+  var CELLS = [20, 26, 32, 40], cellI = Math.min(3, Math.max(0, +(pref('cell') || 1)));
+  function setCell(i){ cellI = Math.min(CELLS.length - 1, Math.max(0, i)); nbPad.style.setProperty('--cell', CELLS[cellI] + 'px'); pref('cell', cellI); }
+  setCell(cellI);
+  function showHint(){ hint.hidden = lines.some(function(l){ return l.raw || l.el.classList.contains('sl-editing'); }); }
+
+  function pretty(s){
+    var i = 0;
+    var OPS = {'*':'×', '-':'−', '<':'&lt;', '>':'&gt;', '&':'&amp;', '"':'&quot;'};
+    function atom(){
+      var c = s[i], m;
+      if(c === '('){ i++; var inner = seq(')'); if(s[i] === ')') i++; return {h:'(' + inner + ')', inner:inner, p:true}; }
+      if(c === '√'){ i++; var a = atom(); if(!a) return {h:'√'}; a = post(a, true); return {h:'<span class="sl-rt"><span class="sl-rs">√</span><span class="sl-rad">' + (a.p ? a.inner : a.h) + '</span></span>'}; }
+      m = s.slice(i).match(/^(\d+(?:[.,]\d+)?|[A-Za-zא-ת]+)/);
+      if(m){ i += m[0].length; return {h:m[0]}; }
+      return null;
+    }
+    function post(a, noFrac){
+      for(;;){
+        if(s[i] === '^'){ i++; var e = atom(); a = e ? {h:a.h + '<sup>' + (e.p ? e.inner : e.h) + '</sup>'} : {h:a.h + '^'}; continue; }
+        if(noFrac) return a;
+        var j = i; while(s[j] === ' ') j++;
+        if(s[j] === '/'){ var save = i; i = j + 1; while(s[i] === ' ') i++; var bb = atom();
+          if(bb){ bb = post(bb, true); a = {h:'<span class="sl-f"><span>' + (a.p ? a.inner : a.h) + '</span><span>' + (bb.p ? bb.inner : bb.h) + '</span></span>'}; continue; }
+          i = save; }
+        return a;
+      }
+    }
+    function seq(end){
+      var out = '';
+      while(i < s.length && s[i] !== end){ var a = atom(); if(a) out += post(a).h; else { out += OPS[s[i]] || s[i]; i++; } }
+      return out;
+    }
+    var html = ''; while(i < s.length){ html += seq(null); if(i < s.length){ html += s[i] === '<' ? '&lt;' : s[i]; i++; } }
+    return html;
+  }
+  function render(l){ l.el.dir = 'ltr'; l.el.innerHTML = pretty(l.raw); l.el.style.color = l.c; }
+  function mkLine(l, at){
+    var el = document.createElement('div'); el.className = 'sl-ln'; el.spellcheck = false; el.setAttribute('autocapitalize','off'); el.setAttribute('autocomplete','off');
+    l.el = el; if(at == null || at >= lines.length){ doc.appendChild(el); lines.push(l); } else { doc.insertBefore(el, lines[at].el); lines.splice(at, 0, l); }
+    render(l); wire(l); return l;
+  }
+  function editing(){ return lines.filter(function(l){ return l.el.classList.contains('sl-editing'); })[0]; }
+  var kpOn = pref('keys') === null ? window.matchMedia('(any-pointer:coarse)').matches : pref('keys') === '1';
+  function edit(l){
+    finishAll(l);
+    if(!l.el.classList.contains('sl-editing')){ l.el.contentEditable = 'true'; l.el.classList.add('sl-editing'); l.el.textContent = l.raw; }
+    l.el.setAttribute('inputmode', kpOn ? 'none' : 'text');
+    l.el.focus(); var r = document.createRange(); r.selectNodeContents(l.el); r.collapse(false); var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    l.el.scrollIntoView({block:'nearest'});
+    showHint();
+  }
+  function finishAll(except){ lines.slice().forEach(function(x){ if(x !== except && x.el.classList.contains('sl-editing')) finish(x); }); }
+  function state(){ return JSON.stringify(lines.map(function(l){ return {raw:l.raw, c:l.c}; })); }
+  function remember(){ var now = state(); if(now !== lastState){ hist.push(lastState); if(hist.length > 80) hist.shift(); lastState = now; save(); } }
+  function trim(){ while(lines.length && !lines[lines.length-1].raw && !lines[lines.length-1].el.classList.contains('sl-editing')){ lines.pop().el.remove(); } }
+  function finish(l){
+    if(!l.el.classList.contains('sl-editing')) return;
+    l.el.classList.remove('sl-editing'); l.raw = l.el.textContent.replace(/\s+/g,' ').trim(); l.el.contentEditable = 'false';
+    render(l); trim(); showHint(); remember();
+  }
+  function newLineAfter(l){ finish(l); var i = lines.indexOf(l); edit(mkLine({raw:'', c:l.c}, i < 0 ? null : i + 1)); }
+  function wire(l){
+    l.el.addEventListener('blur', function(){ finish(l); });
+    l.el.addEventListener('pointerdown', function(e){ e.stopPropagation(); if(!l.el.classList.contains('sl-editing')){ e.preventDefault(); edit(l); } });
+    l.el.addEventListener('keydown', function(e){
+      var i = lines.indexOf(l);
+      if(e.key === 'Enter'){ e.preventDefault(); newLineAfter(l); }
+      else if(e.key === 'Backspace' && !l.el.textContent && i > 0){ e.preventDefault(); var prev = lines[i-1]; lines.splice(i, 1); l.el.remove(); edit(prev); remember(); }
+      else if(e.key === 'ArrowUp' && i > 0){ e.preventDefault(); edit(lines[i-1]); }
+      else if(e.key === 'ArrowDown' && i < lines.length - 1){ e.preventDefault(); edit(lines[i+1]); }
+      else if(e.key === 'Escape'){ e.preventDefault(); finish(l); }
+    });
+  }
+  /* a tap below the last line starts a new line there (empty lines above it keep the space) */
+  doc.addEventListener('pointerdown', function(e){
+    if(e.target.closest('.sl-ln')) return;
+    e.preventDefault(); finishAll();
+    var ROW = CELLS[cellI] * 2, r = doc.getBoundingClientRect(), row = Math.max(0, Math.floor((e.clientY - r.top + doc.scrollTop) / ROW));
+    var y = 0; lines.forEach(function(l){ y += l.el.offsetHeight; }); var have = Math.round(y / ROW);
+    var l = null; for(var k = have; k <= row || !l; k++) l = mkLine({raw:'', c:nb.color});
+    edit(l);
+  });
+
+  /* keypad and tool buttons must not take the keyboard away from the line being typed */
+  [nbTools, nbKeys].forEach(function(x){ x.addEventListener('mousedown', function(e){ if(e.target.closest('button')) e.preventDefault(); }); });
+  function current(){ var l = editing(); if(!l){ l = lines.length && !lines[lines.length-1].raw ? lines[lines.length-1] : mkLine({raw:'', c:nb.color}); edit(l); } return l; }
+  function insert(s){ var l = current(); l.el.focus(); if(!document.execCommand('insertText', false, s)) l.el.textContent += s; }
+  var KEYS_MAIN = ['7','8','9','+','−','(',')', '4','5','6','×',':','=','⌫', '1','2','3','a/b','x²','√','↵', '0','.','xⁿ','<','>','📐','⤡'];
+  var KEYS_GEO  = ['7','8','9','∠','△','°','⌫', '4','5','6','π','⊥','∥','↵', '1','2','3','ס"מ','סמ"ר','x²','=', '0','.','123','A','B','C','⤡'];
+  var KEYMAP = {'−':' - ', '+':' + ', '×':' * ', ':':' : ', '=':' = ', '<':' < ', '>':' > ', 'a/b':'/', 'x²':'^2', 'xⁿ':'^', '√':'√',
+    'ס"מ':' ס"מ', 'סמ"ר':' סמ"ר', '⊥':' ⊥ ', '∥':' ∥ ', '∠':'∠', '△':'△'};
+  var TITLES = {'⌫':'מחיקת תו','↵':'שורה חדשה','⤡':'מקלדת קטנה / גדולה','a/b':'שבר','x²':'בריבוע','xⁿ':'חזקה','√':'שורש','📐':'מקשי גאומטריה','123':'חזרה למקשי חשבון',
+    '∠':'זווית','△':'משולש','°':'מעלות','π':'פאי','⊥':'מאונך','∥':'מקביל','ס"מ':'סנטימטר','סמ"ר':'סנטימטר רבוע'};
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+  function keypad(which){
+    nbKeys.dataset.page = which;
+    nbKeys.innerHTML = (which === 'geo' ? KEYS_GEO : KEYS_MAIN).map(function(k){
+      var cls = /^[0-9.]$/.test(k) ? ' sl-dig' : /^(↵|⌫|⤡|📐|123)$/.test(k) ? ' sl-fn' : /[א-ת]/.test(k) ? ' sl-unit' : '';
+      var lbl = k === 'a/b' ? '<span class="sl-f"><span>a</span><span>b</span></span>' : k === 'x²' ? 'x<sup>2</sup>' : k === 'xⁿ' ? 'x<sup>n</sup>' : k === '√' ? '<span class="sl-rt"><span class="sl-rs">√</span><span class="sl-rad">x</span></span>' : esc(k);
+      var t = esc(TITLES[k] || k);
+      return '<button type="button" class="sl-k' + cls + '" data-k="' + esc(k) + '" title="' + t + '" aria-label="' + t + '"><span>' + lbl + '</span></button>';
+    }).join('');
+  }
+  keypad('main');
+  nbKeys.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return; var k = b.dataset.k;
+    if(k === '📐'){ keypad('geo'); return; }
+    if(k === '123'){ keypad('main'); return; }
+    if(k === '⤡'){ nbKeys.classList.toggle('sl-small'); pref('keysmall', nbKeys.classList.contains('sl-small') ? '1' : '0'); return; }
+    if(k === '↵'){ newLineAfter(current()); return; }
+    if(k === '⌫'){ var l = current(); if(!l.el.textContent){ var i = lines.indexOf(l); if(i > 0){ lines.splice(i, 1); l.el.remove(); edit(lines[i-1]); remember(); } return; }
+      l.el.focus(); if(!document.execCommand('delete')) l.el.textContent = l.el.textContent.slice(0, -1); return; }
+    insert(KEYMAP[k] || k);
+  });  if(pref('keysmall') === '1') nbKeys.classList.add('sl-small');
+  function setKeys(on){ kpOn = on; nbKeys.hidden = !on; pref('keys', on ? '1' : '0'); nbTools.querySelector('[data-act="keys"]').setAttribute('aria-pressed', on);
+    var l = editing(); if(l){ l.el.setAttribute('inputmode', on ? 'none' : 'text'); l.el.blur(); edit(l); } }
+  nbKeys.hidden = !kpOn; nbTools.querySelector('[data-act="keys"]').setAttribute('aria-pressed', kpOn);
+
+  nbTools.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    if(b.dataset.color){ nb.color = b.dataset.color; nbTools.querySelectorAll('[data-color]').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+      var a = editing(); if(a){ a.c = nb.color; a.el.style.color = nb.color; } }
+    if(b.dataset.act === 'zin') setCell(cellI + 1);
+    if(b.dataset.act === 'zout') setCell(cellI - 1);
+    if(b.dataset.act === 'keys') setKeys(!kpOn);
+    if(b.dataset.act === 'undo'){ finishAll(); if(hist.length){ var s = hist.pop(); setLines(JSON.parse(s)); lastState = s; save(); } }
+    if(b.dataset.act === 'clear'){
+      if(!b.classList.contains('sl-warn')){ b.classList.add('sl-warn'); b.title = 'לחצי שוב כדי למחוק הכול'; setTimeout(function(){ b.classList.remove('sl-warn'); b.title = 'מחיקת הכול'; }, 2500); return; }
+      b.classList.remove('sl-warn'); finishAll(); setLines([]); remember();
+    }
+  });
+  function setLines(arr){ lines.forEach(function(l){ l.el.remove(); }); lines = []; arr.forEach(function(x){ mkLine({raw:x.raw || '', c:x.c || COLS[1]}); }); showHint(); }
+  nb.dump = function(){ return {l:lines.map(function(l){ return {raw:l.raw, c:l.c}; })}; };
+  nb.load = function(d){
+    var arr = (d && d.l) || ((d && d.t) || []).slice().sort(function(a, b){ return a.y - b.y; });   /* d.t: older saved notes */
+    setLines(arr); hist = []; lastState = state();
+  };
+  nb.size = function(){};
+  nb.pretty = pretty;
+  /* ---------- 5. page switching, show/hide, full screen ---------- */
+  function curPage(){ var p = document.querySelector('.page:not([hidden])'); return p ? p.dataset.page : '1'; }
+  function switchPage(){
+    var p = curPage(); if(p === page && switchPage.done) return; switchPage.done = true;
+    finishAll();
+    if(page !== p){ var all = store(); all[page] = {nb:nb.dump(), wb:wb.dump()}; try { localStorage.setItem(KEYS + '-side', JSON.stringify(all)); } catch(e){} }
+    page = p; var d = store()[p] || {}; nb.load(d.nb); wb.load(d.wb);
+  }
+  switchPage();
+
+  side.querySelectorAll('.sl-stab').forEach(function(b){ b.addEventListener('click', function(){
+    side.dataset.big = b.dataset.big; side.querySelectorAll('.sl-stab').forEach(function(x){ x.setAttribute('aria-selected', x === b); });
+    setTimeout(function(){ nb.size(); wb.size(); }, 280);
+  }); });
+
+  var phone = window.matchMedia('(max-width:760px)');
+  var tg = document.getElementById('sideToggle');
+  function label(){ var shown = phone.matches ? app.classList.contains('sl-sideopen') : !app.classList.contains('sl-noside');
+    tg.setAttribute('aria-pressed', shown); tg.querySelector('.sl-lbl').textContent = shown ? 'הסתרת צד העבודה' : 'הצגת צד העבודה'; }
+  function setSide(show){
+    if(phone.matches) app.classList.toggle('sl-sideopen', show); else app.classList.toggle('sl-noside', !show);
+    try { localStorage.setItem(KEYS + '-sideshow', show ? '1' : '0'); } catch(e){}
+    label(); setTimeout(function(){ nb.size(); wb.size(); }, 320);
+  }
+  tg.addEventListener('click', function(){ setSide(phone.matches ? !app.classList.contains('sl-sideopen') : app.classList.contains('sl-noside')); });
+  document.getElementById('sideClose').addEventListener('click', function(){ setSide(false); });
+  fab.addEventListener('click', function(){ setSide(true); });
+  try { if(!phone.matches && localStorage.getItem(KEYS + '-sideshow') === '0') app.classList.add('sl-noside'); } catch(e){}
+  (phone.addEventListener ? phone.addEventListener.bind(phone, 'change') : phone.addListener.bind(phone))(function(){ label(); setTimeout(function(){ nb.size(); wb.size(); }, 50); });
+  label();
+  var fb = document.getElementById('fullBtn');
+  fb.addEventListener('click', function(){
+    try { if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch(e){}
+  });
+  window.__side = {nb:nb, wb:wb, setSide:setSide, lines:function(){ return lines; }, pretty:pretty, setCell:setCell, switchPage:switchPage};
+})();
+
+</script>
+<!-- sl-layout:end -->
+</body>
+</html>
