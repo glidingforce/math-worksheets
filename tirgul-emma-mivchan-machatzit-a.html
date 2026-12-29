@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מתכוננות למבחן המסכם: מחצית א׳</title>
-<meta name="claude:search" content="דף תרגול אינטראקטיבי במתמטיקה לכיתה ה׳ לקראת מבחן מסכם: שברים, מספרים טבעיים וגיאומטריה, בשישה עמודים עם כוכבים, הסברים צעד אחרי צעד ומחברת משבצות ולוח מחיק בצד. Interactive Hebrew grade-5 math review worksheet with fractions, whole numbers and geometry.">
+<meta name="claude:search" content="דף תרגול אינטראקטיבי במתמטיקה לכיתה ה׳ לקראת מבחן מסכם: שברים, מספרים טבעיים וגיאומטריה, בעשרה עמודים עם כוכבים, הסברים צעד אחרי צעד ומחברת משבצות ולוח מחיק בצד. Interactive Hebrew grade-5 math review worksheet with fractions, whole numbers and geometry.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Varela+Round&display=swap">
 <style>
@@ -214,6 +214,36 @@ dialog.dlg::backdrop{ background:rgba(20,16,40,.5) }
 .prow .who{ font-family:var(--display); font-weight:700; color:var(--violet) }
 .sym{ direction:ltr; unicode-bidi:isolate; display:inline-block; font-family:var(--display); font-weight:700 }
 .choice .btn .sym{ min-width:1.2em }
+/* exam-style tasks */
+.nline,.order,.geo,.ang,.multi{ display:flex; flex-direction:column; align-items:center; gap:10px; background:var(--surface-2); border:2px solid var(--line); border-radius:16px; padding:12px }
+.multi{ align-items:stretch }
+.nline.ok,.order.ok,.geo.ok,.ang.ok,.multi.ok{ border-color:var(--ok); background:var(--ok-soft) }
+.nline svg,.geo svg,.ang svg{ width:100%; height:auto; direction:ltr; touch-action:manipulation }
+.nline svg{ max-width:640px } .ang svg{ max-width:340px }
+.nline .ax{ stroke:var(--ink); stroke-width:2.5 } .nline .ax.thin{ stroke-width:1.8 }
+.nline text{ fill:var(--ink); font-family:Rubik,Arial; font-weight:700; font-size:18px; text-anchor:middle }
+.nline .mk circle{ fill:var(--coral); stroke:var(--surface); stroke-width:2 } .nline .who{ font-size:24px }
+.hit{ fill:transparent; cursor:pointer } .nline .hit:hover{ fill:var(--violet); fill-opacity:.1 }
+.arrows{ direction:ltr; display:inline-flex; gap:6px }
+.wbar{ justify-content:center }
+.btn.chk{ background:var(--violet); border-color:var(--violet); color:#fff }
+.order .pool{ justify-content:center } .order .pool .btn{ font-size:19px; min-width:58px } .order .pool .btn:disabled{ opacity:.25; cursor:default }
+.oends{ direction:ltr; display:flex; justify-content:space-between; width:100%; max-width:480px; color:var(--muted); font-size:14px }
+.oslots{ direction:ltr; display:flex; align-items:center; justify-content:center; gap:5px; flex-wrap:wrap }
+.oslot{ min-width:58px; min-height:54px; border-style:dashed; font-size:19px; padding:4px 6px; background:var(--field) }
+.geo .dt0{ fill:var(--muted) } .geo .hit:hover{ fill:var(--violet); fill-opacity:.12 }
+.geo .shp{ fill:none; stroke:var(--violet); stroke-width:3.5; stroke-linejoin:round } .geo .shp.full{ fill:var(--violet); fill-opacity:.18 }
+.geo .vx,.ang .vx{ fill:var(--coral) } .geo .vx.gv{ fill:var(--sky) }
+.geo text{ fill:var(--ink); font-family:Rubik,Arial; font-weight:700; font-size:16px; text-anchor:middle }
+.ang .ray{ stroke:var(--violet); stroke-width:4.5; stroke-linecap:round } .ang .ray.mv{ stroke:var(--coral) }
+.ang .arc{ fill:none; stroke:var(--sun); stroke-width:3 }
+.ang input[type=range]{ width:100%; max-width:320px; height:32px; accent-color:var(--violet) }
+.multi .btn.sel{ border-color:var(--violet); background:var(--violet-soft); color:var(--violet); font-weight:700 }
+.multi .btn.sel::before{ content:"✓ " }
+.duo{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px }
+.tab{ flex:none }
+.sl-ws .tabs{ gap:6px } .sl-ws .tab{ font-size:15px; padding:6px 11px }
+@media (max-width:760px){ .oslots{ flex-wrap:nowrap; width:100%; gap:2px } .oslot{ flex:1 1 0; min-width:0; font-size:14px; padding:2px } .tabs{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none } }
 /* sl-layout:start */
 /* ===== new layout: exercises (right) + work panel (left) ===== */
 body{ margin:0; background:linear-gradient(180deg,#ece9fb 0,#f4f2fb 220px) }
@@ -396,7 +426,7 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
   <header class="top">
     <div class="title">
       <h1>מתכוננות למבחן המסכם: מחצית א׳ 🏆</h1>
-      <div class="sub">שלום אמה! 👋 כאן חוזרים על כל הנושאים של המבחן: שברים, מספרים טבעיים וגיאומטריה. בכל תרגיל אפשר ללחוץ על 💡 איך פותרים? ולקבל הסבר צעד אחרי צעד. כותבים תשובה ולוחצים Enter, ועל כל תשובה נכונה מקבלים כוכב ⭐. בהצלחה!</div>
+      <div class="sub">שלום אמה! 👋 כאן חוזרים על כל הנושאים של המבחן: שברים, מספרים טבעיים וגיאומטריה. בעמודים 1–5 חוזרים על החומר, בעמודים 7–9 יש משוואות, סרטוטים וחידות, ובעמודים 6 ו־10 יש מבחן לדוגמה. בכל תרגיל אפשר ללחוץ על 💡 איך פותרים? ולקבל הסבר צעד אחרי צעד. כותבים תשובה ולוחצים Enter, ועל כל תשובה נכונה מקבלים כוכב ⭐. בהצלחה!</div>
     </div>
     <div class="prog" aria-live="polite"><span class="stars">⭐ <span id="sc">0</span> / <span id="tot">0</span></span><span class="bar"><i id="barfill"></i></span>
       <button class="btn" type="button" id="snd" aria-pressed="true">🔊 צלילים</button>
@@ -405,12 +435,16 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
   </header>
 
   <nav class="tabs" role="tablist" aria-label="עמודים">
-    <button class="tab" role="tab" data-p="1" id="tab-1">1 שבר ומספר מעורב <small></small></button>
-    <button class="tab" role="tab" data-p="2" id="tab-2">2 משווים, מחברים, כופלים <small></small></button>
-    <button class="tab" role="tab" data-p="3" id="tab-3">3 שבר מכמות וחילוק <small></small></button>
-    <button class="tab" role="tab" data-p="4" id="tab-4">4 מספרים טבעיים <small></small></button>
+    <button class="tab" role="tab" data-p="1" id="tab-1">1 שבר ומעורב <small></small></button>
+    <button class="tab" role="tab" data-p="2" id="tab-2">2 משווים ומחברים <small></small></button>
+    <button class="tab" role="tab" data-p="3" id="tab-3">3 שבר מכמות <small></small></button>
+    <button class="tab" role="tab" data-p="4" id="tab-4">4 מספרים <small></small></button>
     <button class="tab" role="tab" data-p="5" id="tab-5">5 גיאומטריה <small></small></button>
-    <button class="tab" role="tab" data-p="6" id="tab-6">6 מבחן לדוגמה <small></small></button>
+    <button class="tab" role="tab" data-p="6" id="tab-6">6 מבחן 1 <small></small></button>
+    <button class="tab" role="tab" data-p="7" id="tab-7">7 חידות שברים <small></small></button>
+    <button class="tab" role="tab" data-p="8" id="tab-8">8 חושבים חכם <small></small></button>
+    <button class="tab" role="tab" data-p="9" id="tab-9">9 משרטטים <small></small></button>
+    <button class="tab" role="tab" data-p="10" id="tab-10">10 מבחן 2 <small></small></button>
   </nav>
 
   <main>
@@ -437,19 +471,19 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
         </svg>
       </div>
       <div class="grid2">
-        <div class="row"><span class="let">א</span>איזה חלק צבוע? <span class="eq"><span class="fra" data-n="3" data-d="8" data-hint="ספרי את כל החלקים: זה המכנה. ספרי את החלקים הצבועים: זה המונה."><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
-        <div class="row">ואיזה חלק <b>לא</b> צבוע? <span class="eq"><span class="fra" data-n="5" data-d="8" data-hint="כמה חלקים לבנים יש? ולכמה חלקים חילקו את המלבן?"><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
-        <div class="row"><span class="let">ב</span>איזה חלק מהעיגול צבוע? <span class="eq"><span class="fra" data-n="5" data-d="6" data-hint="לכמה חלקים שווים חילקו את העיגול? כמה מהם צבועים?"><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
+        <div class="row"><span class="let">א</span>איזה חלק צבוע? <span class="eq"><span class="fra" data-k="fra0" data-n="3" data-d="8" data-hint="ספרי את כל החלקים: זה המכנה. ספרי את החלקים הצבועים: זה המונה."><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
+        <div class="row">ואיזה חלק <b>לא</b> צבוע? <span class="eq"><span class="fra" data-k="fra1" data-n="5" data-d="8" data-hint="כמה חלקים לבנים יש? ולכמה חלקים חילקו את המלבן?"><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
+        <div class="row"><span class="let">ב</span>איזה חלק מהעיגול צבוע? <span class="eq"><span class="fra" data-k="fra2" data-n="5" data-d="6" data-hint="לכמה חלקים שווים חילקו את העיגול? כמה מהם צבועים?"><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
       </div>
       <div class="part">
         <div><span class="let">ג</span> רפאל אומר: ״בצורה ג החלק הצבוע הוא [[1/4]], כי יש 4 חלקים ואחד מהם צבוע.״ האם רפאל צודק?</div>
-        <div class="choice" data-correct="no" data-strict data-msgs='{"yes":"הסתכלי טוב על ארבעת החלקים בצורה ג. האם הם באותו גודל? המכנה סופר רק חלקים שווים.","no":"נכון! החלקים בצורה ג לא שווים, ולכן אי אפשר לומר שהצבוע הוא ⁦1/4⁩. הוא אפילו קטן מרבע."}'>
+        <div class="choice" data-k="choice0" data-correct="no" data-strict data-msgs='{"yes":"הסתכלי טוב על ארבעת החלקים בצורה ג. האם הם באותו גודל? המכנה סופר רק חלקים שווים.","no":"נכון! החלקים בצורה ג לא שווים, ולכן אי אפשר לומר שהצבוע הוא ⁦1/4⁩. הוא אפילו קטן מרבע."}'>
           <button class="btn" type="button" data-v="yes">צודק</button><button class="btn" type="button" data-v="no">לא צודק</button></div>
         <div><span class="let">ד</span> ובצורה ד: האם החלק הצבוע הוא [[1/4]] מהריבוע?</div>
-        <div class="choice" data-correct="yes" data-strict data-msgs='{"yes":"נכון! האלכסונים חילקו את הריבוע ל־4 משולשים שווים, ואחד מהם צבוע.","no":"בדקי: האם ארבעת המשולשים בצורה ד שווים זה לזה? אם כן, כל אחד מהם הוא רבע."}'>
+        <div class="choice" data-k="choice1" data-correct="yes" data-strict data-msgs='{"yes":"נכון! האלכסונים חילקו את הריבוע ל־4 משולשים שווים, ואחד מהם צבוע.","no":"בדקי: האם ארבעת המשולשים בצורה ד שווים זה לזה? אם כן, כל אחד מהם הוא רבע."}'>
           <button class="btn" type="button" data-v="yes">כן</button><button class="btn" type="button" data-v="no">לא</button></div>
       </div>
-      <div class="row">🏊 <span class="let">ה</span> אמה שחתה [[3/10]] מהמסלול באימון. איזה חלק מהמסלול נשאר לה? <span class="eq"><span class="fra" data-n="7" data-d="10" data-hint="המסלול השלם הוא 10 עשיריות. כמה עשיריות כבר שחתה?"><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
+      <div class="row">🏊 <span class="let">ה</span> אמה שחתה [[3/10]] מהמסלול באימון. איזה חלק מהמסלול נשאר לה? <span class="eq"><span class="fra" data-k="fra3" data-n="7" data-d="10" data-hint="המסלול השלם הוא 10 עשיריות. כמה עשיריות כבר שחתה?"><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
       <div class="fb" aria-live="polite"></div>
     </div>
 
@@ -470,16 +504,15 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
       </div>
       <div class="part">
         <div class="row">כמה חמישיות יש בשלם אחד (מ־0 עד 1)? <span class="eq sm"><input class="n" id="nl0" data-a="5" data-hint="ספרי את הרווחים בין הסימנים מ־0 עד 1."></span></div>
-        <div class="row"><b class="l">A</b> איפה עומדת אמה? <span class="eq"><span class="fra" data-n="3" data-d="5" data-hint="כל רווח הוא חמישית. כמה רווחים יש מ־0 עד A?"><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span> ק״מ</div>
+        <div class="row"><b class="l">A</b> איפה עומדת אמה? <span class="eq"><span class="fra" data-k="fra4" data-n="3" data-d="5" data-hint="כל רווח הוא חמישית. כמה רווחים יש מ־0 עד A?"><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span> ק״מ</div>
         <div class="row"><b class="l">B</b> איפה עומד אבא? כתבי כמספר מעורב: <span class="eq"><span class="mix" id="nlB" data-v="1 2/5" data-traps='{"1 7/5":"⁦7/5⁩ גדול משלם, אז הוא לא יכול להיות החלק השברי. ספרי חמישיות רק מ־1 עד B."}' data-hint="מ־0 עד 1 יש שלם אחד. כמה חמישיות יש מ־1 עד B?"></span></span> ק״מ</div>
-        <div class="row"><b class="l">C</b> איפה עומדת אמא? כתבי כשבר גדול מ־1: <span class="eq"><span class="fra" data-n="9" data-d="5" data-hint="ספרי את כל החמישיות מ־0 עד C."><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span> ק״מ</div>
+        <div class="row"><b class="l">C</b> איפה עומדת אמא? כתבי כשבר גדול מ־1: <span class="eq"><span class="fra" data-k="fra5" data-n="9" data-d="5" data-hint="ספרי את כל החמישיות מ־0 עד C."><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span> ק״מ</div>
       </div>
       <div class="part">
-        <div>רפאל עומד ב־[[6/5]] ק״מ. איפה הוא נמצא?</div>
-        <div class="choice" data-correct="ab" data-strict data-msgs='{"ab":"נכון! ⁦6/5⁩ זה שלם ועוד חמישית: אחרי 1, ולפני B (שנמצא ב־⁦7/5⁩).","bc":"B נמצא ב־⁦7/5⁩ ו־C ב־⁦9/5⁩. האם ⁦6/5⁩ גדול מ־⁦7/5⁩?","ac":"אחרי C יש רק ⁦10/5⁩, כלומר 2. האם ⁦6/5⁩ גדול מ־⁦9/5⁩?"}'>
-          <button class="btn" type="button" data-v="ab">בין A ל־B</button><button class="btn" type="button" data-v="bc">בין B ל־C</button><button class="btn" type="button" data-v="ac">אחרי C</button></div>
+        <div>רפאל עומד ב־[[6/5]] ק״מ. סמני על הישר איפה הוא עומד, ולחצי ״בדיקה״.</div>
+        <div class="nline" data-k="nl2r" data-mark="🏀" data-ticks="10" data-t="6" data-labels='{"0":"0","5":"1","10":"2"}' data-msgs='{"5":"סימנת את 1, שהוא ⁦5/5⁩. רפאל עומד ב־⁦6/5⁩."}' data-hint="כל רווח הוא חמישית. כמה חמישיות יש ב־⁦6/5⁩?"></div>
         <div>מי רחוק יותר מהסימן 1: אמה (A) או אמא (C)?</div>
-        <div class="choice" data-correct="c" data-strict data-msgs='{"a":"ספרי חמישיות: מ־A עד 1 יש 2 רווחים. ומ־1 עד C?","c":"נכון! A רחוקה מ־1 שתי חמישיות, ו־C רחוקה ממנו ארבע חמישיות.","s":"ספרי רווחים: מ־A עד 1, ומ־1 עד C. האם יצא אותו מספר?"}'>
+        <div class="choice" data-k="choice3" data-correct="c" data-strict data-msgs='{"a":"ספרי חמישיות: מ־A עד 1 יש 2 רווחים. ומ־1 עד C?","c":"נכון! A רחוקה מ־1 שתי חמישיות, ו־C רחוקה ממנו ארבע חמישיות.","s":"ספרי רווחים: מ־A עד 1, ומ־1 עד C. האם יצא אותו מספר?"}'>
           <button class="btn" type="button" data-v="a">אמה (A)</button><button class="btn" type="button" data-v="c">אמא (C)</button><button class="btn" type="button" data-v="s">אותו מרחק</button></div>
       </div>
       <div class="fb" aria-live="polite"></div>
@@ -501,9 +534,9 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
       <div class="part">
         <div><b class="l">ב.</b> מספר מעורב ← שבר גדול מ־1</div>
         <div class="grid2">
-          <div class="row"><span class="eq">[[2 3/8]] = <span class="fra" data-n="19" data-d="8" data-hint="בכל שלם 8 שמיניות. כמה שמיניות ב־2 שלמים? ועוד 3 שמיניות."><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
-          <div class="row"><span class="eq">[[4 1/2]] = <span class="fra" data-n="9" data-d="2" data-hint="בכל שלם 2 חצאים. כמה חצאים ב־4 שלמים? ועוד חצי אחד."><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
-          <div class="row"><span class="eq">[[3 5/6]] = <span class="fra" data-n="23" data-d="6" data-hint="בכל שלם 6 שישיות. כמה שישיות ב־3 שלמים? ועוד 5 שישיות."><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
+          <div class="row"><span class="eq">[[2 3/8]] = <span class="fra" data-k="fra6" data-n="19" data-d="8" data-hint="בכל שלם 8 שמיניות. כמה שמיניות ב־2 שלמים? ועוד 3 שמיניות."><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
+          <div class="row"><span class="eq">[[4 1/2]] = <span class="fra" data-k="fra7" data-n="9" data-d="2" data-hint="בכל שלם 2 חצאים. כמה חצאים ב־4 שלמים? ועוד חצי אחד."><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
+          <div class="row"><span class="eq">[[3 5/6]] = <span class="fra" data-k="fra8" data-n="23" data-d="6" data-hint="בכל שלם 6 שישיות. כמה שישיות ב־3 שלמים? ועוד 5 שישיות."><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
         </div>
       </div>
       <div class="fb" aria-live="polite"></div>
@@ -532,33 +565,28 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
       <div class="rule">⭐ <b>אותו מכנה:</b> משווים מונים. <b>אותו מונה:</b> החלקים הגדולים יותר הם במכנה הקטן יותר. <b>אפשר גם להשוות לחצי או ל־1.</b></div>
       <div class="q"><span class="num">5</span><p>בחרי את הסימן המתאים.</p></div>
       <div class="grid2">
-        <div class="part"><div class="row"><span class="let">א</span><span class="eq">[[3/7]] ◯ [[5/7]]</span></div>
-          <div class="choice" data-correct="lt" data-strict data-msgs='{"lt":"נכון! אותו מכנה, אז משווים מונים: 3 שביעיות פחות מ־5 שביעיות.","gt":"לשני השברים אותו מכנה: שביעיות. למי יש יותר שביעיות?","eq":"לשני השברים אותו מכנה, אבל המונים שונים. האם 3 שביעיות ו־5 שביעיות זה אותו דבר?"}'>
+        <div class="part"><div class="row"><span class="let">א</span><span class="eq">[[4/9]] ◯ [[4/5]]</span></div>
+          <div class="choice" data-k="choice5" data-correct="lt" data-strict data-msgs='{"lt":"נכון! אותו מונה: 4 חלקים. חמישית גדולה מתשיעית, אז 4 חמישיות זה יותר.","gt":"9 גדול מ־5, אבל כשמחלקים ל־9 חלקים כל חלק יוצא קטן יותר! מה גדול יותר: תשיעית או חמישית?","eq":"בשניהם לקחו 4 חלקים, אבל החלקים בגודל שונה. איזה חלק גדול יותר: תשיעית או חמישית?"}'>
             <button class="btn" type="button" data-v="lt"><span class="sym">&lt;</span></button><button class="btn" type="button" data-v="gt"><span class="sym">&gt;</span></button><button class="btn" type="button" data-v="eq">=</button></div></div>
-        <div class="part"><div class="row"><span class="let">ב</span><span class="eq">[[4/9]] ◯ [[4/5]]</span></div>
-          <div class="choice" data-correct="lt" data-strict data-msgs='{"lt":"נכון! אותו מונה: 4 חלקים. חמישית גדולה מתשיעית, אז 4 חמישיות זה יותר.","gt":"9 גדול מ־5, אבל כשמחלקים ל־9 חלקים כל חלק יוצא קטן יותר! מה גדול יותר: תשיעית או חמישית?","eq":"בשניהם לקחו 4 חלקים, אבל החלקים בגודל שונה. איזה חלק גדול יותר: תשיעית או חמישית?"}'>
+        <div class="part"><div class="row"><span class="let">ב</span><span class="eq">[[5/8]] ◯ [[3/7]]</span></div>
+          <div class="choice" data-k="choice6" data-correct="gt" data-strict data-msgs='{"gt":"נכון! ⁦5/8⁩ יותר מחצי (חצי זה ⁦4/8⁩), ו־⁦3/7⁩ פחות מחצי (חצי של 7 שביעיות הוא שלוש וחצי שביעיות).","lt":"השווי כל שבר לחצי: האם ⁦5/8⁩ יותר או פחות מחצי? ו־⁦3/7⁩?","eq":"השווי כל שבר לחצי: אחד מהם יותר מחצי, והשני פחות. מי?"}'>
             <button class="btn" type="button" data-v="lt"><span class="sym">&lt;</span></button><button class="btn" type="button" data-v="gt"><span class="sym">&gt;</span></button><button class="btn" type="button" data-v="eq">=</button></div></div>
-        <div class="part"><div class="row"><span class="let">ג</span><span class="eq">[[5/8]] ◯ [[3/7]]</span></div>
-          <div class="choice" data-correct="gt" data-strict data-msgs='{"gt":"נכון! ⁦5/8⁩ יותר מחצי (חצי זה ⁦4/8⁩), ו־⁦3/7⁩ פחות מחצי (חצי של 7 שביעיות הוא שלוש וחצי שביעיות).","lt":"השווי כל שבר לחצי: האם ⁦5/8⁩ יותר או פחות מחצי? ו־⁦3/7⁩?","eq":"השווי כל שבר לחצי: אחד מהם יותר מחצי, והשני פחות. מי?"}'>
+        <div class="part"><div class="row"><span class="let">ג</span><span class="eq">[[9/10]] ◯ [[7/8]]</span></div>
+          <div class="choice" data-k="choice7" data-correct="gt" data-strict data-msgs='{"gt":"נכון! ל־⁦9/10⁩ חסרה רק עשירית עד 1, ול־⁦7/8⁩ חסרה שמינית. עשירית קטנה משמינית, אז ⁦9/10⁩ קרוב יותר ל־1.","lt":"בדקי כמה חסר לכל שבר עד 1: ל־⁦9/10⁩ חסרה עשירית, ול־⁦7/8⁩ חסרה שמינית. למי חסר פחות?","eq":"בדקי כמה חסר לכל שבר עד 1. האם עשירית ושמינית שוות?"}'>
             <button class="btn" type="button" data-v="lt"><span class="sym">&lt;</span></button><button class="btn" type="button" data-v="gt"><span class="sym">&gt;</span></button><button class="btn" type="button" data-v="eq">=</button></div></div>
-        <div class="part"><div class="row"><span class="let">ד</span><span class="eq">[[9/10]] ◯ [[7/8]]</span></div>
-          <div class="choice" data-correct="gt" data-strict data-msgs='{"gt":"נכון! ל־⁦9/10⁩ חסרה רק עשירית עד 1, ול־⁦7/8⁩ חסרה שמינית. עשירית קטנה משמינית, אז ⁦9/10⁩ קרוב יותר ל־1.","lt":"בדקי כמה חסר לכל שבר עד 1: ל־⁦9/10⁩ חסרה עשירית, ול־⁦7/8⁩ חסרה שמינית. למי חסר פחות?","eq":"בדקי כמה חסר לכל שבר עד 1. האם עשירית ושמינית שוות?"}'>
+        <div class="part"><div class="row"><span class="let">ד</span><span class="eq">[[7/6]] ◯ [[11/12]]</span></div>
+          <div class="choice" data-k="choice8" data-correct="gt" data-strict data-msgs='{"gt":"נכון! ⁦7/6⁩ גדול מ־1 (המונה גדול מהמכנה), ו־⁦11/12⁩ קטן מ־1.","lt":"השווי כל שבר ל־1: באיזה שבר המונה גדול מהמכנה?","eq":"השווי כל שבר ל־1: אחד מהם גדול מ־1, והשני קטן מ־1."}'>
             <button class="btn" type="button" data-v="lt"><span class="sym">&lt;</span></button><button class="btn" type="button" data-v="gt"><span class="sym">&gt;</span></button><button class="btn" type="button" data-v="eq">=</button></div></div>
-        <div class="part"><div class="row"><span class="let">ה</span><span class="eq">[[7/6]] ◯ [[11/12]]</span></div>
-          <div class="choice" data-correct="gt" data-strict data-msgs='{"gt":"נכון! ⁦7/6⁩ גדול מ־1 (המונה גדול מהמכנה), ו־⁦11/12⁩ קטן מ־1.","lt":"השווי כל שבר ל־1: באיזה שבר המונה גדול מהמכנה?","eq":"השווי כל שבר ל־1: אחד מהם גדול מ־1, והשני קטן מ־1."}'>
-            <button class="btn" type="button" data-v="lt"><span class="sym">&lt;</span></button><button class="btn" type="button" data-v="gt"><span class="sym">&gt;</span></button><button class="btn" type="button" data-v="eq">=</button></div></div>
-        <div class="part"><div class="row"><span class="let">ו</span><span class="eq">[[6/12]] ◯ [[4/8]]</span></div>
-          <div class="choice" data-correct="eq" data-strict data-msgs='{"eq":"נכון! שניהם בדיוק חצי: 6 זה חצי של 12, ו־4 זה חצי של 8.","lt":"מה החצי של 12? ומה החצי של 8? השווי כל שבר לחצי.","gt":"מה החצי של 12? ומה החצי של 8? השווי כל שבר לחצי."}'>
-            <button class="btn" type="button" data-v="lt"><span class="sym">&lt;</span></button><button class="btn" type="button" data-v="gt"><span class="sym">&gt;</span></button><button class="btn" type="button" data-v="eq">=</button></div></div>
+
       </div>
       <div class="part">
         <div>🕵️ רפאל אומר: ״[[1/6]] גדול מ־[[1/4]], כי 6 גדול מ־4.״ האם הוא צודק?</div>
-        <div class="choice" data-correct="no" data-strict data-msgs='{"yes":"דמייני פיצה שמחלקים ל־6 בנות, ופיצה שמחלקים ל־4 בנות. מתי כל אחת מקבלת חתיכה גדולה יותר?","no":"נכון! כשמחלקים ליותר חלקים, כל חלק קטן יותר. ⁦1/4⁩ גדול מ־⁦1/6⁩."}'>
+        <div class="choice" data-k="choice10" data-correct="no" data-strict data-msgs='{"yes":"דמייני פיצה שמחלקים ל־6 בנות, ופיצה שמחלקים ל־4 בנות. מתי כל אחת מקבלת חתיכה גדולה יותר?","no":"נכון! כשמחלקים ליותר חלקים, כל חלק קטן יותר. ⁦1/4⁩ גדול מ־⁦1/6⁩."}'>
           <button class="btn" type="button" data-v="yes">צודק</button><button class="btn" type="button" data-v="no">לא צודק</button></div>
-        <div>איזה שבר הכי <b>גדול</b>?</div>
-        <div class="choice" data-correct="b" data-strict data-msgs='{"a":"לכל השברים אותו מונה (2). באיזה מכנה החלקים הכי גדולים?","b":"נכון! אותו מונה, והשלישים הם החלקים הגדולים ביותר.","c":"לכל השברים אותו מונה (2). תשיעית היא חלק קטן מאוד. באיזה מכנה החלקים הכי גדולים?"}'>
-          <button class="btn" type="button" data-v="a">[[2/5]]</button><button class="btn" type="button" data-v="b">[[2/3]]</button><button class="btn" type="button" data-v="c">[[2/9]]</button></div>
       </div>
+      <div>🏅 <b>סדרי את השברים על הפודיום,</b> מהקטן לגדול. לחצי על הכרטיסים לפי הסדר, ואז ״בדיקה״. לחיצה על כרטיס למטה מחזירה אותו.</div>
+      <div class="order" data-k="ord5" data-hint="השווי כל שבר לחצי ול־1.">
+        <button class="btn" data-v="0.875">[[7/8]]</button><button class="btn" data-v="0.4286">[[3/7]]</button><button class="btn" data-v="1.2">[[6/5]]</button><button class="btn" data-v="0.2222">[[2/9]]</button><button class="btn" data-v="0.5">[[4/8]]</button></div>
       <div class="fb" aria-live="polite"></div>
     </div>
 
@@ -567,12 +595,12 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
       <div class="rule">⭐ כשהמכנים שווים, מחברים או מחסרים רק את <b>המונים</b>. המכנה נשאר אותו דבר!</div>
       <div class="q"><span class="num">6</span><p>🛼 באימון רולר אמה החליקה [[3/8]] מהמסלול, נחה קצת, ואז החליקה עוד [[4/8]] מהמסלול.</p></div>
       <div class="part">
-        <div class="row">איזה חלק מהמסלול החליקה בסך הכול? <span class="eq"><span class="fra" data-n="7" data-d="8" data-hint="מחברים רק את המונים: 3 שמיניות ועוד 4 שמיניות. המכנה נשאר 8."><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
-        <div class="row">איזה חלק מהמסלול עוד נשאר לה? <span class="eq"><span class="fra" data-n="1" data-d="8" data-hint="המסלול השלם הוא 8 שמיניות. כמה שמיניות כבר החליקה?"><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
+        <div class="row">איזה חלק מהמסלול החליקה בסך הכול? <span class="eq"><span class="fra" data-k="fra9" data-n="7" data-d="8" data-hint="מחברים רק את המונים: 3 שמיניות ועוד 4 שמיניות. המכנה נשאר 8."><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
+        <div class="row">איזה חלק מהמסלול עוד נשאר לה? <span class="eq"><span class="fra" data-k="fra10" data-n="1" data-d="8" data-hint="המסלול השלם הוא 8 שמיניות. כמה שמיניות כבר החליקה?"><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
       </div>
       <div class="part"><div>פתרי:</div>
       <div class="grid2">
-        <div class="row"><span class="let">א</span><span class="eq">[[5/9]] + <span class="fra" data-n="3" data-d="9" data-hint="כמה תשיעיות חסרות מ־5 תשיעיות עד 8 תשיעיות?"><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span> = [[8/9]]</span></div>
+        <div class="row"><span class="let">א</span><span class="eq">[[5/9]] + <span class="fra" data-k="fra11" data-n="3" data-d="9" data-hint="כמה תשיעיות חסרות מ־5 תשיעיות עד 8 תשיעיות?"><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span> = [[8/9]]</span></div>
         <div class="row"><span class="let">ב</span><span class="eq">[[4/6]] + [[5/6]] = <span class="mix" id="as2" data-v="1 3/6" data-op="add"></span></span></div>
         <div class="row"><span class="let">ג</span><span class="eq">[[2 1/5]] − [[4/5]] = <span class="mix" id="as3" data-v="1 2/5" data-traps='{"2 3/5":"חיסרת ⁦4/5 − 1/5⁩, הפוך. ⁦1/5⁩ קטן מ־⁦4/5⁩, אז צריך לפרוט שלם אחד לחמישיות."}'></span></span></div>
         <div class="row"><span class="let">ד</span><span class="eq">3 − [[2/7]] = <span class="mix" id="as4" data-v="2 5/7" data-traps='{"3 5/7":"פרטת שלם לשביעיות, יופי! אבל אחרי שפורטים שלם, נשארים פחות שלמים.","1 2/7":"הורדת 2 שלמים. אבל מורידים רק ⁦2/7⁩: שתי שביעיות, פחות משלם אחד."}'></span></span></div>
@@ -600,7 +628,7 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
       </div></div>
       <div class="part">
         <div>בלי לחשב: <span class="eq sm">7 × [[1/8]]</span> גדול מ־1 או קטן מ־1?</div>
-        <div class="choice" data-correct="lt" data-strict data-msgs='{"gt":"7 פעמים שמינית זה 7 שמיניות. כמה שמיניות צריך כדי להגיע לשלם?","lt":"נכון! 7 שמיניות, וחסרה עוד שמינית אחת עד 1.","eq":"7 פעמים שמינית זה 7 שמיניות. האם זה בדיוק 8 שמיניות?"}'>
+        <div class="choice" data-k="choice12" data-correct="lt" data-strict data-msgs='{"gt":"7 פעמים שמינית זה 7 שמיניות. כמה שמיניות צריך כדי להגיע לשלם?","lt":"נכון! 7 שמיניות, וחסרה עוד שמינית אחת עד 1.","eq":"7 פעמים שמינית זה 7 שמיניות. האם זה בדיוק 8 שמיניות?"}'>
           <button class="btn" type="button" data-v="gt">גדול מ־1</button><button class="btn" type="button" data-v="lt">קטן מ־1</button><button class="btn" type="button" data-v="eq">שווה ל־1</button></div>
       </div>
       <div class="fb" aria-live="polite"></div>
@@ -621,7 +649,7 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
       </div>
       <div class="part">
         <div>המאמנת מסמנת כוכב לכל משחק. הקבוצה ניצחה ב־[[3/4]] מהמשחקים. צבעי את הכוכבים של הניצחונות (לחיצה צובעת, לחיצה נוספת מוחקת), ולחצי ״בדיקה״.</div>
-        <div class="starpicks"><div class="starpick" data-count="12" data-n="3" data-d="4"><span class="ttl">[[3/4]] מ־12 משחקים</span></div></div>
+        <div class="starpicks"><div class="starpick" data-k="stars0" data-count="12" data-n="3" data-d="4"><span class="ttl">[[3/4]] מ־12 משחקים</span></div></div>
       </div>
       <div class="fb" aria-live="polite"></div>
     </div>
@@ -655,24 +683,24 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
         <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#f6d36b" stroke="#a67c00" stroke-width="3"/><line x1="50" y1="6" x2="50" y2="94" stroke="#a67c00" stroke-width="2"/><line x1="6" y1="50" x2="94" y2="50" stroke="#a67c00" stroke-width="2"/></svg>
       </div>
       <div class="part">
-        <div class="row">איזה חלק מפיצה קיבלה כל אחת? <span class="eq"><span class="fra" data-n="3" data-d="4" data-hint="כל פיצה חתוכה ל־4 רבעים. כמה רבעים יש בסך הכול, וכמה מקבלת כל אחת?"><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span> פיצה</div>
+        <div class="row">איזה חלק מפיצה קיבלה כל אחת? <span class="eq"><span class="fra" data-k="fra12" data-n="3" data-d="4" data-hint="כל פיצה חתוכה ל־4 רבעים. כמה רבעים יש בסך הכול, וכמה מקבלת כל אחת?"><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span> פיצה</div>
         <div class="row">⚡ 5 חטיפי אנרגיה חולקו שווה בשווה בין אמה לאחותה. כמה חטיפים קיבלה כל אחת? <span class="eq"><span class="mix" id="dv1" data-v="2 1/2" data-traps='{"2":"2 חטיפים לכל אחת הם רק 4 חטיפים. מה עושים עם החטיף החמישי?"}'></span></span></div>
       </div>
       <div class="part"><div>פתרי:</div>
       <div class="grid2">
         <div class="row"><span class="let">א</span><span class="eq">7 : 3 = <span class="mix" id="dv2" data-v="2 1/3" data-hint="7 שלמים לחלק ל־3: כל אחד מקבל 2 שלמים, ונשאר שלם אחד. מחלקים אותו ל־3."></span></span></div>
-        <div class="row"><span class="let">ב</span><span class="eq">1 : 6 = <span class="fra" data-n="1" data-d="6" data-hint="שלם אחד מחלקים ל־6 חלקים שווים. איזה חלק מקבל כל אחד?"><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
-        <div class="row"><span class="let">ג</span><span class="eq">4 : 5 = <span class="fra" data-n="4" data-d="5" data-hint="המחולק (4) הוא המונה, והמחלק (5) הוא המכנה."><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
+        <div class="row"><span class="let">ב</span><span class="eq">1 : 6 = <span class="fra" data-k="fra13" data-n="1" data-d="6" data-hint="שלם אחד מחלקים ל־6 חלקים שווים. איזה חלק מקבל כל אחד?"><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
+        <div class="row"><span class="let">ג</span><span class="eq">4 : 5 = <span class="fra" data-k="fra14" data-n="4" data-d="5" data-hint="המחולק (4) הוא המונה, והמחלק (5) הוא המכנה."><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
         <div class="row"><span class="let">ד</span><span class="eq">[[3/8]] = <input class="n" id="dv3" data-a="3" data-trap="8" data-trapmsg="8 הוא המכנה, והוא המספר שמחלקים בו. מה מחלקים?"> : 8</span></div>
         <div class="row"><span class="let">ה</span><span class="eq">[[9/4]] = 9 : <input class="n" id="dv4" data-a="4" data-trap="9" data-trapmsg="9 כבר כתוב: זה המונה, מה שמחלקים. בכמה מחלקים?"></span></div>
       </div></div>
       <div class="part">
         <div>🕵️ רפאל אומר: ״כשמחלקים 2 פיצות ל־5 ילדים, כל אחד מקבל [[5/2]] פיצה.״ האם הוא צודק?</div>
-        <div class="choice" data-correct="no" data-strict data-reveal="dvfix" data-msgs='{"yes":"⁦5/2⁩ זה יותר משתי פיצות לכל ילד! אבל יש רק 2 פיצות לכולם. האם זה ייתכן?","no":"נכון! הוא הפך את המונה והמכנה. ⁦5/2⁩ זה יותר מ־2 פיצות לכל ילד, ויש רק 2 פיצות לכולם."}'>
+        <div class="choice" data-k="choice13" data-correct="no" data-strict data-reveal="dvfix" data-msgs='{"yes":"⁦5/2⁩ זה יותר משתי פיצות לכל ילד! אבל יש רק 2 פיצות לכולם. האם זה ייתכן?","no":"נכון! הוא הפך את המונה והמכנה. ⁦5/2⁩ זה יותר מ־2 פיצות לכל ילד, ויש רק 2 פיצות לכולם."}'>
           <button class="btn" type="button" data-v="yes">צודק</button><button class="btn" type="button" data-v="no">לא צודק</button></div>
-        <div class="row" id="dvfix" hidden>אז כמה פיצה מקבל כל ילד? <span class="eq"><span class="fra" data-n="2" data-d="5" data-hint="מחלקים 2 ל־5: המחולק הוא המונה."><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
+        <div class="row" id="dvfix" hidden>אז כמה פיצה מקבל כל ילד? <span class="eq"><span class="fra" data-k="fra15" data-n="2" data-d="5" data-hint="מחלקים 2 ל־5: המחולק הוא המונה."><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
         <div>מי מקבלת יותר פיצה: בקבוצה א׳ 2 פיצות מתחלקות בין 3 בנות, ובקבוצה ב׳ 3 פיצות מתחלקות בין 4 בנות?</div>
-        <div class="choice" data-correct="b" data-strict data-msgs='{"a":"בקבוצה א׳ כל אחת מקבלת ⁦2/3⁩, ובקבוצה ב׳ ⁦3/4⁩. כמה חסר לכל שבר עד שלם?","b":"נכון! ⁦3/4⁩ גדול מ־⁦2/3⁩: לרבע חסר רק רבע עד שלם, ולשני שלישים חסר שליש, שהוא חלק גדול יותר.","s":"בקבוצה א׳ כל אחת מקבלת ⁦2/3⁩, ובקבוצה ב׳ ⁦3/4⁩. האם השברים האלה שווים? בדקי כמה חסר לכל אחד עד שלם."}'>
+        <div class="choice" data-k="choice14" data-correct="b" data-strict data-msgs='{"a":"בקבוצה א׳ כל אחת מקבלת ⁦2/3⁩, ובקבוצה ב׳ ⁦3/4⁩. כמה חסר לכל שבר עד שלם?","b":"נכון! ⁦3/4⁩ גדול מ־⁦2/3⁩: לרבע חסר רק רבע עד שלם, ולשני שלישים חסר שליש, שהוא חלק גדול יותר.","s":"בקבוצה א׳ כל אחת מקבלת ⁦2/3⁩, ובקבוצה ב׳ ⁦3/4⁩. האם השברים האלה שווים? בדקי כמה חסר לכל אחד עד שלם."}'>
           <button class="btn" type="button" data-v="a">בקבוצה א׳</button><button class="btn" type="button" data-v="b">בקבוצה ב׳</button><button class="btn" type="button" data-v="s">אותו דבר</button></div>
       </div>
       <div class="fb" aria-live="polite"></div>
@@ -697,7 +725,7 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
         <div class="row">מה המספר הגדול ביותר בן 6 ספרות <b>שונות</b>, שספרת העשרות שלו היא 0? <span class="eq sm"><input class="n" id="pv5" data-a="987605" data-hint="שימי את הספרות הגדולות ביותר במקומות הגבוהים ביותר, ו־0 בעשרות. אסור לחזור על ספרה." style="width:6em"></span></div>
         <div class="row"><span class="eq sm">2,499,500 + 1,000 = <input class="n" id="pv6" data-a="2500500" data-hint="מוסיפים 1 לספרת האלפים: 499 אלף ועוד אלף אחד..." style="width:7em"></span></div>
         <div>איזה מספר גדול יותר?</div>
-        <div class="choice" data-correct="b" data-strict data-msgs='{"a":"ב־⁦4,099,999⁩ יש הרבה תשיעיות, אבל משווים מהמקום הגבוה: מאות האלפים. 0 או 1?","b":"נכון! בשניהם 4 מיליון, ובמאות האלפים 1 גדול מ־0."}'>
+        <div class="choice" data-k="choice15" data-correct="b" data-strict data-msgs='{"a":"ב־⁦4,099,999⁩ יש הרבה תשיעיות, אבל משווים מהמקום הגבוה: מאות האלפים. 0 או 1?","b":"נכון! בשניהם 4 מיליון, ובמאות האלפים 1 גדול מ־0."}'>
           <button class="btn" type="button" data-v="a"><span class="eq sm">4,099,999</span></button><button class="btn" type="button" data-v="b"><span class="eq sm">4,100,000</span></button></div>
       </div>
       <div class="fb" aria-live="polite"></div>
@@ -764,13 +792,13 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
       </div>
       <div class="grid2">
         <div class="part"><div><span class="let">א</span></div>
-          <div class="choice" data-correct="par" data-strict data-msgs='{"par":"נכון! הקווים הולכים באותו כיוון, והמרחק ביניהם שווה לכל האורך.","per":"האם הקווים בזוג א נפגשים בכלל? מאונכים חייבים להיפגש בזווית ישרה.","non":"בדקי את המרחק בין הקווים בהתחלה ובסוף. האם הוא משתנה?"}'>
+          <div class="choice" data-k="choice16" data-correct="par" data-strict data-msgs='{"par":"נכון! הקווים הולכים באותו כיוון, והמרחק ביניהם שווה לכל האורך.","per":"האם הקווים בזוג א נפגשים בכלל? מאונכים חייבים להיפגש בזווית ישרה.","non":"בדקי את המרחק בין הקווים בהתחלה ובסוף. האם הוא משתנה?"}'>
             <button class="btn" type="button" data-v="par">מקבילים</button><button class="btn" type="button" data-v="per">מאונכים</button><button class="btn" type="button" data-v="non">אף אחד</button></div></div>
         <div class="part"><div><span class="let">ב</span></div>
-          <div class="choice" data-correct="per" data-strict data-msgs='{"par":"מקבילים לא נפגשים אף פעם. האם הקווים בזוג ב נפגשים?","per":"נכון! הקווים נפגשים בזווית ישרה, כמו פינה של דף.","non":"הקווים בזוג ב נפגשים. באיזו זווית? דמייני פינה של דף."}'>
+          <div class="choice" data-k="choice17" data-correct="per" data-strict data-msgs='{"par":"מקבילים לא נפגשים אף פעם. האם הקווים בזוג ב נפגשים?","per":"נכון! הקווים נפגשים בזווית ישרה, כמו פינה של דף.","non":"הקווים בזוג ב נפגשים. באיזו זווית? דמייני פינה של דף."}'>
             <button class="btn" type="button" data-v="par">מקבילים</button><button class="btn" type="button" data-v="per">מאונכים</button><button class="btn" type="button" data-v="non">אף אחד</button></div></div>
         <div class="part"><div><span class="let">ג</span></div>
-          <div class="choice" data-correct="non" data-strict data-msgs='{"par":"שימי לב למרחק בין הקווים: בצד אחד הוא גדול, ובצד השני קטן. אם נאריך אותם, הם ייפגשו.","per":"אם נאריך את הקווים הם ייפגשו, אבל האם בזווית ישרה? הזווית ביניהם צרה.","non":"נכון! הקווים מתקרבים (אז הם לא מקבילים), והזווית ביניהם לא ישרה."}'>
+          <div class="choice" data-k="choice18" data-correct="non" data-strict data-msgs='{"par":"שימי לב למרחק בין הקווים: בצד אחד הוא גדול, ובצד השני קטן. אם נאריך אותם, הם ייפגשו.","per":"אם נאריך את הקווים הם ייפגשו, אבל האם בזווית ישרה? הזווית ביניהם צרה.","non":"נכון! הקווים מתקרבים (אז הם לא מקבילים), והזווית ביניהם לא ישרה."}'>
             <button class="btn" type="button" data-v="par">מקבילים</button><button class="btn" type="button" data-v="per">מאונכים</button><button class="btn" type="button" data-v="non">אף אחד</button></div></div>
       </div>
       <div class="pic">
@@ -782,10 +810,10 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
       </div>
       <div class="part">
         <div>במלבן ABCD: איזו צלע <b>מקבילה</b> לצלע AB?</div>
-        <div class="choice" data-correct="cd" data-strict data-msgs='{"cd":"נכון! AB ו־DC הן הצלעות שלמעלה ולמטה, והן מקבילות.","bc":"BC יוצאת מ־B ופוגשת את AB בפינה. צלעות שנפגשות לא יכולות להיות מקבילות.","ac":"AC הוא אלכסון, לא צלע. הוא פוגש את AB בנקודה A."}'>
+        <div class="choice" data-k="choice19" data-correct="cd" data-strict data-msgs='{"cd":"נכון! AB ו־DC הן הצלעות שלמעלה ולמטה, והן מקבילות.","bc":"BC יוצאת מ־B ופוגשת את AB בפינה. צלעות שנפגשות לא יכולות להיות מקבילות.","ac":"AC הוא אלכסון, לא צלע. הוא פוגש את AB בנקודה A."}'>
           <button class="btn" type="button" data-v="bc">BC</button><button class="btn" type="button" data-v="cd">DC</button><button class="btn" type="button" data-v="ac">AC</button></div>
         <div>ואיזה קטע <b>מאונך</b> לצלע AB?</div>
-        <div class="choice" data-correct="bc" data-strict data-msgs='{"cd":"DC מקבילה ל־AB, הן לא נפגשות בכלל.","bc":"נכון! BC פוגשת את AB בפינה של המלבן, בזווית ישרה.","ac":"AC הוא אלכסון. הוא פוגש את AB, אבל לא בזווית ישרה."}'>
+        <div class="choice" data-k="choice20" data-correct="bc" data-strict data-msgs='{"cd":"DC מקבילה ל־AB, הן לא נפגשות בכלל.","bc":"נכון! BC פוגשת את AB בפינה של המלבן, בזווית ישרה.","ac":"AC הוא אלכסון. הוא פוגש את AB, אבל לא בזווית ישרה."}'>
           <button class="btn" type="button" data-v="bc">BC</button><button class="btn" type="button" data-v="cd">DC</button><button class="btn" type="button" data-v="ac">AC</button></div>
       </div>
       <div class="part">
@@ -817,27 +845,25 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
       </div>
       <div class="grid2">
         <div class="part"><div><span class="let">א</span></div>
-          <div class="choice" data-correct="a" data-strict data-msgs='{"a":"נכון! היא צרה יותר מפינה של דף.","r":"השווי לפינה של דף: זווית א צרה יותר או רחבה יותר?","o":"קהה רחבה יותר מפינה של דף. האם זווית א רחבה כל כך?","s":"שטוחה נראית כמו קו ישר. האם זווית א היא קו ישר?"}'>
+          <div class="choice" data-k="choice21" data-correct="a" data-strict data-msgs='{"a":"נכון! היא צרה יותר מפינה של דף.","r":"השווי לפינה של דף: זווית א צרה יותר או רחבה יותר?","o":"קהה רחבה יותר מפינה של דף. האם זווית א רחבה כל כך?","s":"שטוחה נראית כמו קו ישר. האם זווית א היא קו ישר?"}'>
             <button class="btn" type="button" data-v="a">חדה</button><button class="btn" type="button" data-v="r">ישרה</button><button class="btn" type="button" data-v="o">קהה</button><button class="btn" type="button" data-v="s">שטוחה</button></div></div>
         <div class="part"><div><span class="let">ב</span></div>
-          <div class="choice" data-correct="r" data-strict data-msgs='{"a":"שימי פינה של דף על זווית ב. האם היא צרה יותר מהפינה?","r":"נכון! קו אופקי וקו אנכי יוצרים זווית ישרה, 90°.","o":"שימי פינה של דף על זווית ב. האם היא רחבה יותר מהפינה?","s":"שטוחה נראית כמו קו ישר. זווית ב נראית כמו פינה."}'>
+          <div class="choice" data-k="choice22" data-correct="r" data-strict data-msgs='{"a":"שימי פינה של דף על זווית ב. האם היא צרה יותר מהפינה?","r":"נכון! קו אופקי וקו אנכי יוצרים זווית ישרה, 90°.","o":"שימי פינה של דף על זווית ב. האם היא רחבה יותר מהפינה?","s":"שטוחה נראית כמו קו ישר. זווית ב נראית כמו פינה."}'>
             <button class="btn" type="button" data-v="a">חדה</button><button class="btn" type="button" data-v="r">ישרה</button><button class="btn" type="button" data-v="o">קהה</button><button class="btn" type="button" data-v="s">שטוחה</button></div></div>
         <div class="part"><div><span class="let">ג</span></div>
-          <div class="choice" data-correct="o" data-strict data-msgs='{"a":"השווי לפינה של דף: זווית ג צרה יותר או רחבה יותר?","r":"השווי לזווית ב: האם זווית ג פתוחה באותה מידה?","o":"נכון! היא רחבה יותר מפינה של דף, אבל עדיין לא קו ישר.","s":"שטוחה היא קו ישר. האם שתי הקרניים של זווית ג בקו ישר?"}'>
+          <div class="choice" data-k="choice23" data-correct="o" data-strict data-msgs='{"a":"השווי לפינה של דף: זווית ג צרה יותר או רחבה יותר?","r":"השווי לזווית ב: האם זווית ג פתוחה באותה מידה?","o":"נכון! היא רחבה יותר מפינה של דף, אבל עדיין לא קו ישר.","s":"שטוחה היא קו ישר. האם שתי הקרניים של זווית ג בקו ישר?"}'>
             <button class="btn" type="button" data-v="a">חדה</button><button class="btn" type="button" data-v="r">ישרה</button><button class="btn" type="button" data-v="o">קהה</button><button class="btn" type="button" data-v="s">שטוחה</button></div></div>
         <div class="part"><div><span class="let">ד</span></div>
-          <div class="choice" data-correct="s" data-strict data-msgs='{"a":"הנקודה באמצע היא הקודקוד, ושתי הקרניים יוצאות ממנה לשני הצדדים. כמה פתוחה הזווית?","r":"הנקודה באמצע היא הקודקוד, ושתי הקרניים יוצאות ממנה לשני הצדדים בקו ישר. זו לא פינה.","o":"הנקודה באמצע היא הקודקוד. שתי הקרניים יוצרות קו ישר לגמרי. איך קוראים לזווית כזו?","s":"נכון! שתי הקרניים יוצרות קו ישר: 180°."}'>
+          <div class="choice" data-k="choice24" data-correct="s" data-strict data-msgs='{"a":"הנקודה באמצע היא הקודקוד, ושתי הקרניים יוצאות ממנה לשני הצדדים. כמה פתוחה הזווית?","r":"הנקודה באמצע היא הקודקוד, ושתי הקרניים יוצאות ממנה לשני הצדדים בקו ישר. זו לא פינה.","o":"הנקודה באמצע היא הקודקוד. שתי הקרניים יוצרות קו ישר לגמרי. איך קוראים לזווית כזו?","s":"נכון! שתי הקרניים יוצרות קו ישר: 180°."}'>
             <button class="btn" type="button" data-v="a">חדה</button><button class="btn" type="button" data-v="r">ישרה</button><button class="btn" type="button" data-v="o">קהה</button><button class="btn" type="button" data-v="s">שטוחה</button></div></div>
       </div>
       <div class="part">
-        <div>🔍 <b>אומדן:</b> בערך כמה מעלות יש בזווית א?</div>
-        <div class="choice" data-correct="45" data-strict data-msgs='{"15":"15° היא זווית צרה מאוד. זווית א פתוחה בערך חצי מפינה של דף.","45":"נכון! זווית א היא בערך חצי מזווית ישרה: חצי מ־90°.","80":"80° כמעט זווית ישרה. זווית א פתוחה רק בערך חצי מפינה של דף."}'>
-          <button class="btn" type="button" data-v="15">15°</button><button class="btn" type="button" data-v="45">45°</button><button class="btn" type="button" data-v="80">80°</button></div>
-        <div>ובערך כמה מעלות יש בזווית ג?</div>
-        <div class="choice" data-correct="120" data-strict data-msgs='{"60":"60° היא זווית חדה. זווית ג קהה, יותר מ־90°.","120":"נכון! היא קצת יותר מזווית ישרה: 90° ועוד שליש של זווית ישרה.","170":"170° כמעט קו ישר. זווית ג פתוחה פחות מזה."}'>
+        <div>🔍 <b>אומדן:</b> בערך כמה מעלות יש בזווית ג?</div>
+        <div class="choice" data-k="choice26" data-correct="120" data-strict data-msgs='{"60":"60° היא זווית חדה. זווית ג קהה, יותר מ־90°.","120":"נכון! היא קצת יותר מזווית ישרה: 90° ועוד שליש של זווית ישרה.","170":"170° כמעט קו ישר. זווית ג פתוחה פחות מזה."}'>
           <button class="btn" type="button" data-v="60">60°</button><button class="btn" type="button" data-v="120">120°</button><button class="btn" type="button" data-v="170">170°</button></div>
       </div>
       <div class="part">
+        <div class="ang" data-k="ang15" data-t="45" data-tol="9" data-hint="45° היא בדיוק חצי מזווית ישרה."><div>🎯 בני בעצמך זווית של בערך <b>45°</b>. הזיזי את הכפתור, ואז ״בדיקה״.</div></div>
         <div>🛼 אמה מחליקה ומסתובבת במקום.</div>
         <div class="grid2">
           <div class="row">רבע סיבוב = <span class="eq sm"><input class="n" id="an1" data-a="90"></span> מעלות</div>
@@ -870,13 +896,13 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
       </div>
       <div class="part">
         <div>באיזו מקבילית האלכסונים <b>שווים באורכם</b>, אבל לא תמיד מאונכים זה לזה?</div>
-        <div class="choice" data-correct="rect" data-strict data-msgs='{"par":"במקבילית רגילה האלכסונים חוצים זה את זה, אבל הם לא שווים באורכם.","rect":"נכון! במלבן האלכסונים שווים. הם מאונכים רק כשהמלבן הוא ריבוע.","rh":"במעוין האלכסונים מאונכים, אבל לא תמיד שווים. חפשי מקבילית שבה הם שווים.","sq":"בריבוע האלכסונים שווים, אבל הם תמיד גם מאונכים. השאלה היא על מקבילית שבה הם לא תמיד מאונכים."}'>
+        <div class="choice" data-k="choice27" data-correct="rect" data-strict data-msgs='{"par":"במקבילית רגילה האלכסונים חוצים זה את זה, אבל הם לא שווים באורכם.","rect":"נכון! במלבן האלכסונים שווים. הם מאונכים רק כשהמלבן הוא ריבוע.","rh":"במעוין האלכסונים מאונכים, אבל לא תמיד שווים. חפשי מקבילית שבה הם שווים.","sq":"בריבוע האלכסונים שווים, אבל הם תמיד גם מאונכים. השאלה היא על מקבילית שבה הם לא תמיד מאונכים."}'>
           <button class="btn" type="button" data-v="par">מקבילית</button><button class="btn" type="button" data-v="rect">מלבן</button><button class="btn" type="button" data-v="rh">מעוין</button><button class="btn" type="button" data-v="sq">ריבוע</button></div>
         <div>באיזו מקבילית האלכסונים <b>מאונכים</b> זה לזה, אבל לא תמיד שווים באורכם?</div>
-        <div class="choice" data-correct="rh" data-strict data-msgs='{"par":"במקבילית רגילה האלכסונים לא מאונכים.","rect":"במלבן האלכסונים שווים, אבל לא מאונכים (חוץ מבריבוע).","rh":"נכון! במעוין האלכסונים מאונכים, והם שווים רק כשהמעוין הוא ריבוע.","sq":"בריבוע האלכסונים מאונכים, אבל הם תמיד גם שווים."}'>
+        <div class="choice" data-k="choice28" data-correct="rh" data-strict data-msgs='{"par":"במקבילית רגילה האלכסונים לא מאונכים.","rect":"במלבן האלכסונים שווים, אבל לא מאונכים (חוץ מבריבוע).","rh":"נכון! במעוין האלכסונים מאונכים, והם שווים רק כשהמעוין הוא ריבוע.","sq":"בריבוע האלכסונים מאונכים, אבל הם תמיד גם שווים."}'>
           <button class="btn" type="button" data-v="par">מקבילית</button><button class="btn" type="button" data-v="rect">מלבן</button><button class="btn" type="button" data-v="rh">מעוין</button><button class="btn" type="button" data-v="sq">ריבוע</button></div>
         <div>במקבילית ABCD יש זווית אחת של 90°. מה אפשר לומר עליה?</div>
-        <div class="choice" data-correct="rect" data-strict data-msgs='{"one":"אם A היא 90°, אז C (מולה) גם 90°, ו־B סמוכה ל־A: ⁦180 − 90⁩. מה יוצא?","rect":"נכון! אם זווית אחת ישרה, גם כל השאר ישרות (⁦180 − 90 = 90⁩), אז זה מלבן.","sq":"כל הזוויות ישרות, נכון. אבל ריבוע צריך גם צלעות שוות, ואת זה אנחנו לא יודעות."}'>
+        <div class="choice" data-k="choice29" data-correct="rect" data-strict data-msgs='{"one":"אם A היא 90°, אז C (מולה) גם 90°, ו־B סמוכה ל־A: ⁦180 − 90⁩. מה יוצא?","rect":"נכון! אם זווית אחת ישרה, גם כל השאר ישרות (⁦180 − 90 = 90⁩), אז זה מלבן.","sq":"כל הזוויות ישרות, נכון. אבל ריבוע צריך גם צלעות שוות, ואת זה אנחנו לא יודעות."}'>
           <button class="btn" type="button" data-v="one">רק זווית אחת ישרה</button><button class="btn" type="button" data-v="rect">היא מלבן</button><button class="btn" type="button" data-v="sq">היא בטוח ריבוע</button></div>
       </div>
       <div class="fb" aria-live="polite"></div>
@@ -884,25 +910,21 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
 
     <div class="ex special pink">
       <span class="tag pink">🧠 קשרי הכלה: נכון או לא נכון?</span>
-      <div class="q"><span class="num">17</span><p>קראי כל משפט, וחשבי: האם זה נכון <b>תמיד</b>?</p></div>
+      <div class="q"><span class="num">17</span><p>קראי כל משפט, וחשבי: האם זה נכון? בסוף יש שאלה עם כמה תשובות.</p></div>
+      <div class="multi" data-k="mul17" data-correct="para,rect,rh" data-msgs='{"ok":"נכון! ריבוע הוא גם מקבילית, גם מלבן וגם מעוין.","tri":"למשולש יש רק 3 צלעות.","more":"בדקי את ההגדרות: מה יש לריבוע?"}'><div>🎭 לריבוע יש כמה שמות. סמני את <b>כל</b> השמות שמתאימים לו:</div>
+        <button class="btn" data-v="para">מקבילית</button><button class="btn" data-v="rect">מלבן</button><button class="btn" data-v="tri">משולש</button><button class="btn" data-v="rh">מעוין</button></div>
       <div class="part">
         <div><span class="let">א</span> כל ריבוע הוא מלבן.</div>
-        <div class="choice" data-correct="t" data-strict data-msgs='{"t":"נכון! לריבוע יש 4 זוויות ישרות וצלעות נגדיות מקבילות, בדיוק כמו מלבן.","f":"מה צריך כדי להיות מלבן? מקבילית עם 4 זוויות ישרות. האם לריבוע יש את זה?"}'>
+        <div class="choice" data-k="choice30" data-correct="t" data-strict data-msgs='{"t":"נכון! לריבוע יש 4 זוויות ישרות וצלעות נגדיות מקבילות, בדיוק כמו מלבן.","f":"מה צריך כדי להיות מלבן? מקבילית עם 4 זוויות ישרות. האם לריבוע יש את זה?"}'>
           <button class="btn" type="button" data-v="t">נכון</button><button class="btn" type="button" data-v="f">לא נכון</button></div>
         <div><span class="let">ב</span> כל מלבן הוא ריבוע.</div>
-        <div class="choice" data-correct="f" data-strict data-msgs='{"t":"חשבי על מלבן שאורכו 7 ורוחבו 4. האם כל הצלעות שלו שוות?","f":"נכון! למלבן לא חייבות להיות 4 צלעות שוות, למשל 7 על 4."}'>
+        <div class="choice" data-k="choice31" data-correct="f" data-strict data-msgs='{"t":"חשבי על מלבן שאורכו 7 ורוחבו 4. האם כל הצלעות שלו שוות?","f":"נכון! למלבן לא חייבות להיות 4 צלעות שוות, למשל 7 על 4."}'>
           <button class="btn" type="button" data-v="t">נכון</button><button class="btn" type="button" data-v="f">לא נכון</button></div>
         <div><span class="let">ג</span> כל מעוין הוא מקבילית.</div>
-        <div class="choice" data-correct="t" data-strict data-msgs='{"t":"נכון! במעוין יש שני זוגות של צלעות מקבילות, אז הוא מקבילית מיוחדת.","f":"מה צריך כדי להיות מקבילית? שני זוגות של צלעות מקבילות. האם במעוין הצלעות הנגדיות מקבילות?"}'>
+        <div class="choice" data-k="choice32" data-correct="t" data-strict data-msgs='{"t":"נכון! במעוין יש שני זוגות של צלעות מקבילות, אז הוא מקבילית מיוחדת.","f":"מה צריך כדי להיות מקבילית? שני זוגות של צלעות מקבילות. האם במעוין הצלעות הנגדיות מקבילות?"}'>
           <button class="btn" type="button" data-v="t">נכון</button><button class="btn" type="button" data-v="f">לא נכון</button></div>
-        <div><span class="let">ד</span> ריבוע הוא גם מעוין.</div>
-        <div class="choice" data-correct="t" data-strict data-msgs='{"t":"נכון! לריבוע כל הצלעות שוות, ולכן הוא מעוין (עם זוויות ישרות).","f":"מה צריך כדי להיות מעוין? מקבילית שכל צלעותיה שוות. האם לריבוע יש את זה?"}'>
-          <button class="btn" type="button" data-v="t">נכון</button><button class="btn" type="button" data-v="f">לא נכון</button></div>
-        <div><span class="let">ה</span> כל מקבילית היא מלבן.</div>
-        <div class="choice" data-correct="f" data-strict data-msgs='{"t":"הסתכלי על המקבילית ABCD בתרגיל 16: הזווית A היא 70°. האם זה מלבן?","f":"נכון! למקבילית לא חייבות להיות זוויות ישרות, כמו המקבילית בתרגיל 16."}'>
-          <button class="btn" type="button" data-v="t">נכון</button><button class="btn" type="button" data-v="f">לא נכון</button></div>
-        <div><span class="let">ו</span> יש מלבן שהוא גם מעוין.</div>
-        <div class="choice" data-correct="t" data-strict data-msgs='{"t":"נכון! הריבוע הוא גם מלבן וגם מעוין.","f":"חשבי: איזו צורה יש לה גם זוויות ישרות וגם כל הצלעות שוות?"}'>
+        <div><span class="let">ד</span> יש מלבן שהוא גם מעוין.</div>
+        <div class="choice" data-k="choice35" data-correct="t" data-strict data-msgs='{"t":"נכון! הריבוע הוא גם מלבן וגם מעוין.","f":"חשבי: איזו צורה יש לה גם זוויות ישרות וגם כל הצלעות שוות?"}'>
           <button class="btn" type="button" data-v="t">נכון</button><button class="btn" type="button" data-v="f">לא נכון</button></div>
       </div>
       <div class="fb" aria-live="polite"></div>
@@ -912,7 +934,7 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
 
   <!-- ================= עמוד 6: מבחן לדוגמה ================= -->
   <section class="page" data-page="6" hidden>
-    <div class="rule">📝 זה מבחן לדוגמה, עם קצת מכל נושא. נסי לפתור לבד, בלי 💡, ורק אם נתקעת פתחי את ההסבר. אפשר לכתוב חישובים במחברת שבצד.</div>
+    <div class="rule">📝 מבחן לדוגמה מספר 1, עם קצת מכל נושא. נסי לפתור לבד, בלי 💡, ורק אם נתקעת פתחי את ההסבר. אפשר לכתוב חישובים במחברת שבצד.</div>
     <div class="ex special pink">
       <span class="tag pink">🏆 חלק א׳: שברים</span>
       <div class="q"><span class="num">18</span><p>פתרי.</p></div>
@@ -920,15 +942,15 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
         <div class="row"><span class="let">א</span><span class="eq">[[11/4]] = <span class="mix" id="t1" data-v="2 3/4"></span></span></div>
         <div class="row"><span class="let">ב</span><span class="eq">[[2/7]] + [[6/7]] = <span class="mix" id="t2" data-v="1 1/7" data-op="add"></span></span></div>
         <div class="row"><span class="let">ג</span><span class="eq">3 × [[4/9]] = <span class="mix" id="t3" data-v="1 3/9" data-op="mul"></span></span></div>
-        <div class="row"><span class="let">ד</span><span class="eq">5 : 6 = <span class="fra" data-n="5" data-d="6" data-hint="המחולק הוא המונה, והמחלק הוא המכנה."><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
+        <div class="row"><span class="let">ד</span><span class="eq">5 : 6 = <span class="fra" data-k="fra16" data-n="5" data-d="6" data-hint="המחולק הוא המונה, והמחלק הוא המכנה."><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
       </div>
       <div class="part">
-        <div class="row">🏒 בקבוצה של רפאל 27 שחקנים, ו־[[2/3]] מהם קלעו סל בעונה. כמה שחקנים קלעו? <span class="eq sm"><input class="n" id="t5" data-a="18" data-x="of:2/3:27"></span></div>
+        <div class="row">🏀 בקבוצה של רפאל 27 שחקנים, ו־[[2/3]] מהם קלעו סל בעונה. כמה שחקנים קלעו? <span class="eq sm"><input class="n" id="t5" data-a="18" data-x="of:2/3:27"></span></div>
         <div>איזה סימן מתאים? <span class="eq sm">[[5/6]] ◯ [[5/9]]</span></div>
-        <div class="choice" data-correct="gt" data-strict data-msgs='{"gt":"נכון! אותו מונה, ושישית גדולה מתשיעית.","lt":"לשני השברים אותו מונה (5). מה גדול יותר: שישית או תשיעית?","eq":"לקחו 5 חלקים בשניהם, אבל החלקים בגודל שונה."}'>
+        <div class="choice" data-k="choice36" data-correct="gt" data-strict data-msgs='{"gt":"נכון! אותו מונה, ושישית גדולה מתשיעית.","lt":"לשני השברים אותו מונה (5). מה גדול יותר: שישית או תשיעית?","eq":"לקחו 5 חלקים בשניהם, אבל החלקים בגודל שונה."}'>
           <button class="btn" type="button" data-v="lt"><span class="sym">&lt;</span></button><button class="btn" type="button" data-v="gt"><span class="sym">&gt;</span></button><button class="btn" type="button" data-v="eq">=</button></div>
         <div>✍️ <b>הנמקה:</b> נועה אמרה: ״[[3/5]] + [[1/5]] = [[4/10]]״. מה הטעות שלה?</div>
-        <div class="choice" data-correct="den" data-strict data-msgs='{"den":"נכון! מחברים רק את המונים, והמכנה נשאר 5: ⁦4/5⁩.","num":"המונים חוברו נכון: 3 ועוד 1 זה 4. מה קרה למכנה?","none":"⁦4/10⁩ זה פחות מחצי, אבל ⁦3/5⁩ לבד כבר יותר מחצי! איך הסכום יכול להיות קטן יותר?"}'>
+        <div class="choice" data-k="choice37" data-correct="den" data-strict data-msgs='{"den":"נכון! מחברים רק את המונים, והמכנה נשאר 5: ⁦4/5⁩.","num":"המונים חוברו נכון: 3 ועוד 1 זה 4. מה קרה למכנה?","none":"⁦4/10⁩ זה פחות מחצי, אבל ⁦3/5⁩ לבד כבר יותר מחצי! איך הסכום יכול להיות קטן יותר?"}'>
           <button class="btn" type="button" data-v="num">חיברה לא נכון את המונים</button><button class="btn" type="button" data-v="den">חיברה גם את המכנים</button><button class="btn" type="button" data-v="none">אין טעות</button></div>
       </div>
       <div class="fb" aria-live="polite"></div>
@@ -954,15 +976,307 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
       <div class="q"><span class="num">20</span><p>ענִי.</p></div>
       <div class="part">
         <div>איזה מרובע יש לו 4 צלעות שוות, אבל אין לו זווית ישרה?</div>
-        <div class="choice" data-correct="rh" data-strict data-msgs='{"sq":"לריבוע יש 4 צלעות שוות, אבל כל הזוויות שלו ישרות.","rect":"למלבן יש זוויות ישרות, והצלעות שלו לא חייבות להיות שוות.","rh":"נכון! מעוין: כל הצלעות שוות, והזוויות לא חייבות להיות ישרות."}'>
+        <div class="choice" data-k="choice38" data-correct="rh" data-strict data-msgs='{"sq":"לריבוע יש 4 צלעות שוות, אבל כל הזוויות שלו ישרות.","rect":"למלבן יש זוויות ישרות, והצלעות שלו לא חייבות להיות שוות.","rh":"נכון! מעוין: כל הצלעות שוות, והזוויות לא חייבות להיות ישרות."}'>
           <button class="btn" type="button" data-v="sq">ריבוע</button><button class="btn" type="button" data-v="rect">מלבן</button><button class="btn" type="button" data-v="rh">מעוין</button></div>
         <div class="row">כמה אלכסונים יש למתומן (8 צלעות)? <span class="eq sm"><input class="n" id="t13" data-a="20" data-trap="40" data-trapmsg="ספרת כל אלכסון פעמיים: פעם מכל קצה שלו. חלקי ב־2." data-hint="מכל קודקוד יוצאים 5 אלכסונים (לא לעצמו ולא לשני השכנים). 8 קודקודים, וכל אלכסון נספר פעמיים."></span></div>
         <div class="row">🕘 בשעה 9:00, מה הזווית (הקטנה) בין המחוגים? <span class="eq sm"><input class="n" id="t14" data-a="90" data-trap="270" data-trapmsg="270° היא הזווית הגדולה, מסביב. שואלים על הזווית הקטנה."></span> מעלות</div>
         <div class="row">במקבילית זווית אחת היא 125°. כמה מעלות בזווית שסמוכה לה? <span class="eq sm"><input class="n" id="t15" data-a="55" data-x="180-125" data-trap="125" data-trapmsg="125° היא הזווית הנגדית. זווית סמוכה משלימה ל־180°."></span> מעלות</div>
         <div>✍️ <b>הנמקה:</b> רפאל אומר: ״ריבוע הוא לא מעוין, כי למעוין אין זוויות ישרות.״ האם הוא צודק?</div>
-        <div class="choice" data-correct="no" data-strict data-msgs='{"yes":"מה ההגדרה של מעוין? מקבילית שכל צלעותיה שוות. האם הוא אמר שאסור שיהיו זוויות ישרות?","no":"נכון! למעוין לא חייבות להיות זוויות ישרות, אבל מותר. ריבוע הוא מעוין עם זוויות ישרות."}'>
+        <div class="choice" data-k="choice39" data-correct="no" data-strict data-msgs='{"yes":"מה ההגדרה של מעוין? מקבילית שכל צלעותיה שוות. האם הוא אמר שאסור שיהיו זוויות ישרות?","no":"נכון! למעוין לא חייבות להיות זוויות ישרות, אבל מותר. ריבוע הוא מעוין עם זוויות ישרות."}'>
           <button class="btn" type="button" data-v="yes">צודק</button><button class="btn" type="button" data-v="no">לא צודק</button></div>
       </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <button class="btn next" type="button" data-go="7">לעמוד 7 ←</button>
+  </section>
+
+  <!-- ================= עמוד 7: שברים, חושבים ומנמקים ================= -->
+  <section class="page" data-page="7" hidden>
+    <div class="ex special sky">
+      <span class="tag sky">🛼 מסמנים על ישר המספרים</span>
+      <div class="q"><span class="num">21</span><p>לחצי על סימן בישר כדי לבחור מקום, ואז לחצי ״בדיקה״.</p></div>
+      <div><b class="l">א.</b> אמה החליקה [[1 3/4]] ק״מ. סמני איפה היא עצרה.</div>
+      <div class="nline" data-k="nl21a" data-mark="🛼" data-ticks="12" data-t="7" data-labels='{"0":"0","4":"1","8":"2","12":"3"}' data-msgs='{"3":"סימנת ⁦3/4⁩. איפה השלם?","5":"סימנת ⁦1 1/4⁩. כמה רבעים צריך אחרי ה־1?"}' data-hint="לכמה חלקים מחולק כל קילומטר? מצאי קודם את 1, ומשם ספרי רבעים."></div>
+      <div><b class="l">ב.</b> 🕵️ כאן מסומנים רק 0 ו־[[2/3]]. סמני איפה נמצא המספר <b>1</b>.</div>
+      <div class="nline" data-k="nl21b" data-ticks="9" data-t="6" data-labels='{"0":"0","4":"2/3"}' data-msgs='{"5":"התקדמת קפיצה אחת אחרי ⁦2/3⁩. כמה קפיצות יש בשליש אחד?","8":"⁦2/3⁩ הן 4 קפיצות. סימנת 8 קפיצות, פעמיים ⁦2/3⁩. זה כבר יותר מ־1."}' data-hint="⁦2/3⁩ הן 4 קפיצות. כמה קפיצות הן ⁦1/3⁩? ומה חסר עד 1?"></div>
+      <div><b class="l">ג.</b> 🕵️ כאן מסומנים 0 ו־[[1 1/2]]. סמני איפה נמצא [[2 1/4]].</div>
+      <div class="nline" data-k="nl21c" data-ticks="10" data-t="9" data-labels='{"0":"0","6":"1 1/2"}' data-msgs='{"8":"הגעת בדיוק ל־2. מה עוד חסר עד ⁦2 1/4⁩?","7":"התקדמת קפיצה אחת מ־⁦1 1/2⁩. כמה שווה קפיצה אחת?"}' data-hint="6 קפיצות הן ⁦1 1/2⁩. כמה קפיצות הן חצי? ומה זה קפיצה אחת?"></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special violet">
+      <span class="tag violet">🎩 משוואות עם שברים</span>
+      <div class="q"><span class="num">22</span><p>מצאי את המספר החסר. אחרי שמצאת, הציבי אותו בתרגיל ובדקי שזה יוצא נכון.</p></div>
+      <div class="grid2">
+        <div class="row"><span class="let">א</span><span class="eq"><span class="fr"><span><input class="n" id="q22a" data-a="7" data-trap="2" data-trapmsg="⁦2/9 + 4/9⁩ זה רק ⁦6/9⁩, עוד לא שלם. כמה תשיעיות יש ב־⁦1 2/9⁩?" data-hint="הפכי את ⁦1 2/9⁩ לתשיעיות. כמה תשיעיות חסרות מ־4?"></span><span>9</span></span> + [[4/9]] = [[1 2/9]]</span></div>
+        <div class="row"><span class="let">ב</span><span class="eq">[[2 1/6]] − <span class="fra" data-k="fra22b" data-n="2" data-d="6" data-hint="כמה שישיות יש ב־⁦2 1/6⁩? וכמה ב־⁦1 5/6⁩?"><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span> = [[1 5/6]]</span></div>
+        <div class="row"><span class="let">ג</span><span class="eq"><input class="n" id="q22c" data-a="4" data-hint="⁦2 2/5⁩ הם 12 חמישיות. כמה פעמים 3 חמישיות נכנסות בהן?"> × [[3/5]] = [[2 2/5]]</span></div>
+        <div class="row"><span class="let">ד</span><span class="eq">5 : <input class="n" id="q22d" data-a="8" data-trap="5" data-trapmsg="5 : 5 זה 1. בכמה מחלקים את 5 כדי לקבל שמיניות?" data-hint="בשבר, המכנה אומר בכמה מחלקים."> = [[5/8]]</span></div>
+        <div class="row"><span class="let">ה</span>[[3/4]] מתוך <span class="eq sm"><input class="n" id="q22e" data-a="24" data-x="whole:3/4:18"></span> הם 18</div>
+        <div class="row"><span class="let">ו</span><span class="eq">1 <span class="sym">&lt;</span> <span class="fr"><span><input class="n" id="q22f" data-a="7|8" data-trap="6" data-trapmsg="⁦6/6⁩ זה בדיוק 1. צריך יותר מ־1." data-hint="1 הוא 6 שישיות, ו־⁦1 3/6⁩ הם 9 שישיות. מה נמצא ביניהם?"></span><span>6</span></span> <span class="sym">&lt;</span> [[1 3/6]]</span></div>
+      </div>
+      <div class="hint">בסעיף ו יש שתי תשובות נכונות. מספיק לכתוב אחת.</div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special pink">
+      <span class="tag pink">🕵️ הבלשית: מי טעה ולמה?</span>
+      <div class="q"><span class="num">23</span><p>במבחן יבקשו ממך <b>לנמק</b>. קראי מה כל אחד כתב, ובחרי את ההסבר הנכון. שימי לב: אולי יש מי שצדק!</p></div>
+      <div class="part">
+        <div><b class="l">נועה כתבה:</b> <span class="eq">3 − [[2/5]] = [[1/5]]</span></div>
+        <div class="choice" data-k="nc23a" data-correct="a" data-strict data-reveal="fix23a" data-msgs='{"a":"נכון! ה־3 הוא 3 שלמים, ולא 3 חמישיות. עכשיו תקני אותה.","b":"אם היו לך 3 פיצות ואכלת ⁦2/5⁩ מפיצה, האם היה נשאר לך פחות מפיצה אחת?","c":"שני המספרים בחמישיות, אז אין סיבה ל־10. חפשי: מה היא עשתה עם ה־3?"}'>
+          <button class="btn" type="button" data-v="a">היא חשבה ש־3 שלמים הם 3 חמישיות</button><button class="btn" type="button" data-v="c">המכנה צריך להיות 10</button><button class="btn" type="button" data-v="b">אין טעות</button></div>
+        <div class="row" id="fix23a" hidden>התשובה הנכונה: <span class="eq">3 − [[2/5]] = <span class="mix" id="m23a" data-v="2 3/5" data-traps='{"3 3/5":"פרטת שלם אחד לחמישיות. כמה שלמים נשארו?"}' data-hint="פרטי שלם אחד ל־5 חמישיות."></span></span></div>
+      </div>
+      <div class="part">
+        <div><b class="l">רפאל כתב:</b> <span class="eq">5 × [[2/7]] = [[10/35]]</span></div>
+        <div class="choice" data-k="nc23b" data-correct="a" data-strict data-reveal="fix23b" data-msgs='{"a":"נכון! 5 פעמים 2 שביעיות זה 10 שביעיות. השביעיות נשארות שביעיות.","b":"5 כפול 2 זה באמת 10. הסתכלי על המספר השני שהוא כפל.","c":"⁦10/35⁩ זה בדיוק ⁦2/7⁩! האם 5 פעמים ⁦2/7⁩ יכול להישאר ⁦2/7⁩?"}'>
+          <button class="btn" type="button" data-v="b">הוא כפל לא נכון את המונה</button><button class="btn" type="button" data-v="a">הוא כפל גם את המכנה</button><button class="btn" type="button" data-v="c">אין טעות</button></div>
+        <div class="row" id="fix23b" hidden>התשובה הנכונה: <span class="eq">5 × [[2/7]] = <span class="mix" id="m23b" data-v="1 3/7" data-op="mul"></span></span></div>
+      </div>
+      <div class="part">
+        <div><b class="l">האחות של אמה כתבה:</b> [[7/8]] גדול מ־[[5/6]], כי ל־[[7/8]] חסרה רק שמינית עד השלם, ול־[[5/6]] חסרה שישית.</div>
+        <div class="choice" data-k="nc23c" data-correct="a" data-strict data-msgs='{"a":"נכון! שמינית קטנה משישית, אז ל־⁦7/8⁩ חסר פחות. ככה כותבים הנמקה מצוינת במבחן.","b":"בדקי את ההסבר: האם באמת חסרה שמינית לזה ושישית לזה? ומי קטנה יותר?","c":"דמייני שתי פיצות: מאחת חסרה חתיכה של שמינית, ומהשנייה חתיכה של שישית. מאיפה חסר פחות?"}'>
+          <button class="btn" type="button" data-v="b">היא צודקת, אבל ההסבר לא נכון</button><button class="btn" type="button" data-v="c">היא טועה</button><button class="btn" type="button" data-v="a">היא צודקת, וגם ההסבר נכון</button></div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special green">
+      <span class="tag green">🏊 יום ספורט משפחתי</span>
+      <div class="q"><span class="num">24</span><p>פתרי. קראי טוב: בכל סעיף השבר עושה משהו אחר.</p></div>
+      <div class="part">
+        <div><b class="l">א.</b> אמה התאמנה <b>שעתיים</b>. [[1/4]] מהזמן היא שחתה, [[5/12]] מהזמן היא החליקה על רולר, ובשאר הזמן עשתה מתיחות.</div>
+        <div class="row">שחייה: <span class="eq sm"><input class="n" id="w24a" data-a="30" data-x="of:1/4:120" data-trap="15" data-trapmsg="15 דקות הן רבע שעה. אבל האימון נמשך שעתיים."></span> דקות &nbsp; רולר: <span class="eq sm"><input class="n" id="w24b" data-a="50" data-x="of:5/12:120" data-trap="25" data-trapmsg="חישבת מתוך שעה אחת. האימון נמשך שעתיים."></span> דקות</div>
+        <div class="row">מתיחות: <span class="eq sm"><input class="n" id="w24c" data-a="40" data-x="120-80"></span> דקות &nbsp; איזה חלק מהאימון היו המתיחות? <span class="eq"><span class="fra" data-k="fra24" data-n="4" data-d="12" data-hint="כמה דקות מתיחות, מתוך כמה דקות אימון? אפשר גם לחשב ב־12 חלקים."><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
+      </div>
+      <div class="part">
+        <div><b class="l">ב.</b> אמא הביאה למשחק הכדורשת 6 בקבוקי מים. בכל בקבוק [[3/4]] ליטר.</div>
+        <div class="row">כמה ליטרים היא הביאה? <span class="eq"><span class="mix" id="w24d" data-v="4 2/4" data-op="mul"></span></span> ליטרים</div>
+        <div class="row">כמה כוסות של [[1/2]] ליטר אפשר למלא מכל המים? <span class="eq sm"><input class="n" id="w24e" data-a="9" data-hint="מכל ליטר ממלאים 2 כוסות. ומחצי ליטר?" data-trap="8" data-trapmsg="8 כוסות הן מ־4 ליטרים. נשאר עוד קצת מים!"></span> כוסות</div>
+      </div>
+      <div class="part">
+        <div><b class="l">ג.</b> קבוצת הג׳ודו חילקה 5 פיצות שווה בשווה בין 8 בנות. קבוצת הרולר חילקה 5 פיצות שווה בשווה בין 6 בנות.</div>
+        <div class="row">כמה פיצה קיבלה כל בת בג׳ודו? <span class="eq"><span class="fra" data-k="fra24c" data-n="5" data-d="8" data-hint="מחלקים 5 ל־8. מה המונה ומה המכנה?"><input class="n" aria-label="מונה"><input class="n" aria-label="מכנה"></span></span></div>
+        <div>באיזו קבוצה כל בת קיבלה יותר? בחרי תשובה <b>עם הנימוק הנכון</b>.</div>
+        <div class="choice" data-k="nc24" data-correct="r" data-strict data-msgs='{"r":"נכון! אותו מספר פיצות, פחות בנות, אז החלק של כל אחת גדול יותר: ⁦5/6⁩.","j":"8 גדול מ־6, אבל כאן זה מספר הבנות. כשיותר בנות מתחלקות באותן פיצות, מה קורה לחלק של כל אחת?","s":"אותו מספר פיצות, אבל לא אותו מספר בנות."}'>
+          <button class="btn" type="button" data-v="j">בג׳ודו, כי 8 גדול מ־6</button><button class="btn" type="button" data-v="r">ברולר, כי פחות בנות חולקות אותן פיצות</button><button class="btn" type="button" data-v="s">אותו דבר, כי בשתיהן 5 פיצות</button></div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <button class="btn next" type="button" data-go="8">לעמוד 8 ←</button>
+  </section>
+
+  <!-- ================= עמוד 8: מספרים טבעיים, חושבים חכם ================= -->
+  <section class="page" data-page="8" hidden>
+    <div class="ex special yellow">
+      <span class="tag yellow">🃏 שישה כרטיסים</span>
+      <div class="q"><span class="num">25</span><p>יש לך שישה כרטיסים: <span class="eq sm">4 &nbsp;0 &nbsp;7 &nbsp;2 &nbsp;9 &nbsp;5</span>. בכל סעיף בני מספר בן 6 ספרות, והשתמשי בכל כרטיס פעם אחת.</p></div>
+      <div class="part">
+        <div class="row"><span class="let">א</span>המספר הגדול ביותר: <span class="eq sm"><input class="n" id="c25a" data-a="975420" style="width:6em" data-hint="איזו ספרה כדאי לשים במאות האלפים?"></span></div>
+        <div class="row"><span class="let">ב</span>המספר הקטן ביותר: <span class="eq sm"><input class="n" id="c25b" data-a="204579" data-trap="24579" data-trapmsg="אם 0 במקום הראשון, זה כבר לא מספר בן 6 ספרות. מה הספרה הקטנה ביותר שיכולה לפתוח מספר?" style="width:6em" data-hint="מספר לא מתחיל ב־0. מה הספרה הבאה בגודלה?"></span></div>
+        <div class="row"><span class="let">ג</span>🏆 המספר <b>הקרוב ביותר ל־500,000</b>: <span class="eq sm"><input class="n" id="c25c" data-a="502479" data-trap="497520" data-trapmsg="וואו, קרוב מאוד! אבל בדקי גם מספרים שגדולים מ־500,000, וחשבי מי קרוב יותר." style="width:6em" data-hint="בני את הקרוב ביותר מלמטה (מתחיל ב־4) ואת הקרוב ביותר מלמעלה (מתחיל ב־5), והשווי את המרחקים."></span></div>
+      </div>
+      <div class="part">
+        <div class="row"><span class="let">ד</span>פי כמה גדול הערך של הספרה 7 במספר <span class="eq sm">7,204</span> מהערך שלה במספר <span class="eq sm">4,972</span>? <span class="eq sm"><input class="n" id="c25d" data-a="100" data-x="7000/70" data-trap="1" data-trapmsg="הספרה אותה ספרה, אבל היא במקום אחר. מה הערך שלה בכל מספר?" data-hint="במספר אחד 7 היא אלפים, ובשני עשרות. כמה פעמים 70 נכנס ב־7,000?"></span></div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special violet">
+      <span class="tag violet">⚡ מחשבים חכם</span>
+      <div class="q"><span class="num">26</span><p>לפני שמחשבים, חושבים!</p></div>
+      <div class="part">
+        <div><b class="l">א.</b> בלי לחשב בדיוק: בערך כמה זה <span class="eq sm">398 × 21</span>?</div>
+        <div class="choice" data-k="nc26" data-correct="b" data-strict data-msgs='{"a":"400 כפול 2 זה 800. אבל כופלים ב־21, לא ב־2.","b":"נכון! ⁦400 × 20 = 8,000⁩. עכשיו חשבי בדיוק, ובדקי שהתוצאה קרובה.","c":"עגלי: 400 כפול 20. כמה אפסים יש בתוצאה?"}'>
+          <button class="btn" type="button" data-v="a">800</button><button class="btn" type="button" data-v="b">8,000</button><button class="btn" type="button" data-v="c">80,000</button></div>
+        <div class="row">ועכשיו בדיוק: <span class="eq sm">398 × 21 = <input class="n" id="c26a" data-a="8358" data-x="398*21" style="width:5em"></span></div>
+      </div>
+      <div class="part">
+        <div><b class="l">ב.</b> נתון: <span class="eq sm"><b>36 × 125 = 4,500</b></span>. היעזרי בו, בלי לחשב הכול מהתחלה:</div>
+        <div class="grid2">
+          <div class="row"><span class="eq sm">4,500 : 36 = <input class="n" id="c26b" data-a="125" data-hint="חילוק הוא הפעולה ההפוכה לכפל. הסתכלי בנתון."></span></div>
+          <div class="row"><span class="eq sm">37 × 125 = <input class="n" id="c26c" data-a="4625" data-trap="4501" data-trapmsg="הוספת 1. אבל יש עוד קבוצה אחת שלמה, של 125." data-hint="37 קבוצות הן 36 קבוצות ועוד קבוצה אחת של 125."></span></div>
+          <div class="row"><span class="eq sm">72 × 125 = <input class="n" id="c26d" data-a="9000" data-hint="פי כמה גדול 72 מ־36?"></span></div>
+          <div class="row"><span class="eq sm">36 × 250 = <input class="n" id="c26e" data-a="9000" data-hint="פי כמה גדול 250 מ־125?"></span></div>
+        </div>
+      </div>
+      <div class="part">
+        <div><b class="l">ג.</b> משוואות בשני צעדים:</div>
+        <div class="grid2">
+          <div class="row"><span class="eq sm">(<input class="n" id="c26f" data-a="1000" data-trap="650" data-trapmsg="650 זה מה שיצא בתוך הסוגריים. עוד צעד אחד: ממה הורידו 350?" data-hint="קודם מצאי מה יצא בתוך הסוגריים: ▢ לחלק ל־5 הוא 130."> − 350) : 5 = 130</span></div>
+          <div class="row"><span class="eq sm">8 × <input class="n" id="c26g" data-a="55" data-trap="440" data-trapmsg="440 זה 8 פעמים המספר החסר. עוד צעד אחד!" data-hint="קודם הורידי את ה־60 שהוסיפו. מה נשאר ל־8 כפול ▢?"> + 60 = 500</span></div>
+        </div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special green">
+      <span class="tag green">🧩 בעיות עם כמה צעדים</span>
+      <div class="q"><span class="num">27</span><p>פתרי. בכל בעיה כדאי לשאול: מה יודעים, מה צריך למצוא, ומה מחשבים קודם?</p></div>
+      <div class="part">
+        <div><b class="l">א.</b> 🥋 במועדון הג׳ודו של האחות של אמה יש 4 קבוצות, ובכל קבוצה 18 ילדים. קונים לכל ילד חגורה ב־25 ₪. במועדון יש 1,000 ₪, ואת השאר משלמות הקבוצות, שווה בשווה.</div>
+        <div class="row">כמה עולות כל החגורות? <span class="eq sm"><input class="n" id="w27a" data-a="1800" data-x="72*25" data-trap="100" data-trapmsg="100 ₪ הן 4 חגורות בלבד. כמה ילדים יש בכל המועדון?"></span> ₪</div>
+        <div class="row">כמה תשלם כל קבוצה? <span class="eq sm"><input class="n" id="w27b" data-a="200" data-x="800/4" data-trap="800" data-trapmsg="800 ₪ הם הסכום שחסר לכולן יחד. שואלים על קבוצה אחת."></span> ₪</div>
+      </div>
+      <div class="part">
+        <div><b class="l">ב.</b> 🛼 כניסה אחת לרולרדרום עולה 52 ₪. כרטיסייה של 10 כניסות עולה 450 ₪.</div>
+        <div class="row">כמה עולות 8 כניסות בודדות? <span class="eq sm"><input class="n" id="w27c" data-a="416" data-x="8*52"></span> ₪</div>
+        <div>אמה תלך השנה בדיוק 8 פעמים. מה כדאי לה?</div>
+        <div class="choice" data-k="nc27b" data-correct="s" data-strict data-msgs='{"s":"נכון! 8 כניסות בודדות עולות פחות מ־450 ₪.","c":"בכרטיסייה כל כניסה זולה יותר, אבל אמה צריכה רק 8. השווי את המחיר של 8 בודדות ל־450 ₪."}'>
+          <button class="btn" type="button" data-v="c">כרטיסייה</button><button class="btn" type="button" data-v="s">כניסות בודדות</button></div>
+        <div class="row">ואם היא תלך 10 פעמים, כמה תחסוך עם הכרטיסייה? <span class="eq sm"><input class="n" id="w27d" data-a="70" data-x="520-450"></span> ₪</div>
+      </div>
+      <div class="part">
+        <div><b class="l">ג.</b> 🏀 במגרש 250 כדורים. אורזים אותם בארגזים, 12 כדורים בכל ארגז.</div>
+        <div class="row">כמה ארגזים <b>מלאים</b> יהיו? <span class="eq sm"><input class="n" id="w27e" data-a="20" data-trap="21" data-trapmsg="הארגז ה־21 לא יהיה מלא. בדקי: כמה זה 21 כפול 12?" data-hint="כמה פעמים 12 נכנס ב־250? ⁦12 × 20 = 240⁩."></span> &nbsp; כמה כדורים יישארו? <span class="eq sm"><input class="n" id="w27f" data-a="10" data-x="250-240"></span></div>
+        <div class="row">כמה ארגזים צריך כדי לארוז את <b>כל</b> הכדורים? <span class="eq sm"><input class="n" id="w27g" data-a="21" data-trap="20" data-trapmsg="ב־20 ארגזים נכנסים רק 240 כדורים. מה עם השאר?" data-hint="גם הכדורים שנשארו צריכים ארגז."></span></div>
+      </div>
+      <div class="part">
+        <div><b class="l">ד.</b> 🕵️ אבא מחליק 3 פעמים בשבוע, 45 דקות בכל פעם. על איזו שאלה <b>אי אפשר</b> לענות?</div>
+        <div class="choice" data-k="nc27d" data-correct="km" data-strict data-msgs='{"km":"נכון! לא כתוב באיזו מהירות הוא מחליק, אז חסר נתון.","min":"יש 3 אימונים של 45 דקות. מספיק לכפול.","mon":"אפשר: יודעים כמה דקות בשבוע, ויודעים כמה שבועות. מה חסר בשאלה אחרת?"}'>
+          <button class="btn" type="button" data-v="min">כמה דקות הוא מחליק בשבוע?</button><button class="btn" type="button" data-v="km">כמה קילומטרים הוא מחליק בשבוע?</button><button class="btn" type="button" data-v="mon">כמה דקות הוא מחליק ב־4 שבועות?</button></div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <button class="btn next" type="button" data-go="9">לעמוד 9 ←</button>
+  </section>
+
+  <!-- ================= עמוד 9: גיאומטריה, משרטטים ומנמקים ================= -->
+  <section class="page" data-page="9" hidden>
+    <div class="ex special violet">
+      <span class="tag violet">✏️ משרטטים על לוח נקודות</span>
+      <div class="q"><span class="num">28</span><p>לחצי על נקודה כדי לשים קודקוד. לחיצה נוספת מורידה אותו. אחרי 4 קודקודים הצורה נסגרת. בסעיפים ב ו־ג יש הרבה תשובות נכונות!</p></div>
+      <div><b class="l">א.</b> A, B, C הם שלושה קודקודים של <b>מקבילית ABCD</b>. מצאי איפה הקודקוד D.</div>
+      <div class="geo" data-k="geo28a" data-w="9" data-h="5" data-need="para" data-given="1,4;5,4;7,1" data-good="בול! DC מקבילה ל־AB ובאותו אורך."></div>
+      <div class="duo">
+        <div class="geo" data-k="geo28b" data-w="7" data-h="6" data-need="rh" data-good="מעוין יפהפה!" data-hint="טיפ: התחילי מהאלכסונים. במעוין הם חוצים זה את זה ומאונכים."><div><b class="l">ב.</b> שרטטי <b>מעוין</b> שאינו ריבוע.</div></div>
+        <div class="geo" data-k="geo28c" data-w="7" data-h="6" data-need="tilt" data-good="ריבוע באלכסון, אתגר של אלופות!" data-hint="טיפ: אם צלע אחת היא 2 ימינה ו־1 למעלה, הצלע הבאה היא 1 שמאלה ו־2 למעלה."><div><b class="l">ג.</b> 🏆 שרטטי <b>ריבוע</b> שעומד באלכסון, בלי צלעות ישרות על הלוח.</div></div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special yellow">
+      <span class="tag yellow">📐 אומדן זוויות: בונים בעין</span>
+      <div class="q"><span class="num">29</span><p>הזיזי את הכפתור כדי לפתוח את הזווית. אין צורך לדייק, צריך להיות <b>קרוב</b>.</p></div>
+      <div class="duo">
+        <div class="ang" data-k="ang29a" data-t="60" data-tol="10" data-hint="60° הן שני שלישים מזווית ישרה."><div><b class="l">א.</b> בני זווית של בערך <b>60°</b></div></div>
+        <div class="ang" data-k="ang29b" data-t="135" data-tol="10" data-hint="135° הן זווית ישרה ועוד חצי זווית ישרה."><div><b class="l">ב.</b> בני זווית של בערך <b>135°</b></div></div>
+      </div>
+      <div><b class="l">ג.</b> סדרי את הזוויות מהקטנה לגדולה. לחצי על הכרטיסים לפי הסדר.</div>
+      <div class="order" data-k="ord29" data-hint="זכרי: ישרה היא 90°, ושטוחה היא 180°.">
+        <button class="btn" data-v="110">110°</button><button class="btn" data-v="90">ישרה</button><button class="btn" data-v="180">שטוחה</button><button class="btn" data-v="35">35°</button><button class="btn" data-v="60">60°</button></div>
+      <div class="row"><b class="l">ד.</b> 🕓 בשעה 4:00, מה הזווית בין מחוגי השעון? <span class="eq sm"><input class="n" id="a29" data-a="120" data-hint="בין שעה לשעה יש 30°. כמה שעות יש בין 12 ל־4?" data-trap="30" data-trapmsg="30° היא הזווית בין שעה לשעה. מ־12 עד 4 יש יותר משעה אחת."></span> מעלות</div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special sky">
+      <span class="tag sky">🔎 למי זה תמיד מתאים?</span>
+      <div class="q"><span class="num">30</span><p>סמני את <b>כל</b> הצורות שהמשפט נכון לגביהן <b>תמיד</b>, ולחצי ״בדיקה״.</p></div>
+      <div class="multi" data-k="mul30a" data-correct="rh,sq" data-msgs='{"ok":"נכון! מעוין וריבוע.","para":"במקבילית רגילה, למשל 5 על 3, לא כל הצלעות שוות.","rect":"במלבן, למשל 7 על 4, לא כל הצלעות שוות.","more":"לאיזו עוד צורה 4 צלעות שוות?"}'><div><b class="l">א.</b> כל 4 הצלעות שוות.</div>
+        <button class="btn" data-v="para">מקבילית</button><button class="btn" data-v="rect">מלבן</button><button class="btn" data-v="rh">מעוין</button><button class="btn" data-v="sq">ריבוע</button></div>
+      <div class="multi" data-k="mul30b" data-correct="rect,sq" data-msgs='{"ok":"נכון! מלבן וריבוע.","para":"דמייני מקבילית נטויה: אלכסון אחד ארוך והשני קצר.","rh":"דמייני מעוין מעוך: אלכסון אחד ארוך והשני קצר.","more":"לאיזו עוד צורה כל הזוויות ישרות?"}'><div><b class="l">ב.</b> שני האלכסונים שווים באורכם.</div>
+        <button class="btn" data-v="para">מקבילית</button><button class="btn" data-v="rect">מלבן</button><button class="btn" data-v="rh">מעוין</button><button class="btn" data-v="sq">ריבוע</button></div>
+      <div class="multi" data-k="mul30c" data-correct="para,rect,rh,sq" data-msgs='{"ok":"נכון! כולן מקביליות, ולכן לכולן יש את התכונות של המקבילית.","more":"חשבי: אילו מהן הן סוג של מקבילית?"}'><div><b class="l">ג.</b> הזוויות הנגדיות שוות, והאלכסונים חוצים זה את זה.</div>
+        <button class="btn" data-v="para">מקבילית</button><button class="btn" data-v="rect">מלבן</button><button class="btn" data-v="rh">מעוין</button><button class="btn" data-v="sq">ריבוע</button></div>
+      <div class="part">
+        <div>🕵️ <b>מי אני?</b> כל הצלעות שלי שוות, ואחת הזוויות שלי היא 50°.</div>
+        <div class="choice" data-k="nc30" data-correct="rh" data-strict data-msgs='{"sq":"בריבוע כל הזוויות הן 90°. יש לי זווית של 50°.","rh":"נכון! 4 צלעות שוות, בלי זוויות ישרות: מעוין.","rect":"במלבן כל הזוויות הן 90°. יש לי זווית של 50°."}'>
+          <button class="btn" type="button" data-v="rect">מלבן</button><button class="btn" type="button" data-v="sq">ריבוע</button><button class="btn" type="button" data-v="rh">מעוין</button></div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special pink">
+      <span class="tag pink">🧠 משתמשים בתכונות</span>
+      <div class="q"><span class="num">31</span><p>אין צורך למדוד. התכונות של הצורה מגלות את התשובה!</p></div>
+      <div class="duo">
+        <div class="pic"><svg viewBox="0 0 280 210" role="img" aria-label="מלבן ABCD עם שני אלכסונים שנפגשים בנקודה M. AB הוא 8, BC הוא 6, AC הוא 10">
+          <rect x="50" y="30" width="184" height="138" fill="#e3f0fa" stroke="#26233a" stroke-width="3"/>
+          <line x1="50" y1="30" x2="234" y2="168" stroke="#d9566a" stroke-width="3"/><line x1="234" y1="30" x2="50" y2="168" stroke="#2f7fbf" stroke-width="3"/><circle cx="142" cy="99" r="5" fill="#26233a"/>
+          <g font-size="17" text-anchor="middle"><text x="38" y="28">A</text><text x="246" y="28">B</text><text x="246" y="184">C</text><text x="38" y="184">D</text><text x="142" y="86">M</text><text x="142" y="22">8</text><text x="252" y="105">6</text></g></svg>
+          <div class="cap">מלבן ABCD, המידות בס״מ. האלכסון AC הוא 10 ס״מ.</div></div>
+        <div class="pic"><svg viewBox="0 0 280 210" role="img" aria-label="מעוין KLMN עם שני אלכסונים. צלע אחת היא 5 והזווית K היא 60 מעלות">
+          <polygon points="36,105 140,45 244,105 140,165" fill="#fde4e8" stroke="#26233a" stroke-width="3"/>
+          <line x1="36" y1="105" x2="244" y2="105" stroke="#2f7fbf" stroke-width="2.5"/><line x1="140" y1="45" x2="140" y2="165" stroke="#d9566a" stroke-width="2.5"/>
+          <path d="M57,93 A24,24 0 0 1 57,117" fill="none" stroke="#6c5fc0" stroke-width="2.5"/>
+          <g font-size="17" text-anchor="middle"><text x="20" y="111">K</text><text x="140" y="36">L</text><text x="260" y="111">M</text><text x="140" y="186">N</text><text x="80" y="66">5</text><text x="82" y="99" font-size="14">60°</text></g></svg>
+          <div class="cap">מעוין KLMN. הצלע KL היא 5 ס״מ, והזווית K היא 60°.</div></div>
+      </div>
+      <div class="part">
+        <div><b class="l">המלבן:</b></div>
+        <div class="row">מה אורך האלכסון BD? <span class="eq sm"><input class="n" id="g31a" data-a="10" data-trap="14" data-trapmsg="חיברת 8 ועוד 6. אבל אלכסון הולך בקו ישר. מה מיוחד באלכסונים של מלבן?" data-hint="במלבן האלכסונים שווים."></span> ס״מ &nbsp; ומה אורך הקטע AM? <span class="eq sm"><input class="n" id="g31b" data-a="5" data-trap="10" data-trapmsg="10 ס״מ הוא האלכסון כולו, מ־A עד C. M היא באמצע." data-hint="האלכסונים חוצים זה את זה: M בדיוק באמצע."></span> ס״מ</div>
+        <div class="row">מה היקף המלבן? <span class="eq sm"><input class="n" id="g31c" data-a="28" data-trap="14" data-trapmsg="14 ס״מ הם רק אורך ורוחב אחד. כמה צלעות יש למלבן?" data-hint="שתי צלעות של 8 ושתי צלעות של 6."></span> ס״מ</div>
+      </div>
+      <div class="part">
+        <div><b class="l">המעוין:</b></div>
+        <div class="row">מה ההיקף? <span class="eq sm"><input class="n" id="g31d" data-a="20" data-x="4*5"></span> ס״מ &nbsp; כמה מעלות בזווית L? <span class="eq sm"><input class="n" id="g31e" data-a="120" data-x="180-60" data-trap="60" data-trapmsg="60° היא זווית K, וגם הזווית שמולה, M. L סמוכה ל־K."></span></div>
+        <div class="row">איזו זווית נוצרת בין שני האלכסונים? <span class="eq sm"><input class="n" id="g31f" data-a="90" data-hint="במעוין האלכסונים מאונכים זה לזה."></span> מעלות</div>
+      </div>
+      <div class="part">
+        <div class="row">🕵️ מקודקוד אחד של מצולע יוצאים 4 אלכסונים. כמה צלעות יש למצולע? <span class="eq sm"><input class="n" id="g31g" data-a="7" data-trap="4" data-trapmsg="ממרובע יוצא מכל קודקוד רק אלכסון אחד. לאילו קודקודים לא יוצא אלכסון?" data-hint="הקודקוד לא מתחבר באלכסון לעצמו ולשני השכנים שלו. הוסיפי אותם ל־4."></span></div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <button class="btn next" type="button" data-go="10">לעמוד 10 ←</button>
+  </section>
+
+  <!-- ================= עמוד 10: מבחן לדוגמה 2 ================= -->
+  <section class="page" data-page="10" hidden>
+    <div class="rule">📝 מבחן לדוגמה מספר 2: משוואות, בעיות, סרטוטים והנמקות, כמו שהמורות כתבו. נסי לבד, בלי 💡. בסוף עברי שוב על כל תשובה ובדקי אותה.</div>
+    <div class="ex special pink">
+      <span class="tag pink">🏆 חלק א׳: שברים</span>
+      <div class="q"><span class="num">32</span><p>פתרי.</p></div>
+      <div class="grid2">
+        <div class="row"><span class="let">א</span><span class="eq">[[13/5]] = <span class="mix" id="e32a" data-v="2 3/5" data-hint="כמה פעמים 5 נכנס ב־13?"></span></span></div>
+        <div class="row"><span class="let">ב</span><span class="eq">[[1 4/7]] + [[5/7]] = <span class="mix" id="e32b" data-v="2 2/7" data-op="add"></span></span></div>
+        <div class="row"><span class="let">ג</span><span class="eq">3 − [[1 3/8]] = <span class="mix" id="e32c" data-v="1 5/8" data-traps='{"2 5/8":"פרטת שלם לשמיניות. כמה שלמים נשארו, וכמה עוד מורידים?","2 3/8":"הורדת את השלם. עכשיו צריך להוריד גם ⁦3/8⁩."}'></span></span></div>
+        <div class="row"><span class="let">ד</span><span class="eq">4 × [[5/6]] = <span class="mix" id="e32d" data-v="3 2/6" data-op="mul"></span></span></div>
+        <div class="row"><span class="let">ה</span><span class="eq">7 : <input class="n" id="e32e" data-a="9" data-hint="בשבר, המכנה אומר בכמה מחלקים."> = [[7/9]]</span></div>
+        <div class="row"><span class="let">ו</span>[[5/6]] מ־42 = <span class="eq sm"><input class="n" id="e32f" data-a="35" data-x="of:5/6:42"></span></div>
+      </div>
+      <div>סמני על הישר את [[1 2/3]].</div>
+      <div class="nline" data-k="nl32" data-ticks="9" data-t="5" data-labels='{"0":"0","3":"1","6":"2","9":"3"}' data-msgs='{"2":"סימנת ⁦2/3⁩. איפה השלם?","4":"סימנת ⁦1 1/3⁩. כמה שלישים צריך אחרי ה־1?"}' data-hint="כל שלם מחולק ל־3 שלישים. התחילי מ־1."></div>
+      <div class="part">
+        <div>✍️ <b>הנמקה:</b> האם [[4/7]] גדול מחצי? בחרי את התשובה עם הנימוק הנכון.</div>
+        <div class="choice" data-k="nc32" data-correct="a" data-strict data-msgs='{"a":"נכון! משווים את המונה לחצי מהמכנה.","b":"⁦4/7⁩ באמת גדול מחצי, אבל המכנה לבדו לא מספיק: גם ב־⁦1/7⁩ המכנה גדול מ־2.","c":"4 קטן מ־7, אז השבר קטן מ־1. אבל שאלו על חצי. כמה זה חצי מ־7?"}'>
+          <button class="btn" type="button" data-v="b">כן, כי 7 גדול מ־2</button><button class="btn" type="button" data-v="a">כן, כי חצי מ־7 הוא 3 וחצי, ו־4 יותר מזה</button><button class="btn" type="button" data-v="c">לא, כי 4 קטן מ־7</button></div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special sky">
+      <span class="tag sky">🏆 חלק ב׳: מספרים טבעיים</span>
+      <div class="q"><span class="num">33</span><p>פתרי.</p></div>
+      <div class="grid2">
+        <div class="row"><span class="let">א</span><span class="eq sm">50,000 − 3,408 = <input class="n" id="e33a" data-a="46592" data-x="50000-3408" style="width:4.6em"></span></div>
+        <div class="row"><span class="let">ב</span><span class="eq sm">407 × 23 = <input class="n" id="e33b" data-a="9361" data-x="407*23" style="width:5em"></span></div>
+        <div class="row"><span class="let">ג</span><span class="eq sm">8,424 : 12 = <input class="n" id="e33c" data-a="702" data-x="8424/12" data-trap="72" data-trapmsg="בדקי: ⁦12 × 72 = 864⁩, רחוק מ־8,424. כנראה חסר 0 במנה."></span></div>
+        <div class="row"><span class="let">ד</span><span class="eq sm">7 × <input class="n" id="e33d" data-a="800" data-x="5600/7"> = 5,600</span></div>
+      </div>
+      <div class="part">
+        <div class="row">מה הערך של הספרה 6 במספר <span class="eq sm">2,604,318</span>? <span class="eq sm"><input class="n" id="e33e" data-a="600000" data-trap="6" data-trapmsg="6 היא הספרה. הערך שלה תלוי במקום שלה: מאות אלפים." data-hint="באיזה מקום נמצאת הספרה 6?" style="width:6em"></span></div>
+      </div>
+      <div class="part">
+        <div>🏐 לטורניר הכדורשת הביאו 5 ארגזים, ובכל ארגז 24 בקבוקי מים. שתו 87 בקבוקים. את הבקבוקים שנשארו חילקו שווה בשווה בין 11 שחקניות.</div>
+        <div class="row">כמה בקבוקים נשארו? <span class="eq sm"><input class="n" id="e33f" data-a="33" data-x="120-87" data-trap="120" data-trapmsg="120 הם כל הבקבוקים שהביאו. וכמה מהם כבר שתו?"></span> &nbsp; כמה קיבלה כל שחקנית? <span class="eq sm"><input class="n" id="e33g" data-a="3" data-x="33/11"></span></div>
+      </div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex special violet">
+      <span class="tag violet">🏆 חלק ג׳: גיאומטריה</span>
+      <div class="q"><span class="num">34</span><p>שרטטי וענִי.</p></div>
+      <div class="geo" data-k="geo34" data-w="8" data-h="5" data-need="rect" data-good="מלבן מצוין!" data-hint="טיפ: במלבן הצלעות הנגדיות מקבילות ושוות, וכל הזוויות ישרות."><div>שרטטי <b>מלבן</b> שאינו ריבוע.</div></div>
+      <div class="pic"><svg style="max-width:340px" viewBox="0 0 320 140" role="img" aria-label="זווית רחבה מאוד, קרובה לקו ישר"><g stroke="#6c5fc0" stroke-width="4.5" stroke-linecap="round"><line x1="170" y1="115" x2="290" y2="115"/><line x1="170" y1="115" x2="66.1" y2="55"/></g><circle cx="170" cy="115" r="5" fill="#6c5fc0"/></svg></div>
+      <div class="part">
+        <div>בערך כמה מעלות יש בזווית שבציור?</div>
+        <div class="choice" data-k="nc34" data-correct="150" data-strict data-msgs='{"30":"30° היא זווית חדה. הזווית בציור רחבה מאוד.","100":"100° היא רק קצת יותר מפינה של דף. הזווית בציור קרובה יותר לקו ישר.","150":"נכון! קהה, ולא רחוקה מקו ישר (180°)."}'>
+          <button class="btn" type="button" data-v="30">30°</button><button class="btn" type="button" data-v="100">100°</button><button class="btn" type="button" data-v="150">150°</button></div>
+        <div class="row">במקבילית זווית אחת היא 48°. כמה מעלות בזווית שסמוכה לה? <span class="eq sm"><input class="n" id="e34b" data-a="132" data-x="180-48" data-trap="48" data-trapmsg="48° היא הזווית הנגדית. זווית סמוכה משלימה ל־180°."></span> מעלות</div>
+      </div>
+      <div class="multi" data-k="mul34" data-correct="a,c" data-msgs='{"ok":"נכון! מצאת את שני המשפטים הנכונים.","b":"חשבי על מעוין עם זווית של 60°. האם הוא ריבוע?","d":"דמייני מעוין מעוך: אלכסון אחד ארוך ואחד קצר.","more":"יש עוד משפט נכון אחד."}'><div>סמני את <b>כל</b> המשפטים הנכונים:</div>
+        <button class="btn" data-v="a">כל ריבוע הוא מלבן</button><button class="btn" data-v="b">כל מעוין הוא ריבוע</button><button class="btn" data-v="c">כל מלבן הוא מקבילית</button><button class="btn" data-v="d">במעוין האלכסונים תמיד שווים</button></div>
       <div class="fb" aria-live="polite"></div>
     </div>
 
@@ -1243,7 +1557,7 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
   var NS = 'http://www.w3.org/2000/svg';
   function starPath(cx, cy, R1, R2){ var p = []; for(var i=0;i<10;i++){ var r = i%2 ? R2 : R1, a = Math.PI/5*i - Math.PI/2; p.push((cx + r*Math.cos(a)).toFixed(1) + ',' + (cy + r*Math.sin(a)).toFixed(1)); } return 'M' + p.join(' L') + ' Z'; }
   document.querySelectorAll('.starpick').forEach(function(sp, si){
-    var k = 'stars'+si, cnt = +sp.dataset.count, n = +sp.dataset.n, d = +sp.dataset.d, target = cnt/d*n, per = 6;
+    var k = sp.dataset.k || 'stars'+si, cnt = +sp.dataset.count, n = +sp.dataset.n, d = +sp.dataset.d, target = cnt/d*n, per = 6;
     reg(k, sp);
     var st = saved.s[k] || [], on = []; for(var i=0;i<cnt;i++) on.push(!!st[i]);
     var rows = Math.ceil(cnt/per), svg = document.createElementNS(NS,'svg');
@@ -1305,7 +1619,7 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
 
   /* ---------- fraction answers (numerator over denominator) ---------- */
   document.querySelectorAll('.fra').forEach(function(f, fi){
-    var k = 'fra'+fi; reg(k, f);
+    var k = f.dataset.k || 'fra'+fi; reg(k, f);
     var ins = f.querySelectorAll('input'), N = +f.dataset.n, D = +f.dataset.d, tries = 0;
     ins.forEach(function(i, j){ i.id = k + (j?'d':'n'); i.setAttribute('inputmode','numeric'); i.setAttribute('autocomplete','off');
       if(saved.v[i.id]) i.value = saved.v[i.id];
@@ -1334,7 +1648,7 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
 
   /* ---------- multiple choice ---------- */
   document.querySelectorAll('.choice[data-correct]').forEach(function(ch, ci){
-    var k = 'choice'+ci; reg(k, ch); var msgs = JSON.parse(ch.dataset.msgs), strict = ch.hasAttribute('data-strict');
+    var k = ch.dataset.k || 'choice'+ci; reg(k, ch); var msgs = JSON.parse(ch.dataset.msgs), strict = ch.hasAttribute('data-strict');
     function pickV(v, quiet){
       ch.querySelectorAll('.btn').forEach(function(x){ x.classList.remove('right','wrong'); });
       var btn = ch.querySelector('[data-v="'+v+'"]'); var ok = v===ch.dataset.correct;
@@ -1399,6 +1713,165 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
     chk(true);
   });
 
+  /* ---------- exam-style tasks: mark on a line, order cards, draw on dots, build an angle, mark all that fit ----------
+     In all of them she works freely, and only the "בדיקה" button judges. */
+  function svgEl(tag, at, parent){ var e = document.createElementNS('http://www.w3.org/2000/svg', tag); for(var a in at) e.setAttribute(a, at[a]); if(parent) parent.appendChild(e); return e; }
+  function bar2(el, html){ var b = document.createElement('div'); b.className = 'row wbar'; b.innerHTML = '<button class="btn chk" type="button" data-chk>בדיקה</button>' + (html || '') + '<button class="btn" type="button" data-clr>ניקוי</button>'; el.appendChild(b); return b; }
+  function judged(el, k, judge, goodMsg){
+    var tries = 0;
+    return function(quiet){
+      var bad = judge(tries + 1); el.classList.toggle('ok', !bad);
+      if(!bad){ solve(k); saved.s[k+'c'] = 1; } else { unsolve(k); saved.s[k+'c'] = 0; if(!quiet) tries++; }
+      persist();
+      if(!quiet){ if(bad) say(el, 'oops', bad); else say(el, 'good', (typeof goodMsg === 'function' ? goodMsg() : goodMsg || '') + ' ' + pick(GOOD)); }
+    };
+  }
+  function changed(el, k, val){ saved.s[k] = val; saved.s[k+'c'] = 0; persist(); el.classList.remove('ok'); unsolve(k); }
+
+  /* number line: tap a tick (or use the arrows) */
+  document.querySelectorAll('.nline').forEach(function(el){
+    var k = el.dataset.k, T = +el.dataset.ticks, target = +el.dataset.t, lab = JSON.parse(el.dataset.labels), msgs = JSON.parse(el.dataset.msgs || '{}'), who = el.dataset.mark || '⭐';
+    reg(k, el);
+    var small = innerWidth <= 760, X0 = small ? 24 : 30, W = small ? 300 : 560, pos = saved.s[k] == null ? null : +saved.s[k], x = function(i){ return X0 + W*i/T; };
+    var svg = svgEl('svg', {viewBox:'0 0 ' + (W + 2*X0) + ' 118', role:'img', 'aria-label':'ישר מספרים עם ' + (T+1) + ' סימנים. לוחצים על סימן כדי לבחור מקום'});
+    svgEl('line', {x1:X0-14, y1:62, x2:X0+W+14, y2:62, 'class':'ax'}, svg);
+    for(var i=0;i<=T;i++){
+      var l = lab[i], big = l != null; svgEl('line', {x1:x(i), x2:x(i), y1:big?48:54, y2:big?76:70, 'class':'ax'}, svg);
+      if(big){
+        var m = String(l).match(/^(?:(\d+) )?(\d+)\/(\d+)$/);
+        if(m){ var cx = x(i) + (m[1] ? 8 : 0); if(m[1]) svgEl('text', {x:cx-14, y:101}, svg).textContent = m[1];
+          svgEl('text', {x:cx, y:92}, svg).textContent = m[2]; svgEl('line', {x1:cx-8, x2:cx+8, y1:96, y2:96, 'class':'ax thin'}, svg); svgEl('text', {x:cx, y:113}, svg).textContent = m[3]; }
+        else svgEl('text', {x:x(i), y:98}, svg).textContent = l;
+      }
+    }
+    var mk = svgEl('g', {'class':'mk'}, svg); svgEl('circle', {cx:0, cy:62, r:8}, mk); svgEl('text', {x:0, y:40, 'class':'who'}, mk).textContent = who;
+    for(i=0;i<=T;i++) svgEl('rect', {x:x(i)-W/T/2, y:10, width:W/T, height:70, 'class':'hit', 'data-i':i}, svg);
+    el.appendChild(svg);
+    var b = bar2(el, '<span class="arrows"><button class="btn" type="button" data-mv="-1" aria-label="סימן אחד שמאלה">◀</button><button class="btn" type="button" data-mv="1" aria-label="סימן אחד ימינה">▶</button></span>');
+    function draw(){ mk.setAttribute('visibility', pos == null ? 'hidden' : 'visible'); if(pos != null) mk.setAttribute('transform', 'translate(' + x(pos) + ',0)'); }
+    function put(p){ pos = p; playTick(p != null); changed(el, k, p); draw(); }
+    var chk = judged(el, k, function(tr){
+      if(pos == null) return 'עוד לא סימנת מקום. לחצי על אחד הסימנים בישר.';
+      if(pos === target) return '';
+      if(msgs[pos]) return msgs[pos];
+      return tr < 2 ? pick(BAD) : 'רמז: ' + el.dataset.hint;
+    }, 'סימנת במקום הנכון!');
+    svg.addEventListener('click', function(e){ var h = e.target.getAttribute('data-i'); if(h != null) put(+h); });
+    b.addEventListener('click', function(e){ var t = e.target; if(t.hasAttribute('data-chk')) chk(false); else if(t.hasAttribute('data-clr')) put(null); else if(t.dataset.mv) put(pos == null ? 0 : Math.max(0, Math.min(T, pos + +t.dataset.mv))); });
+    draw(); if(saved.s[k+'c']) chk(true);
+  });
+
+  /* order cards from small to big (left to right, like on a number line) */
+  document.querySelectorAll('.order').forEach(function(el){
+    var k = el.dataset.k, cards = Array.prototype.slice.call(el.querySelectorAll('.btn')), seq = (saved.s[k] || []).filter(function(i){ return cards[i]; });
+    reg(k, el);
+    var pool = document.createElement('div'); pool.className = 'row pool'; cards.forEach(function(c, i){ c.type = 'button'; c.dataset.i = i; pool.appendChild(c); });
+    var sl = document.createElement('div'); sl.className = 'oslots';
+    el.appendChild(pool); el.insertAdjacentHTML('beforeend', '<div class="oends"><span>הכי קטן</span><span>הכי גדול</span></div>'); el.appendChild(sl);
+    var b = bar2(el);
+    function draw(){
+      cards.forEach(function(c, i){ c.disabled = seq.indexOf(i) >= 0; });
+      sl.innerHTML = cards.map(function(c, i){ return (i ? '<span class="sym">&lt;</span>' : '') + '<button class="btn oslot" type="button" data-s="' + i + '" aria-label="מקום ' + (i+1) + '">' + (seq[i] != null ? cards[seq[i]].innerHTML : '') + '</button>'; }).join('');
+    }
+    var chk = judged(el, k, function(tr){
+      if(seq.length < cards.length) return 'יש עוד כרטיסים לסדר. לחצי על כרטיס, והוא יעבור למקום הבא.';
+      for(var i=0;i<seq.length-1;i++) if(+cards[seq[i]].dataset.v > +cards[seq[i+1]].dataset.v) return 'הסתכלי על המקומות ' + (i+1) + ' ו־' + (i+2) + ' (משמאל): הסדר ביניהם הפוך.' + (tr > 1 ? ' ' + el.dataset.hint : '');
+      return '';
+    }, 'הסדר מושלם!');
+    pool.addEventListener('click', function(e){ var c = e.target.closest('.btn'); if(!c || c.disabled) return; seq.push(+c.dataset.i); playTick(true); changed(el, k, seq); draw(); });
+    sl.addEventListener('click', function(e){ var c = e.target.closest('.oslot'); if(!c || seq[+c.dataset.s] == null) return; seq.splice(+c.dataset.s, 1); playTick(false); changed(el, k, seq); draw(); });
+    b.addEventListener('click', function(e){ if(e.target.hasAttribute('data-chk')) chk(false); else if(e.target.hasAttribute('data-clr')){ seq = []; changed(el, k, seq); draw(); } });
+    draw(); if(saved.s[k+'c']) chk(true);
+  });
+
+  /* drawing a quadrilateral on dots */
+  function quad(p){
+    var cx = 0, cy = 0; p.forEach(function(q){ cx += q[0]/4; cy += q[1]/4; });
+    p = p.slice().sort(function(a, b){ return Math.atan2(a[1]-cy, a[0]-cx) - Math.atan2(b[1]-cy, b[0]-cx); });
+    var v = p.map(function(q, i){ var r = p[(i+1)%4]; return [r[0]-q[0], r[1]-q[1]]; });
+    var cr = v.map(function(a, i){ var c = v[(i+1)%4]; return a[0]*c[1] - a[1]*c[0]; }), len = v.map(function(a){ return a[0]*a[0] + a[1]*a[1]; });
+    var o = {pts:p, flat: cr.some(function(c){ return c === 0; }), para: v[0][0] === -v[2][0] && v[0][1] === -v[2][1], right: v[0][0]*v[1][0] + v[0][1]*v[1][1] === 0, eq: len[0] === len[1], level: v.some(function(a){ return a[0] === 0 || a[1] === 0; })};
+    o.type = o.flat ? 'flat' : !o.para ? 'none' : o.right && o.eq ? 'sq' : o.right ? 'rect' : o.eq ? 'rh' : 'para';
+    return o;
+  }
+  document.querySelectorAll('.geo').forEach(function(el){
+    var k = el.dataset.k, W = +el.dataset.w, H = +el.dataset.h, need = el.dataset.need, C = 40;
+    var given = (el.dataset.given || '').split(';').filter(Boolean).map(function(s){ return s.split(',').map(Number); });
+    var pts = saved.s[k] && saved.s[k].length >= given.length ? saved.s[k] : given.slice();
+    reg(k, el);
+    var svg = svgEl('svg', {viewBox:'0 0 ' + (W+1)*C + ' ' + (H+1)*C, role:'img', 'aria-label':'לוח נקודות. לוחצים על נקודות כדי לשים קודקודים'});
+    svg.style.maxWidth = (W+1)*46 + 'px';
+    var g = svgEl('g', {}, svg), xy = function(q){ return [(q[0]+.5)*C, (q[1]+.5)*C]; };
+    for(var i=0;i<=W;i++) for(var j=0;j<=H;j++){ var c = xy([i,j]); svgEl('circle', {cx:c[0], cy:c[1], r:3, 'class':'dt0'}, svg); svgEl('rect', {x:c[0]-C/2, y:c[1]-C/2, width:C, height:C, 'class':'hit', 'data-p':i+','+j}, svg); }
+    el.appendChild(svg); var b = bar2(el);
+    function draw(){
+      g.innerHTML = '';
+      var ord = pts.length === 4 ? quad(pts).pts : pts, s = ord.map(function(q){ return xy(q).join(','); }).join(' ');
+      if(pts.length > 1) svgEl(pts.length === 4 ? 'polygon' : 'polyline', {points:s, 'class':'shp' + (pts.length === 4 ? ' full' : '')}, g);
+      pts.forEach(function(q, i){ var c = xy(q); svgEl('circle', {cx:c[0], cy:c[1], r:7, 'class':'vx' + (i < given.length ? ' gv' : '')}, g);
+        if(given.length){ var up = q[1] < H/2; svgEl('text', {x:c[0], y:c[1] + (up ? -11 : 24)}, g).textContent = 'ABCD'[i]; } });
+    }
+    var M = {
+      rh:{sq:'שרטטת ריבוע. הוא אמנם מעוין מיוחד, אבל כאן ביקשנו מעוין בלי זוויות ישרות. נסי ״למעוך״ אותו.', rect:'שרטטת מלבן. למעוין כל 4 הצלעות שוות, ואין כאן זוויות ישרות.', para:'שרטטת מקבילית, זה כבר קרוב! אבל הצלעות הסמוכות לא באותו אורך.'},
+      rect:{sq:'שרטטת ריבוע. הוא אמנם מלבן מיוחד, אבל כאן ביקשנו מלבן שאינו ריבוע.', rh:'שרטטת מעוין. למלבן יש 4 זוויות ישרות.', para:'שרטטת מקבילית, אבל הזוויות שלה לא ישרות. בדקי עם פינה של דף.'},
+      sq:{rect:'שרטטת מלבן. בריבוע גם כל הצלעות שוות.', rh:'שרטטת מעוין: הצלעות שוות, אבל הזוויות לא ישרות.', para:'שרטטת מקבילית. בריבוע הצלעות שוות והזוויות ישרות.'}
+    };
+    var chk = judged(el, k, function(tr){
+      if(pts.length < 4) return given.length ? 'חסר הקודקוד הרביעי, D. לחצי על נקודה בלוח.' : 'למרובע צריך 4 קודקודים. סימנת ' + pts.length + '.';
+      var q = quad(pts), t = q.type;
+      if(t === 'flat') return 'שלושה מהקודקודים על אותו קו ישר, אז לא נוצר מרובע. הזיזי אחד מהם.';
+      if(t === 'none') return given.length ? 'הצלע DC צריכה להיות מקבילה ל־AB ובאותו אורך.' + (tr > 1 ? ' ספרי כמה צעדים יש מ־B ל־A, ועשי אותם צעדים מ־C.' : '') : 'הצלעות הנגדיות לא מקבילות.' + (tr > 1 ? ' ' + el.dataset.hint : '');
+      if(need === 'para') return '';
+      if(need === 'tilt') return t !== 'sq' ? M.sq[t] : q.level ? 'זה ריבוע! אבל הצלעות שלו ישרות, על קווי הלוח. האתגר: ריבוע שעומד באלכסון.' : '';
+      return t === need ? '' : M[need][t];
+    }, el.dataset.good);
+    svg.addEventListener('click', function(e){
+      var d = e.target.getAttribute('data-p'); if(!d) return;
+      var idx = pts.map(String).indexOf(d);
+      if(idx >= 0){ if(idx < given.length) return; pts.splice(idx, 1); playTick(false); }
+      else { if(pts.length >= 4){ if(!given.length){ say(el, 'info', 'כבר יש 4 קודקודים. לחצי על קודקוד כדי להוריד אותו.'); return; } pts.pop(); } pts.push(d.split(',').map(Number)); playTick(true); }
+      changed(el, k, pts); draw();
+    });
+    b.addEventListener('click', function(e){ if(e.target.hasAttribute('data-chk')) chk(false); else if(e.target.hasAttribute('data-clr')){ pts = given.slice(); changed(el, k, pts); draw(); } });
+    draw(); if(saved.s[k+'c']) chk(true);
+  });
+
+  /* building an angle by eye: the size is shown only after the check */
+  document.querySelectorAll('.ang').forEach(function(el){
+    var k = el.dataset.k, target = +el.dataset.t, tol = +el.dataset.tol || 10, v = saved.s[k] || 8;
+    reg(k, el);
+    el.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 300 160" role="img" aria-label="זווית שאפשר לפתוח ולסגור"><path class="arc"/><line class="ray" x1="150" y1="140" x2="280" y2="140"/><line class="ray mv" x1="150" y1="140"/><circle class="vx" cx="150" cy="140" r="6"/></svg><input type="range" min="2" max="178" step="1" dir="ltr" aria-label="לפתוח ולסגור את הזווית">');
+    var rg = el.querySelector('input'), mv = el.querySelector('.mv'), arc = el.querySelector('.arc'), b = bar2(el);
+    function at(r){ var a = v*Math.PI/180; return [(150 + r*Math.cos(a)).toFixed(1), (140 - r*Math.sin(a)).toFixed(1)]; }
+    function draw(){ rg.value = v; var p = at(130), q = at(34); mv.setAttribute('x2', p[0]); mv.setAttribute('y2', p[1]); arc.setAttribute('d', 'M184,140 A34,34 0 0 0 ' + q[0] + ',' + q[1]); }
+    var chk = judged(el, k, function(tr){
+      if(Math.abs(v - target) <= tol) return '';
+      if(target < 90 && v >= 90) return 'בנית זווית שהיא לא חדה. ' + target + '° קטנה מזווית ישרה.';
+      if(target > 90 && v <= 90) return 'בנית זווית שהיא לא קהה. ' + target + '° גדולה מזווית ישרה.';
+      return (v > target ? 'הזווית פתוחה מדי. סגרי אותה קצת.' : 'הזווית סגורה מדי. פתחי אותה קצת.') + (tr > 1 ? ' ' + el.dataset.hint : '');
+    }, function(){ return 'בנית זווית של ' + v + '°, אומדן מצוין!'; });
+    rg.addEventListener('input', function(){ v = +rg.value; changed(el, k, v); draw(); });
+    b.addEventListener('click', function(e){ if(e.target.hasAttribute('data-chk')) chk(false); else if(e.target.hasAttribute('data-clr')){ v = 8; changed(el, k, v); draw(); } });
+    draw(); if(saved.s[k+'c']) chk(true);
+  });
+
+  /* mark ALL the answers that fit */
+  document.querySelectorAll('.multi').forEach(function(el){
+    var k = el.dataset.k, good = el.dataset.correct.split(','), msgs = JSON.parse(el.dataset.msgs), on = saved.s[k] || [], btns = Array.prototype.slice.call(el.querySelectorAll('.btn'));
+    reg(k, el);
+    var box = document.createElement('div'); box.className = 'row'; btns.forEach(function(x){ x.type = 'button'; box.appendChild(x); }); el.appendChild(box);
+    var b = bar2(el);
+    function draw(){ btns.forEach(function(x){ var s = on.indexOf(x.dataset.v) >= 0; x.classList.toggle('sel', s); x.setAttribute('aria-pressed', s ? 'true' : 'false'); }); }
+    var chk = judged(el, k, function(){
+      if(!on.length) return 'עוד לא סימנת כלום. אפשר לסמן יותר מתשובה אחת.';
+      var w = on.filter(function(v){ return good.indexOf(v) < 0; })[0]; if(w) return msgs[w];
+      return on.length < good.length ? 'כל מה שסימנת נכון, אבל יש עוד. ' + (msgs.more || '') : '';
+    }, function(){ return msgs.ok; });
+    box.addEventListener('click', function(e){ var x = e.target.closest('.btn'); if(!x) return; var i = on.indexOf(x.dataset.v); if(i >= 0) on.splice(i, 1); else on.push(x.dataset.v); playTick(i < 0); changed(el, k, on); draw(); });
+    b.addEventListener('click', function(e){ if(e.target.hasAttribute('data-chk')) chk(false); else if(e.target.hasAttribute('data-clr')){ on = []; changed(el, k, on); draw(); } });
+    draw(); if(saved.s[k+'c']) chk(true);
+  });
+
   /* ---------- help explanations ---------- */
   function eq(s){ return '<span class="eq sm">'+s+'</span>'; }
   function bar(d, val, shaded, unk, cap){
@@ -1445,7 +1918,7 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
       ['<b>מספר מעורב:</b> שלם ועוד שבר, כמו ' + mx(1,3,8) + '.'],
       ['כדי לפרק מספר, מחלקים אותו לכמה חלקים שהסכום שלהם הוא המספר. למשל ' + mx(2,1,4) + ' = ' + fr(1,4) + ' + 2.'] ]}
   };
-  var HELPMAP = {6:'mixadd,mixsub', 7:'mixmul', 8:'of', 9:'of', 18:'mixadd,mixmul,of'};
+  var HELPMAP = {6:'mixadd,mixsub', 7:'mixmul', 8:'of', 9:'of', 18:'mixadd,mixmul,of', 22:'mixsub', 23:'mixsub,mixmul', 24:'of,mixmul', 32:'mixadd,mixsub,mixmul'};
 
   var dlg = document.getElementById('dlg'), dlgt = document.getElementById('dlgt'), dlgb = document.getElementById('dlgb'), dlgread = document.getElementById('dlgread');
   var reading = null;
@@ -1532,7 +2005,7 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
         '<b>B:</b> מ־0 עד 1 יש שלם אחד. כמה רווחים יש מ־1 עד B? ' + R(2) + '. אז B הוא שלם אחד ועוד 2 חמישיות.',
         '<b>C:</b> ספרי את כל הרווחים מ־0 עד C: ' + R(9) + '. זה המונה של השבר הגדול מ־1.']},
       {h:'רפאל ומי רחוק יותר', s:[
-        fr(6,5) + ' הם 6 רווחים מ־0. A נמצאת ברווח 3, ו־B ברווח 7. האם 6 בין 3 ל־7?',
+        fr(6,5) + ' הם 6 חמישיות. בשלם אחד יש ' + R(5) + ' חמישיות. אז רפאל עבר את 1. בכמה חמישיות? ' + R(1),
         'מ־A עד 1: כמה רווחים? ' + R(2) + '. מ־1 עד C: כמה רווחים? ' + R(4) + '. מי רחוק יותר?']} ]; },
     3: function(){ return [
       {h:'א. ' + fr(7,4) + ' ו־' + fr(11,3), s:[
@@ -1555,12 +2028,15 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
         'המונה צריך להיות גדול מ־8 וקטן מ־12: 9, 10 או 11. אילו מהם אי־זוגיים?']} ]; },
     5: function(){ return [
       {h:'שלוש דרכים להשוות בלי מכנה משותף', s:[
-        '<b>אותו מכנה (א):</b> החלקים באותו גודל, אז מי שיש לו יותר חלקים (מונה גדול יותר) גדול יותר.',
-        '<b>אותו מונה (ב):</b> אותו מספר חלקים. החלקים במכנה הקטן הם הגדולים! חמישית גדולה מתשיעית.',
-        '<b>השוואה לחצי (ג, ו):</b> חצי של 8 שמיניות הוא ' + R(4) + ' שמיניות. אז ' + fr(5,8) + ' יותר מחצי. חצי של 7 הוא 3 וחצי, אז ' + fr(3,7) + ' פחות מחצי.',
-        '<b>כמה חסר עד 1 (ד):</b> ל־' + fr(9,10) + ' חסרה ' + fr(1,10) + ', ול־' + fr(7,8) + ' חסרה ' + fr(1,8) + '. למי שחסר פחות, הוא הגדול.',
-        '<b>יותר או פחות מ־1 (ה):</b> כשהמונה גדול מהמכנה, השבר גדול מ־1.']},
-      {h:'רפאל והשבר הגדול', s:['דמייני פיצה שמחלקים ל־6, ופיצה שמחלקים ל־4. מתי החתיכה גדולה יותר?', 'ב־' + fr(2,5) + ', ' + fr(2,3) + ', ' + fr(2,9) + ' המונה זהה. מה המכנה הקטן ביותר? ' + R(3)]} ]; },
+        '<b>אותו מכנה:</b> החלקים באותו גודל, אז מי שיש לו יותר חלקים (מונה גדול יותר) גדול יותר.',
+        '<b>אותו מונה (א):</b> אותו מספר חלקים. החלקים במכנה הקטן הם הגדולים! חמישית גדולה מתשיעית.',
+        '<b>השוואה לחצי (ב):</b> חצי של 8 שמיניות הוא ' + R(4) + ' שמיניות. אז ' + fr(5,8) + ' יותר מחצי. חצי של 7 הוא 3 וחצי, אז ' + fr(3,7) + ' פחות מחצי.',
+        '<b>כמה חסר עד 1 (ג):</b> ל־' + fr(9,10) + ' חסרה ' + fr(1,10) + ', ול־' + fr(7,8) + ' חסרה ' + fr(1,8) + '. למי שחסר פחות, הוא הגדול.',
+        '<b>יותר או פחות מ־1 (ד):</b> כשהמונה גדול מהמכנה, השבר גדול מ־1.']},
+      {h:'רפאל והפודיום', s:[
+        'דמייני פיצה שמחלקים ל־6, ופיצה שמחלקים ל־4. מתי החתיכה גדולה יותר?',
+        '<b>הפודיום:</b> חלקי לקבוצות. מי יותר מ־1? מי בדיוק חצי? מי פחות מחצי, ומי בין חצי ל־1?',
+        'חצי מ־9 הוא 4 וחצי, אז ' + fr(2,9) + ' פחות מחצי. גם ' + fr(3,7) + ' פחות מחצי, אבל קרוב אליו.']} ]; },
     6: function(){ return [
       {h:'הסיפור', s:['מחברים רק מונים: ' + eq('3 + 4 =') + ' ' + R(7) + ' שמיניות.', 'המסלול השלם הוא 8 שמיניות: ' + eq('8 − 7 =') + ' ' + R(1) + ' שמינית נשארה.']},
       {h:'א, ב', s:[
@@ -1653,7 +2129,7 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
       {h:'סוגי הזוויות', s:[
         'קחי פינה של דף: זו זווית ישרה, ' + R(90) + ' מעלות.',
         'צרה יותר מהפינה: <b>חדה</b>. רחבה יותר מהפינה, אבל עוד לא קו ישר: <b>קהה</b>. קו ישר: <b>שטוחה</b>, ' + R(180) + ' מעלות.']},
-      {h:'אומדן', s:['זווית א פתוחה בערך חצי מפינה של דף. כמה זה חצי מ־90? ' + R(45), 'זווית ג רחבה יותר מ־90, אבל רחוקה מקו ישר (180).']},
+      {h:'אומדן', s:['כדי לבנות 45 מעלות, חשבי על חצי מפינה של דף. כמה זה חצי מ־90? ' + R(45), 'זווית ג רחבה יותר מ־90, אבל רחוקה מקו ישר (180).']},
       {h:'סיבובים ושעון', s:[
         'סיבוב שלם הוא ' + R(360) + ' מעלות. רבע סיבוב: ' + eq('360 : 4 =') + ' ' + R(90) + '. חצי סיבוב: ' + R(180) + '.',
         'בשעון 12 שעות. בין שעה לשעה: ' + eq('360 : 12 =') + ' ' + R(30) + ' מעלות. ב־2:00 המחוג הקצר על 2 והארוך על 12: כמה שעות ביניהם?']} ]; },
@@ -1686,7 +2162,123 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
     20: function(){ return [
       {h:'מרובעים ואלכסונים', s:['4 צלעות שוות: ריבוע או מעוין. לאיזה מהם הזוויות לא חייבות להיות ישרות?', 'במתומן, מכל קודקוד יוצאים ' + R(5) + ' אלכסונים. ' + eq('8 × 5 : 2 =') + ' ' + R(20)]},
       {h:'זוויות', s:['ב־9:00 המחוג הקצר על 9 והארוך על 12. כמה שעות ביניהם (מהצד הקצר)? ' + R(3) + '. כל שעה 30 מעלות.', 'זוויות סמוכות במקבילית יחד הן 180: ' + eq('180 − 125 =') + ' ' + R(55)]},
-      {h:'הנמקה', s:['מעוין הוא מקבילית שכל צלעותיה שוות. ההגדרה לא אוסרת זוויות ישרות. אז האם ריבוע מתאים להגדרה?']} ]; }
+      {h:'הנמקה', s:['מעוין הוא מקבילית שכל צלעותיה שוות. ההגדרה לא אוסרת זוויות ישרות. אז האם ריבוע מתאים להגדרה?']} ]; },
+    21: function(){ return [
+      {h:'א. ' + mx(1,3,4) + ' ק״מ', s:[
+        'לכמה חלקים מחולק כל קילומטר? ספרי את הרווחים מ־0 עד 1: ' + R(4) + '. כל רווח הוא ' + fr(1,4) + '.',
+        'מתחילים מ־1, ומתקדמים עוד ' + R(3) + ' רבעים.']},
+      {h:'ב. מוצאים את 1', s:[
+        'כמה קפיצות יש מ־0 עד ' + fr(2,3) + '? ' + R(4) + '. אלה 2 שלישים, אז בשליש אחד יש ' + R(2) + ' קפיצות.',
+        '1 הוא 3 שלישים. כמה שלישים חסרים אחרי ' + fr(2,3) + '? ' + R(1) + '. התקדמי ככה.']},
+      {h:'ג. מוצאים את ' + mx(2,1,4), s:[
+        'מ־0 עד ' + mx(1,1,2) + ' יש ' + R(6) + ' קפיצות. ב־' + mx(1,1,2) + ' יש 3 חצאים, אז בחצי אחד יש ' + R(2) + ' קפיצות.',
+        'אז קפיצה אחת היא רבע. כמה קפיצות כאלה יש בשלם? ' + R(4) + '. מצאי את 2, ואז הוסיפי עוד רבע.']} ]; },
+    22: function(){ return [
+      {h:'א, ב', s:[
+        '<b>א.</b> ' + mx(1,2,9) + ' בתשיעיות: ' + eq('9 + 2 =') + ' ' + R(11) + '. כמה חסר מ־4 עד התוצאה? ' + R(7),
+        '<b>ב.</b> ' + mx(2,1,6) + ' בשישיות: ' + R(13) + '. ' + mx(1,5,6) + ' בשישיות: ' + R(11) + '. כמה הורידו? ' + R(2) + ' שישיות.']},
+      {h:'ג, ד', s:[
+        '<b>ג.</b> ' + mx(2,2,5) + ' בחמישיות: ' + eq('10 + 2 =') + ' ' + R(12) + '. כמה פעמים 3 נכנס בזה? ' + R(4),
+        '<b>ד.</b> שבר הוא תרגיל חילוק: המונה הוא מה שמחלקים, והמכנה הוא בכמה מחלקים. מה המכנה של ' + fr(5,8) + '? ' + R(8)]},
+      {h:'ה. מהחלק לשלם', s:['18 הם 3 רבעים. כמה שווה רבע אחד? ' + eq('18 : 3 =') + ' ' + R(6), 'בשלם יש 4 רבעים: ' + eq('4 × 6 =') + ' ' + R(24)]},
+      {h:'ו. בין 1 ל־' + mx(1,3,6), s:['1 הוא ' + R(6) + ' שישיות. ' + mx(1,3,6) + ' הם ' + R(9) + ' שישיות. אילו מספרים נמצאים ביניהם?']} ]; },
+    23: function(){ return [
+      {h:'נועה', s:[
+        'דמייני 3 פיצות שלמות, ואוכלים ' + fr(2,5) + ' מפיצה אחת. האם יכול להישאר פחות מפיצה?',
+        'פורטים שלם אחד: 3 שלמים הם 2 שלמים ועוד ' + R(5) + ' חמישיות. מורידים 2 חמישיות, ונשארות ' + R(3) + ' חמישיות.']},
+      {h:'רפאל', s:[
+        'כפל הוא חיבור חוזר: ' + fr(2,7) + ' ועוד ' + fr(2,7) + ' ועוד... 5 פעמים. האם השביעיות הופכות למשהו אחר?',
+        eq('5 × 2 =') + ' ' + R(10) + ' שביעיות. 7 שביעיות הן שלם, אז נשארות עוד ' + R(3) + '.']},
+      {h:'האחות של אמה', s:['כמה חסר ל־' + fr(7,8) + ' עד השלם? ' + R(1) + ' שמינית. כמה חסר ל־' + fr(5,6) + '? ' + R(1) + ' שישית.', 'איזו חתיכה קטנה יותר, שמינית או שישית? מי שחסר לו פחות, קרוב יותר לשלם.']} ]; },
+    24: function(){ return [
+      {h:'א. כמה דקות באימון?', s:['שעתיים הן ' + eq('2 × 60 =') + ' ' + R(120) + ' דקות.']},
+      {h:'שחייה: ' + fr(1,4) + ' מ־120', s: ofSteps(120,1,4,'דקות')},
+      {h:'רולר: ' + fr(5,12) + ' מ־120', s: ofSteps(120,5,12,'דקות')},
+      {h:'מתיחות', s:[
+        'שחייה ורולר יחד: ' + eq('30 + 50 =') + ' ' + R(80) + ' דקות. כמה נשאר מ־120? ' + R(40),
+        'איזה חלק? 40 דקות מתוך 120. אפשר גם ב־12 חלקים: כל חלק הוא 10 דקות, אז המתיחות הן ' + R(4) + ' חלקים מתוך 12.']},
+      {h:'ב. המים של אמא', s:[
+        eq('6 × 3 =') + ' ' + R(18) + ' רבעי ליטר. 4 רבעים הם ליטר, אז יש ' + R(4) + ' ליטרים שלמים, ונשארים ' + R(2) + ' רבעים.',
+        'מכל ליטר ממלאים 2 כוסות של חצי ליטר. מ־4 ליטרים: ' + R(8) + ' כוסות. ומה עם המים שנשארו?']},
+      {h:'ג. הפיצות', s:['5 פיצות ל־8 בנות: ' + eq('5 : 8') + '. המונה הוא מה שמחלקים: ' + R(5) + '. המכנה הוא מספר הבנות: ' + R(8), 'אותן 5 פיצות, אבל פחות בנות. האם החתיכה של כל אחת גדלה או קטנה?']} ]; },
+    25: function(){ return [
+      {h:'א, ב. הכי גדול והכי קטן', s:[
+        '<b>הכי גדול:</b> הספרה הגדולה ביותר במקום הגבוה ביותר. איזו ספרה תפתח את המספר? ' + R(9) + '. ואחריה, מהגדולה לקטנה.',
+        '<b>הכי קטן:</b> 0 לא יכול לפתוח מספר. איזו ספרה תפתח? ' + R(2) + '. עכשיו אפשר לשים 0, ואחריו מהקטנה לגדולה.']},
+      {h:'ג. הכי קרוב ל־500,000', s:[
+        '<b>מלמטה:</b> מתחילים ב־4, ואחר כך הספרות הכי גדולות שאפשר: 497,520. המרחק: ' + eq('500,000 − 497,520 =') + ' ' + R('2,480','2480'),
+        '<b>מלמעלה:</b> מתחילים ב־5, ואחר כך הספרות הכי קטנות שאפשר. בני את המספר, חשבי את המרחק שלו, והשווי.']},
+      {h:'ד. הערך של 7', s:['ב־7,204 הספרה 7 שווה ' + R('7,000','7000') + '. ב־4,972 היא שווה ' + R(70) + '.', 'פי כמה? מ־70 ל־700 זה פי 10. ומ־70 ל־7,000? עוד פי 10.']} ]; },
+    26: function(){ return [
+      {h:'א. אומדן ואז חישוב', s:[
+        '398 קרוב ל־400, ו־21 קרוב ל־20. ' + eq('4 × 2 =') + ' ' + R(8) + '. כמה אפסים צריך להוסיף? ' + R(3),
+        '<b>בדיוק:</b> ' + eq('398 × 20 =') + ' ' + R('7,960','7960') + ', ועוד פעם אחת 398.']},
+      {h:'ב. נעזרים בנתון', s:[
+        eq('36 × 125 = 4,500') + ' אומר: 36 קבוצות של 125. אם מחלקים 4,500 ל־36 קבוצות, כמה בכל קבוצה?',
+        '37 קבוצות הן עוד קבוצה אחת. כמה מוסיפים ל־4,500? ' + R(125),
+        '72 הוא פי ' + R(2) + ' מ־36. וגם 250 הוא פי ' + R(2) + ' מ־125. מה קורה לתוצאה?']},
+      {h:'ג. משוואות בשני צעדים', s:[
+        '<b>הראשונה:</b> משהו לחלק ל־5 הוא 130. מה המשהו? ' + eq('130 × 5 =') + ' ' + R(650) + '. זה מה שנשאר אחרי שהורידו 350. מוסיפים אותם בחזרה.',
+        '<b>השנייה:</b> מורידים את ה־60: ' + eq('500 − 60 =') + ' ' + R(440) + '. זה 8 פעמים המספר החסר. עכשיו מחלקים ב־8.']} ]; },
+    27: function(){ return [
+      {h:'א. החגורות', s:[
+        'כמה ילדים במועדון? ' + eq('4 × 18 =') + ' ' + R(72),
+        'כל החגורות: ' + eq('72 × 25') + '. ' + '4 חגורות הן 100 ₪. כמה פעמים 4 נכנס ב־72? ' + R(18) + '. אז כמה מאות?',
+        'מה חסר? מורידים 1,000 ממחיר החגורות: ' + R(800) + ' ₪. מחלקים ל־4 קבוצות.']},
+      {h:'ב. הרולרדרום', s:['8 כניסות: ' + eq('8 × 50 =') + ' ' + R(400) + ' ועוד ' + eq('8 × 2 =') + ' ' + R(16) + '.', 'השווי את התוצאה ל־450 ₪. מה זול יותר?', '10 כניסות בודדות: ' + eq('10 × 52 =') + ' ' + R(520) + '. כמה זה יותר מ־450?']},
+      {h:'ג. הארגזים', s:[eq('12 × 20 =') + ' ' + R(240) + '. האם נכנס עוד ארגז מלא? נשארו ' + R(10) + ' כדורים.', 'כדי לארוז את כולם, גם הכדורים שנשארו צריכים ארגז.']},
+      {h:'ד. נתון חסר', s:['כדי לדעת כמה קילומטרים, צריך לדעת כמה הוא מתקדם בכל דקה או בכל שעה. חפשי אם זה כתוב בשאלה.']} ]; },
+    28: function(){ return [
+      {h:'א. הקודקוד הרביעי', s:[
+        'במקבילית, DC מקבילה ל־AB ובאותו אורך.',
+        'כמה צעדים יש מ־B שמאלה עד A? ' + R(4) + '. עשי אותם צעדים שמאלה מ־C, באותה שורה.']},
+      {h:'ב. מעוין', s:[
+        'הדרך הקלה: מתחילים מהאלכסונים. במעוין הם מאונכים, וחוצים זה את זה.',
+        'בחרי נקודה באמצע. לכי ממנה אותו מספר צעדים למעלה ולמטה, ואותו מספר צעדים ימינה ושמאלה. אם שני המספרים שונים, יוצא מעוין שאינו ריבוע.']},
+      {h:'ג. ריבוע באלכסון', s:[
+        'גם כאן אפשר להתחיל מהאלכסונים. בריבוע הם מאונכים, חוצים זה את זה, וגם שווים.',
+        'בחרי נקודה באמצע, ולכי ממנה <b>אותו</b> מספר צעדים לכל ארבעת הכיוונים.']} ]; },
+    29: function(){ return [
+      {h:'א, ב. בונים זווית בעין', s:[
+        'קודם דמייני פינה של דף: ' + R(90) + ' מעלות.',
+        '60 קטן מ־90, אז הזווית צרה מהפינה, אבל יותר מחצי ממנה. חצי מ־90 הוא ' + R(45) + '.',
+        '135 הן 90 ועוד ' + eq('135 − 90 =') + ' ' + R(45) + ': פינה ועוד חצי פינה.']},
+      {h:'ג. לסדר זוויות', s:['כתבי ליד כל שם את המעלות: ישרה היא ' + R(90) + ', שטוחה היא ' + R(180) + '. עכשיו השווי מספרים.']},
+      {h:'ד. השעון', s:['סיבוב שלם הוא 360 מעלות, ובשעון 12 שעות: ' + eq('360 : 12 =') + ' ' + R(30) + ' מעלות לכל שעה.', 'כמה שעות יש מ־12 עד 4? ' + R(4)]} ]; },
+    30: function(){ return [
+      {h:'איך בודקים ״תמיד״?', s:[
+        'שרטטי בראש צורה ״משונה״: מקבילית נטויה מאוד, מלבן ארוך וצר, מעוין מעוך. אם המשפט לא נכון לגביה, לא מסמנים אותה.',
+        '<b>צלעות:</b> למעוין ולריבוע יש אותו כלל לצלעות. כמה צלעות שוות יש בריבוע? ' + R(4),
+        '<b>אלכסונים:</b> כשכל הזוויות ישרות, הצורה לא נטויה, והאלכסונים יוצאים שווים.',
+        '<b>המשפחה:</b> מלבן, מעוין וריבוע הם כולם סוגים של מקבילית. מה שנכון תמיד למקבילית, נכון גם להם.']},
+      {h:'מי אני?', s:['יש לי זווית של 50°. לאילו צורות יש רק זוויות של ' + R(90) + '? אותן מוחקים.']} ]; },
+    31: function(){ return [
+      {h:'המלבן', s:[
+        'במלבן שני האלכסונים שווים באורכם. אם AC הוא 10, מה אורך BD?',
+        'האלכסונים חוצים זה את זה, אז M באמצע: ' + eq('10 : 2 =') + ' ' + R(5),
+        '<b>היקף:</b> ' + eq('8 + 6 =') + ' ' + R(14) + ', ויש שתיים מכל צלע.']},
+      {h:'המעוין', s:[
+        'כל 4 הצלעות שוות, אז ההיקף הוא 4 פעמים 5.',
+        'K ו־L סמוכות, ויחד הן 180 מעלות: ' + eq('180 − 60 =') + ' ' + R(120),
+        'במעוין האלכסונים מאונכים. כמה מעלות יש בזווית ישרה? ' + R(90)]},
+      {h:'המצולע הסודי', s:['מקודקוד לא יוצא אלכסון לעצמו ולא לשני השכנים. אלה ' + R(3) + ' קודקודים. מוסיפים אותם ל־4 הקודקודים שאליהם יש אלכסון.']} ]; },
+    32: function(){ return [
+      {h:'א–ד', s:[
+        '<b>א.</b> כמה פעמים 5 נכנס ב־13? ' + R(2) + '. כמה חמישיות נשארות? ' + R(3),
+        '<b>ב.</b> ' + eq('4 + 5 =') + ' ' + R(9) + ' שביעיות. 7 מהן הן שלם, ונשארות ' + R(2) + '. לא לשכוח את השלם שכבר היה.',
+        '<b>ג.</b> 3 שלמים הם 2 שלמים ועוד ' + R(8) + ' שמיניות. מורידים שלם אחד ו־3 שמיניות: נשארות ' + R(5) + ' שמיניות.',
+        '<b>ד.</b> ' + eq('4 × 5 =') + ' ' + R(20) + ' שישיות. כמה שלמים? ' + R(3) + '. כמה שישיות נשארות? ' + R(2)]},
+      {h:'ה. 7 לחלק לכמה?', s:['בשבר, המונה הוא מה שמחלקים, והמכנה הוא בכמה מחלקים. מה המכנה של ' + fr(7,9) + '? ' + R(9)]},
+      {h:'ו. ' + fr(5,6) + ' מ־42', s: ofSteps(42,5,6,'')},
+      {h:'הישר וההנמקה', s:['כל שלם מחולק ל־' + R(3) + ' שלישים. מתחילים מ־1, ומתקדמים עוד 2.', 'חצי מ־7 הוא 3 וחצי. האם 4 יותר או פחות?']} ]; },
+    33: function(){ return [
+      {h:'א, ב', s:['<b>א.</b> טיפ: ' + eq('50,000 − 3,000 =') + ' ' + R('47,000','47000') + ', ואז מורידים עוד 408.', '<b>ב.</b> ' + eq('407 × 20 =') + ' ' + R('8,140','8140') + ', ' + eq('407 × 3 =') + ' ' + R('1,221','1221') + '. מחברים.']},
+      {h:'ג, ד', s:['<b>ג.</b> ' + eq('84 : 12 =') + ' ' + R(7) + '. מורידים 2: כמה פעמים 12 נכנס ב־2? ' + R(0) + ' (כותבים 0!). מורידים 4: ' + eq('24 : 12 =') + ' ' + R(2), '<b>ד.</b> ' + eq('56 : 7 =') + ' ' + R(8) + ', ומחזירים את האפסים.']},
+      {h:'הספרה 6 והבקבוקים', s:['קוראים משמאל: 2 מיליונים, ואחריהם מאות האלפים. 6 מאות אלפים הן כמה?', 'כל הבקבוקים: ' + eq('5 × 24 =') + ' ' + R(120) + '. מורידים 87: ' + R(33) + '. מחלקים ל־11.']} ]; },
+    34: function(){ return [
+      {h:'המלבן', s:['התחילי משורה אחת: שני קודקודים באותה שורה. מכל אחד רדי אותו מספר צעדים ישר למטה.', 'כדי שזה לא יהיה ריבוע, האורך והרוחב צריכים להיות שונים.']},
+      {h:'הזוויות', s:['הזווית רחבה מפינה (' + R(90) + ' מעלות) וקרובה לקו ישר (' + R(180) + ' מעלות).', 'זוויות סמוכות במקבילית יחד הן 180: ' + eq('180 − 48 =') + ' ' + R(132)]},
+      {h:'המשפטים', s:['נסי למצוא דוגמה שמפריכה כל משפט. אם אין דוגמה כזאת, המשפט נכון.']} ]; }
   };
 
   /* spoken text: fractions as words, math signs as words, hidden results are not read */
@@ -1851,7 +2443,7 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
     document.getElementById('sc').textContent = got; document.getElementById('tot').textContent = keys.length;
     document.getElementById('barfill').style.width = (keys.length ? got/keys.length*100 : 0) + '%';
     var newPage = null;
-    ['1','2','3','4','5','6'].forEach(function(p){
+    ['1','2','3','4','5','6','7','8','9','10'].forEach(function(p){
       var ks = keys.filter(function(k){ return all[k]===p; }), g = ks.filter(function(k){ return done[k]; }).length;
       var t = document.getElementById('tab-'+p); if(!t) return;
       var full = ks.length>0 && g===ks.length;
@@ -1869,13 +2461,13 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
     var fin = document.getElementById('finale'), allDone = keys.length && got===keys.length;
     var wasHidden = fin.hidden; fin.hidden = !allDone;
     if(wasHidden && allDone && ready){ setTimeout(playFanfare, 700); setTimeout(playStreak, 2000); speak('סיימת את כל ההכנה למבחן! כל הכבוד אמה, את מוכנה!'); return; }
-    if(newPage){ setTimeout(playFanfare, 600); speak('סיימת את עמוד ' + ['','אחד','שתיים','שלוש','ארבע','חמש','שש'][+newPage] + '! כל הכבוד!'); }
+    if(newPage){ setTimeout(playFanfare, 600); speak('סיימת את עמוד ' + ['','אחד','שתיים','שלוש','ארבע','חמש','שש','שבע','שמונה','תשע','עשר'][+newPage] + '! כל הכבוד!'); }
     else if(exNew){ setTimeout(playFanfare, 500); }
   }
   var tabs = document.querySelectorAll('.tab');
   function show(p){
     document.querySelectorAll('.page').forEach(function(s){ s.hidden = s.dataset.page!==p; });
-    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.p===p ? 'true':'false'); });
+    tabs.forEach(function(t){ var s = t.dataset.p===p, n = t.parentNode; t.setAttribute('aria-selected', s ? 'true':'false'); if(s) [0, 600].forEach(function(ms){ setTimeout(function(){ var r = t.getBoundingClientRect(), q = t.parentNode.getBoundingClientRect(); t.parentNode.scrollLeft += r.left + r.width/2 - q.left - q.width/2; }, ms); }); });
     try { localStorage.setItem(KEY+'-tab', p); } catch(e){}
   }
   tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.dataset.p); }); });
@@ -1893,6 +2485,7 @@ details.sl-howto[open] .sub{ display:block; margin-top:8px; font-size:15px; colo
   ready = true;
 })();
 </script>
+
 <script src="sync.js" defer></script>
 </body>
 </html>
